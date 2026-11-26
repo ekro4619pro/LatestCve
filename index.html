@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LatestCve</title>
+<meta name="description" content="NVD'deki son CVE zafiyetleri, savunma talimatları, GitHub referansları, haberler ve makaleler.">
+<style>
+  :root{--bg:#0e1116;--fg:#e6e8eb;--muted:#8b949e;--line:#262c36;--card:#161b22;--accent:#58a6ff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--fg);line-height:1.5}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  header{padding:1rem 2rem;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  h1{margin:0;font-size:1.5rem;letter-spacing:-.02em}
+  h1 span{color:var(--accent)}
+  .right{display:flex;align-items:center;gap:.75rem}
+  .lang button{background:none;border:1px solid var(--line);color:var(--muted);padding:.3rem .6rem;border-radius:6px;cursor:pointer}
+  .lang button.on{color:var(--fg);border-color:var(--accent)}
+  nav{display:flex;gap:.25rem;padding:0 2rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:.75rem .9rem;cursor:pointer;font-size:.95rem}
+  nav button.on{color:var(--fg);border-bottom-color:var(--accent)}
+  section{display:none;padding:1rem 2rem 2rem}
+  section.on{display:block}
+  #status{color:var(--muted);font-size:.85rem;margin:.25rem 0 .75rem}
+  .tools{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1rem}
+  input,select{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:.5rem .7rem;font-size:.95rem}
+  input{flex:1;min-width:240px}
+  .wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  th,td{padding:.55rem .5rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  tr.row{cursor:pointer}
+  tr.row:hover td{background:var(--card)}
+  td.desc{max-width:560px}
+  .sev{font-weight:700;padding:.12rem .45rem;border-radius:4px;font-size:.78rem;white-space:nowrap}
+  .CRITICAL{background:#5a1d1d;color:#ff7b72}
+  .HIGH{background:#5a3a1d;color:#ffa657}
+  .MEDIUM{background:#4d4a1d;color:#e3b341}
+  .LOW{background:#1d3a25;color:#7ee787}
+  .none{color:var(--muted)}
+  .detail td{background:var(--card);padding:1rem}
+  .detail h3{margin:.8rem 0 .3rem;font-size:.95rem;color:var(--muted);font-weight:600}
+  .detail ul{margin:0;padding-left:1.1rem}
+  .detail p{margin:.3rem 0}
+  .note{color:var(--muted);font-size:.85rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem;margin-bottom:.9rem}
+  .card h2{margin:0 0 .3rem;font-size:1.08rem}
+  .card .meta{color:var(--muted);font-size:.83rem;margin-bottom:.4rem}
+  .card p{margin:.3rem 0}
+  pre{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.8rem;overflow-x:auto;font-size:.85rem}
+  .empty{padding:1.5rem 0;color:var(--muted)}
+  footer{padding:1rem 2rem 2rem;color:var(--muted);font-size:.82rem;border-top:1px solid var(--line)}
+  footer a{color:var(--muted);text-decoration:underline}
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span>Latest</span>Cve</h1>
+  <div class="right">
+    <div class="lang">
+      <button data-lang="tr" class="on">TR</button>
+      <button data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <button data-tab="cves" class="on"></button>
+  <button data-tab="news"></button>
+  <button data-tab="articles"></button>
+  <button data-tab="devs"></button>
+</nav>
+
+<!-- CVE -->
+<section id="cves" class="on">
+  <div id="status"></div>
+  <div class="tools">
+    <input id="q" type="search">
+    <select id="sev"></select>
+  </div>
+  <div class="wrap">
+    <table>
+      <thead><tr><th data-i="cve"></th><th data-i="cvss"></th><th data-i="sev"></th><th data-i="mod"></th><th data-i="desc"></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div id="empty" class="empty" hidden></div>
+</section>
+
+<!-- NEWS -->
+<section id="news"><div id="newsList"></div></section>
+
+<!-- ARTICLES -->
+<section id="articles"><div id="articlesList"></div></section>
+
+<!-- DEVELOPERS -->
+<section id="devs">
+  <div class="card">
+    <h2 data-i="devApiTitle"></h2>
+    <p class="note" data-i="devApiNote"></p>
+    <pre id="apiExample"></pre>
+  </div>
+  <div class="card">
+    <h2 data-i="devForumTitle"></h2>
+    <p class="note" data-i="devForumNote"></p>
+  </div>
+</section>
+
+<footer>
+  <span data-i="footer"></span>
+  <a href="https://nvd.nist.gov/" target="_blank" rel="noopener">NIST NVD</a>
+</footer>
+
+<script>
+const I18N = {
+  tr: {
+    title: "Son CVE'ler", search: "CVE ID veya açıklamada ara (ör. CVE-2026, apache, rce)",
+    allSev: "Tüm önemler", cve: "CVE", cvss: "CVSS", sev: "Önem", mod: "Son güncelleme (UTC)", desc: "Açıklama",
+    tabs: {cves: "Zafiyetler", news: "Haberler", articles: "Makaleler", devs: "Geliştiriciler"},
+    loading: "Yükleniyor...", count: "kayıt", dataUpdated: "veri güncelleme", fetchFail: "Veri alınamadı, tekrar denenecek.",
+    empty: "Eşleşen kayıt yok.", refs: "Referanslar", githubRefs: "GitHub referansları (topluluk tarafından paylaşılmış, doğrulanmamış)",
+    noGh: "GitHub'da ilgili depo bulunamadı veya henüz aranmadı.", remed: "Savunma / yama talimatı (yapay zeka tarafından üretildi)",
+    noRemed: "Bu kayıt için talimat henüz üretilmedi.", readMore: "Kaynak", stars: "yıldız",
+    devApiTitle: "Herkese açık veri API'si", devApiNote: "Veri, statik bir JSON dosyası olarak yayınlanır. Kimlik doğrulama gerekmez. Alanlar: id, published, modified, score, severity, description, references, poc, remediation.",
+    devForumTitle: "Geliştirici forumu", devForumNote: "Forum, kullanıcı hesapları ve veritabanı gerektirdiği için ikinci aşamada Cloudflare Workers + D1 üzerinde kurulacak.",
+    footer: "Veri kaynağı:", newsTitle: "Haberler", articlesTitle: "Makaleler"
+  },
+  en: {
+    title: "Latest CVEs", search: "Search CVE ID or description (e.g. CVE-2026, apache, rce)",
+    allSev: "All severities", cve: "CVE", cvss: "CVSS", sev: "Severity", mod: "Last modified (UTC)", desc: "Description",
+    tabs: {cves: "Vulnerabilities", news: "News", articles: "Articles", devs: "Developers"},
+    loading: "Loading...", count: "records", dataUpdated: "data updated", fetchFail: "Could not load data, retrying.",
+    empty: "No matching records.", refs: "References", githubRefs: "GitHub references (community-shared, unverified)",
+    noGh: "No related repository found or not searched yet.", remed: "Remediation / patch guidance (AI-generated)",
+    noRemed: "No guidance has been generated for this record yet.", readMore: "Source", stars: "stars",
+    devApiTitle: "Public data API", devApiNote: "Data is published as a static JSON file. No authentication required. Fields: id, published, modified, score, severity, description, references, poc, remediation.",
+    devForumTitle: "Developer forum", devForumNote: "The forum needs user accounts and a database, so it will be built in phase two on Cloudflare Workers + D1.",
+    footer: "Data source:", newsTitle: "News", articlesTitle: "Articles"
+  }
+};
+
+const DATA = 'data/latest.json';
+let lang = 'tr';
+try { lang = localStorage.getItem('lang') || 'tr'; } catch (e) {}
+let all = [];
+let openId = null;
+let json = {};
+
+const esc = s => String(s ?? '')
+  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+  .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const T = () => I18N[lang];
+const pick = obj => obj ? (obj[lang] || obj.en || '') : '';
+
+function applyStatic(){
+  document.documentElement.lang = lang;
+  document.title = T().title + ' · LatestCve';
+  document.getElementById('q').placeholder = T().search;
+  document.querySelectorAll('[data-i]').forEach(el => {
+    const k = el.dataset.i;
+    if (k in T()) el.textContent = T()[k];
+  });
+  document.querySelector('[data-i="cve"]').textContent = T().cve;
+  document.querySelector('[data-i="cvss"]').textContent = T().cvss;
+  document.querySelector('[data-i="sev"]').textContent = T().sev;
+  document.querySelector('[data-i="mod"]').textContent = T().mod;
+  document.querySelector('[data-i="desc"]').textContent = T().desc;
+  document.querySelectorAll('nav button').forEach(b => b.textContent = T().tabs[b.dataset.tab]);
+  const sev = document.getElementById('sev');
+  const cur = sev.value;
+  sev.innerHTML = `<option value="">${esc(T().allSev)}</option>` +
+    ['CRITICAL','HIGH','MEDIUM','LOW'].map(s => `<option value="${s}">${s}</option>`).join('');
+  sev.value = cur;
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  document.getElementById('apiExample').textContent =
+`curl -s https://<kullanici>.github.io/LatestCve/data/latest.json | jq '.cves[0]'`;
+  renderNews(); renderArticles(); renderCves();
+}
+
+function renderCves(){
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const sev = document.getElementById('sev').value;
+  const rows = all.filter(c =>
+    (!sev || c.severity === sev) &&
+    (!q || c.id.toLowerCase().includes(q) || (c.description || '').toLowerCase().includes(q)));
+
+  document.getElementById('rows').innerHTML = rows.map(c => {
+    const main = `<tr class="row" data-id="${esc(c.id)}">
+      <td><strong>${esc(c.id)}</strong></td>
+      <td>${c.score ?? '<span class="none">-</span>'}</td>
+      <td>${c.severity ? `<span class="sev ${esc(c.severity)}">${esc(c.severity)}</span>` : '<span class="none">-</span>'}</td>
+      <td>${esc((c.modified || '').replace('T',' ').slice(0,16))}</td>
+      <td class="desc">${esc(c.description)}</td></tr>`;
+    if (c.id !== openId) return main;
+    return main + `<tr class="detail"><td colspan="5">${detailHtml(c)}</td></tr>`;
+  }).join('');
+
+  document.getElementById('empty').hidden = rows.length > 0;
+  document.getElementById('empty').textContent = T().empty;
+}
+
+function detailHtml(c){
+  const refs = (c.references || []).map(r =>
+    `<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(r.url)}</a></li>`).join('');
+  const gh = (c.poc || []).map(p =>
+    `<li><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(p.name)}</a> · ${p.stars} ${T().stars}<br><span class="note">${esc(p.description)}</span></li>`).join('');
+  const remed = c.remediation ? esc(pick(c.remediation)) : `<span class="note">${T().noRemed}</span>`;
+  return `
+    <h3>${T().refs}</h3>
+    <ul>${refs || '<li class="note">-</li>'}</ul>
+    <h3>${T().githubRefs}</h3>
+    <ul>${gh || `<li class="note">${T().noGh}</li>`}</ul>
+    <h3>${T().remed}</h3>
+    <p>${remed}</p>`;
+}
+
+function renderNews(){
+  const items = (json.news || []).map(n => `
+    <div class="card">
+      <h2>${esc(pick(n.title))}</h2>
+      <div class="meta">${esc(n.date)}</div>
+      <p>${esc(pick(n.body))}</p>
+      ${n.url ? `<p><a href="${esc(n.url)}" target="_blank" rel="noopener">${T().readMore}</a></p>` : ''}
+    </div>`).join('');
+  document.getElementById('newsList').innerHTML = `<h2>${T().newsTitle}</h2>` + items;
+}
+
+function renderArticles(){
+  const items = (json.articles || []).map(a => `
+    <div class="card">
+      <h2>${esc(pick(a.title))}</h2>
+      <div class="meta">${esc(a.author || '')} · ${esc(a.date)}</div>
+      <p>${esc(pick(a.body))}</p>
+      ${a.url ? `<p><a href="${esc(a.url)}" target="_blank" rel="noopener">${T().readMore}</a></p>` : ''}
+    </div>`).join('');
+  document.getElementById('articlesList').innerHTML = `<h2>${T().articlesTitle}</h2>` + items;
+}
+
+async function load(){
+  const status = document.getElementById('status');
+  try {
+    const cache = {cache: 'no-store'};
+    const [cveRes, newsRes, artRes] = await Promise.all([
+      fetch(DATA + '?t=' + Date.now(), cache),
+      fetch('data/news.json', cache),
+      fetch('data/articles.json', cache),
+    ]);
+    if (!cveRes.ok) throw new Error(cveRes.status);
+    const cveJson = await cveRes.json();
+    all = cveJson.cves || [];
+    json.news = (await newsRes.json()).items || [];
+    json.articles = (await artRes.json()).items || [];
+    const updated = cveJson.updated ? new Date(cveJson.updated).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US') : '-';
+    status.textContent = `${all.length} ${T().count} · ${T().dataUpdated}: ${updated}`;
+    renderNews(); renderArticles(); renderCves();
+  } catch (e) {
+    status.textContent = T().fetchFail;
+  }
+}
+
+// Sekmeler
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === b.dataset.tab));
+}));
+
+// Dil
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+  lang = b.dataset.lang;
+  try { localStorage.setItem('lang', lang); } catch (e) {}
+  applyStatic();
+  if (document.getElementById('status').textContent) load();
+}));
+
+// Zafiyet satırı aç/kapa
+document.getElementById('rows').addEventListener('click', e => {
+  const tr = e.target.closest('tr.row');
+  if (!tr) return;
+  openId = openId === tr.dataset.id ? null : tr.dataset.id;
+  renderCves();
+});
+
+document.getElementById('q').addEventListener('input', renderCves);
+document.getElementById('sev').addEventListener('change', renderCves);
+
+applyStatic();
+load();
+setInterval(load, 5 * 60 * 1000);
+</script>
+</body>
+</html>

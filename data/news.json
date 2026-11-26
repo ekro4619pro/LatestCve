@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "date": "2026-11-26",
+      "url": "",
+      "title": {
+        "tr": "LatestCve yayında",
+        "en": "LatestCve is live"
+      },
+      "body": {
+        "tr": "NVD'deki son güncellenen CVE kayıtlarını takip etmeye başladık. Kayıtlar her 30 dakikada bir güncellenir.",
+        "en": "We have started tracking recently updated CVE records from the NVD. Records refresh every 30 minutes."
+      }
+    }
+  ]
+}

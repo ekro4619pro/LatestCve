@@ -1,0 +1,16 @@
+# LatestCve backend (Cloudflare Workers + D1)
+# Kurulum: bkz. worker/README.md
+name = "latestcve-api"
+main = "src/index.js"
+compatibility_date = "2024-09-23"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "latestcve"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"   # `wrangler d1 create latestcve` çıktısındaki id
+
+[vars]
+# Sitenizin kökü (CORS için). Örn: https://kullanici.github.io
+ALLOWED_ORIGIN = "https://REPLACE_ME.github.io"
+# Statik sitenizdeki veri dosyasının adresi
+DATA_URL = "https://REPLACE_ME.github.io/LatestCve/data/latest.json"
