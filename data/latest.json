@@ -1,18 +1,232 @@
 {
- "updated": "2026-11-27T19:13:31Z",
- "watermark": "2026-11-27T19:13:31",
+ "updated": "2026-11-28T02:03:59Z",
+ "watermark": "2026-11-28T02:03:59",
  "count": 300,
  "cves": [
   {
+   "id": "CVE-2026-115207",
+   "published": "2026-10-22T11:17:50.537",
+   "modified": "2026-11-28T01:16:40.390",
+   "score": 5.5,
+   "severity": "MEDIUM",
+   "description": "A flaw was found in GNU patch. An attacker can achieve arbitrary file creation outside the intended working directory by enticing a user or automated workflow to apply a specially crafted patch file. Due to missing validation during automatic patch reversal, absolute file paths in patch headers are accepted rather than rejected. Consequently, the utility can create files in arbitrary locations with the permissions of the executing user.",
+   "references": [
+    {
+     "url": "https://access.redhat.com/errata/RHSA-2026:102252",
+     "tags": []
+    },
+    {
+     "url": "https://access.redhat.com/errata/RHSA-2026:102274",
+     "tags": []
+    },
+    {
+     "url": "https://access.redhat.com/errata/RHSA-2026:96215",
+     "tags": []
+    },
+    {
+     "url": "https://access.redhat.com/errata/RHSA-2026:99161",
+     "tags": []
+    },
+    {
+     "url": "https://access.redhat.com/security/cve/CVE-2026-115207",
+     "tags": []
+    },
+    {
+     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2558775",
+     "tags": []
+    },
+    {
+     "url": "http://www.openwall.com/lists/oss-security/2026/10/26/14",
+     "tags": []
+    },
+    {
+     "url": "https://lists.debian.org/debian-lts-announce/2026/11/msg00072.html",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-107951",
+   "published": "2026-11-28T01:16:40.240",
+   "modified": "2026-11-28T01:16:40.240",
+   "score": 3.1,
+   "severity": "LOW",
+   "description": "Improper Content Security Policy (CSP) configuration in the BigFix MCM WebUI allowed the data: URI scheme as a source in the img-src directive of the CSP header. This potentially weakens the application's defense-in-depth security mechanism.",
+   "references": [
+    {
+     "url": "https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0135589",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138004",
+   "published": "2026-11-27T23:16:36.390",
+   "modified": "2026-11-27T23:16:36.540",
+   "score": 10.0,
+   "severity": "CRITICAL",
+   "description": "A security vulnerability has been detected in TRENDnet TEW-751DR and TEW-733GR 1.03B01. Affected is the function soapcgi_main of the file /soap.cgi of the component UPnP Igd Control Endpoint. Such manipulation of the argument service leads to os command injection. The attack may be performed from remote. The exploit has been disclosed publicly and may be used.",
+   "references": [
+    {
+     "url": "https://gist.github.com/qwq-nm/251e7963d59f41beea2c7ad5ff7ca39f",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138004",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1066849",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/444939",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/444939/cti",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-107967",
+   "published": "2026-11-27T23:16:36.210",
+   "modified": "2026-11-27T23:16:36.210",
+   "score": null,
+   "severity": null,
+   "description": "HCL Verse for Android included a decryption code for compatibility with locally stored values and attachment files created by older application versions (no longer used for data stored by newer versions). HCL Verse for Android version 14.5.16 (November 2026) removed the legacy decryption code.",
+   "references": [
+    {
+     "url": "https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0135324",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-93653",
+   "published": "2026-09-18T15:17:22.043",
+   "modified": "2026-11-27T22:17:55.577",
+   "score": 5.5,
+   "severity": "MEDIUM",
+   "description": "A denial of service flaw was found in Poppler's Splash backend. A crafted PDF with tiling-pattern geometry approaching the int32 boundary can cause SplashOutputDev::tilingPatternFill to compute an attacker-controlled repeat count that drives an excessively long loop in the pattern-fill scanline routine, without a corresponding memory allocation. An attacker could exploit this by supplying a malicious PDF to an application that renders it via Poppler's Splash backend, causing the rendering process to consume 100% CPU for an attacker-controlled, extended duration.",
+   "references": [
+    {
+     "url": "https://access.redhat.com/errata/RHSA-2026:101659",
+     "tags": []
+    },
+    {
+     "url": "https://access.redhat.com/security/cve/CVE-2026-93653",
+     "tags": []
+    },
+    {
+     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2537005",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138003",
+   "published": "2026-11-27T22:17:54.837",
+   "modified": "2026-11-27T22:17:55.507",
+   "score": 9.0,
+   "severity": "CRITICAL",
+   "description": "A weakness has been identified in TRENDnet TEW-751DR 1.03B01. This impacts the function FUN_0040ed90 of the file wfadev.cgi of the component UPnP/WFA. This manipulation of the argument SOAPAction causes stack-based buffer overflow. The attack is possible to be carried out remotely. A high degree of complexity is needed for the attack. The exploitability is said to be difficult. The exploit has been made available to the public and could be used for attacks.",
+   "references": [
+    {
+     "url": "https://gist.github.com/qwq-nm/4120495fb8a560921da0f102fa90fa0d",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138003",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1066758",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/444938",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/444938/cti",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-137974",
+   "published": "2026-11-27T21:17:14.770",
+   "modified": "2026-11-27T21:17:14.887",
+   "score": 7.0,
+   "severity": "HIGH",
+   "description": "A flaw was found in tuned. This vulnerability allows local privilege escalation because the spindown-disk profile script does not properly validate filesystem mount sources before executing remount operations with root privileges. A local user capable of creating user-space filesystems can craft a malicious mount entry to execute arbitrary commands as root.",
+   "references": [
+    {
+     "url": "https://access.redhat.com/security/cve/CVE-2026-137974",
+     "tags": []
+    },
+    {
+     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2585500",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-137941",
+   "published": "2026-11-27T21:17:14.603",
+   "modified": "2026-11-27T21:17:14.730",
+   "score": 7.8,
+   "severity": "HIGH",
+   "description": "A flaw was found in GIMP. The Levels configuration setter does not validate the channel enum before using it to index fixed-size per-channel arrays. A crafted XCF file with a non-destructive Levels filter can set an out-of-range channel (LUMINANCE or RGB), causing a heap out-of-bounds read and write when the file is opened. This may lead to a crash or arbitrary code execution.",
+   "references": [
+    {
+     "url": "https://access.redhat.com/security/cve/CVE-2026-137941",
+     "tags": []
+    },
+    {
+     "url": "https://gitlab.gnome.org/GNOME/gimp/-/commit/47f51b5b538cf1b27634b4c6f4f98b553138dbad",
+     "tags": []
+    },
+    {
+     "url": "https://gitlab.gnome.org/GNOME/gimp/-/issues/17004",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
    "id": "CVE-2026-136716",
    "published": "2026-11-26T01:17:10.517",
-   "modified": "2026-11-27T19:01:55.520",
+   "modified": "2026-11-27T21:17:13.487",
    "score": 9.8,
    "severity": "CRITICAL",
    "description": "Improper Check for Unusual or Exceptional Conditions vulnerability in Drupal Drupal core allows Forceful Browsing. This issue affects Drupal core versions: from 0.0.0 to 10.6.23, from 11.0.0 to 11.3.23, from 11.4.0 to 11.4.14.",
    "references": [
     {
      "url": "https://www.drupal.org/sa-core-2026-019",
+     "tags": [
+      "Vendor Advisory"
+     ]
+    },
+    {
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-136716",
      "tags": []
     }
    ],
@@ -32,6 +246,895 @@
      "updated": "2026-11-26T08:18:43Z"
     }
    ],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-133553",
+   "published": "2026-11-20T04:17:10.250",
+   "modified": "2026-11-27T21:17:12.413",
+   "score": 7.8,
+   "severity": "HIGH",
+   "description": "A flaw was found in crun. When copying files onto a tmpfs mounted with tmpcopyup, crun opens the destination a second time by name. A container that shares a writable volume with the container being created can change that path between the two lookups, so crun copies image files onto host files, including files under /proc/sys.",
+   "references": [
+    {
+     "url": "https://access.redhat.com/security/cve/CVE-2026-133553",
+     "tags": []
+    },
+    {
+     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2577547",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2025-67917",
+   "published": "2026-01-08T10:15:50.593",
+   "modified": "2026-11-27T21:17:11.333",
+   "score": 6.5,
+   "severity": "MEDIUM",
+   "description": "Missing Authorization vulnerability in Shinetheme Traveler traveler allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Traveler: from n/a through 3.2.6.",
+   "references": [
+    {
+     "url": "https://patchstack.com/database/wordpress/theme/traveler/vulnerability/wordpress-traveler-theme-3-2-6-broken-access-control-vulnerability-2?_s_id=cve",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2025-59011",
+   "published": "2025-09-26T09:15:33.520",
+   "modified": "2026-11-27T21:17:10.250",
+   "score": 7.5,
+   "severity": "HIGH",
+   "description": "Missing Authorization vulnerability in Shinetheme Traveler traveler allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Traveler: from n/a before 3.2.3.",
+   "references": [
+    {
+     "url": "https://patchstack.com/database/wordpress/theme/traveler/vulnerability/wordpress-traveler-theme-3-2-3-arbitrary-content-deletion-vulnerability?_s_id=cve",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2025-26898",
+   "published": "2025-03-27T22:15:17.573",
+   "modified": "2026-11-27T21:17:09.120",
+   "score": 9.3,
+   "severity": "CRITICAL",
+   "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Shinetheme Traveler traveler.This issue affects Traveler: from n/a before 3.2.1.",
+   "references": [
+    {
+     "url": "https://patchstack.com/database/wordpress/theme/traveler/vulnerability/wordpress-traveler-theme-3-1-8-sql-injection-vulnerability?_s_id=cve",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2025-26733",
+   "published": "2025-03-27T22:15:17.003",
+   "modified": "2026-11-27T21:17:08.053",
+   "score": 8.2,
+   "severity": "HIGH",
+   "description": "Missing Authorization vulnerability in Shinetheme Traveler traveler.This issue affects Traveler: from n/a before 3.2.1.",
+   "references": [
+    {
+     "url": "https://patchstack.com/database/wordpress/theme/traveler/vulnerability/wordpress-traveler-theme-3-1-8-broken-access-control-vulnerability?_s_id=cve",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-119960",
+   "published": "2026-11-10T19:20:20.277",
+   "modified": "2026-11-27T20:53:27.543",
+   "score": 7.5,
+   "severity": "HIGH",
+   "description": "Use of uninitialized resource in Windows Hyper-V allows an authorized attacker to elevate privileges locally.",
+   "references": [
+    {
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119960",
+     "tags": [
+      "Vendor Advisory",
+      "Patch"
+     ]
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-119959",
+   "published": "2026-11-10T19:20:20.073",
+   "modified": "2026-11-27T20:50:40.003",
+   "score": 5.3,
+   "severity": "MEDIUM",
+   "description": "Improper access control in Windows Hyper-V allows an authorized attacker to perform spoofing locally.",
+   "references": [
+    {
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119959",
+     "tags": [
+      "Vendor Advisory",
+      "Patch"
+     ]
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-119961",
+   "published": "2026-11-10T19:20:20.437",
+   "modified": "2026-11-27T20:49:13.097",
+   "score": 8.1,
+   "severity": "HIGH",
+   "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Windows Internet Information Services allows an unauthorized attacker to execute code over a network.",
+   "references": [
+    {
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119961",
+     "tags": [
+      "Vendor Advisory",
+      "Patch"
+     ]
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-119962",
+   "published": "2026-11-10T19:20:20.650",
+   "modified": "2026-11-27T20:48:38.367",
+   "score": 8.1,
+   "severity": "HIGH",
+   "description": "Double free in Windows Cred SSProvider Protocol allows an unauthorized attacker to execute code over a network.",
+   "references": [
+    {
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119962",
+     "tags": [
+      "Vendor Advisory",
+      "Patch"
+     ]
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-119963",
+   "published": "2026-11-10T19:20:20.860",
+   "modified": "2026-11-27T20:47:55.927",
+   "score": 8.1,
+   "severity": "HIGH",
+   "description": "Double free in Windows Message Queuing allows an unauthorized attacker to execute code over a network.",
+   "references": [
+    {
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119963",
+     "tags": [
+      "Vendor Advisory",
+      "Patch"
+     ]
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-119964",
+   "published": "2026-11-10T19:20:21.067",
+   "modified": "2026-11-27T20:46:47.240",
+   "score": 8.1,
+   "severity": "HIGH",
+   "description": "Double free in Windows Message Queuing allows an unauthorized attacker to execute code over a network.",
+   "references": [
+    {
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119964",
+     "tags": [
+      "Vendor Advisory",
+      "Patch"
+     ]
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-119965",
+   "published": "2026-11-10T19:20:21.257",
+   "modified": "2026-11-27T20:46:05.773",
+   "score": 6.4,
+   "severity": "MEDIUM",
+   "description": "Use after free in Windows Kernel allows an authorized attacker to elevate privileges locally.",
+   "references": [
+    {
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119965",
+     "tags": [
+      "Vendor Advisory",
+      "Patch"
+     ]
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-119966",
+   "published": "2026-11-10T19:20:21.417",
+   "modified": "2026-11-27T20:45:15.870",
+   "score": 7.5,
+   "severity": "HIGH",
+   "description": "Integer overflow or wraparound in Windows Graphics Kernel allows an authorized attacker to elevate privileges locally.",
+   "references": [
+    {
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119966",
+     "tags": [
+      "Vendor Advisory"
+     ]
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-119967",
+   "published": "2026-11-10T19:20:21.573",
+   "modified": "2026-11-27T20:44:33.543",
+   "score": 8.1,
+   "severity": "HIGH",
+   "description": "Use after free in Windows Message Queuing Queue Manager allows an unauthorized attacker to execute code over a network.",
+   "references": [
+    {
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119967",
+     "tags": [
+      "Vendor Advisory"
+     ]
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-119969",
+   "published": "2026-11-10T19:20:21.770",
+   "modified": "2026-11-27T20:43:44.793",
+   "score": 8.8,
+   "severity": "HIGH",
+   "description": "Heap-based buffer overflow in Graphic Fonts allows an unauthorized attacker to execute code over a network.",
+   "references": [
+    {
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119969",
+     "tags": [
+      "Vendor Advisory"
+     ]
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-119970",
+   "published": "2026-11-10T19:20:21.960",
+   "modified": "2026-11-27T20:42:46.557",
+   "score": 4.9,
+   "severity": "MEDIUM",
+   "description": "Out-of-bounds read in Windows DNS allows an authorized attacker to disclose information over a network.",
+   "references": [
+    {
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119970",
+     "tags": [
+      "Vendor Advisory"
+     ]
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138048",
+   "published": "2026-11-27T20:18:19.470",
+   "modified": "2026-11-27T20:18:19.470",
+   "score": 5.3,
+   "severity": "MEDIUM",
+   "description": "ntfy before v2.38.3 contains a server-side request forgery vulnerability that allows remote attackers to bypass the web push endpoint allow-list by crafting a URL containing '#' or '?' characters that satisfy the [^/]+ regex pattern used to validate mozaws.net and notify.windows.com hosts. Attackers can submit an endpoint .example#.mozaws.net/push, which passes validation while Go parses the actual host as attacker.example, causing the server to send subsequent web push POST requests to an attacker-controlled or internal host.",
+   "references": [
+    {
+     "url": "https://docs.ntfy.sh/releases/#ntfy-server-v2383",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/binwiederhier/ntfy/compare/v2.38.3...main",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/binwiederhier/ntfy/releases/tag/v2.38.3",
+     "tags": []
+    },
+    {
+     "url": "https://www.vulncheck.com/advisories/ntfy-before-2.38.3-ssrf-via-web-push-endpoint-allow-list-bypass",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138034",
+   "published": "2026-11-27T20:18:19.317",
+   "modified": "2026-11-27T20:18:19.317",
+   "score": 7.5,
+   "severity": "HIGH",
+   "description": "bigcommerce-api-mcp before 1.0.1 contains a missing authentication vulnerability that allows remote unauthenticated attackers to invoke MCP tools because the /sse and /messages routes skip the authenticateRequest middleware. Attackers can open /sse to obtain a session id and POST JSON-RPC tool calls to /messages to retrieve store product, order and customer records using the operator's BigCommerce API key.",
+   "references": [
+    {
+     "url": "https://github.com/isaacgounton/bigcommerce-api-mcp/blob/091efc6b69f3651516fa0e0a3b6db8e6c4e3d227/mcpServer.js#L269-L306",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/isaacgounton/bigcommerce-api-mcp/commit/6680235dbcbf1a57cb81f0981caf519c4a38e413",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/isaacgounton/bigcommerce-api-mcp/releases/tag/v1.0.1",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/isaacgounton/bigcommerce-api-mcp/security/advisories/GHSA-q9p3-23c9-686x",
+     "tags": []
+    },
+    {
+     "url": "https://www.vulncheck.com/advisories/bigcommerce-api-mcp-before-1.0.1-missing-authentication-via-sse-transport-routes",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138033",
+   "published": "2026-11-27T20:18:19.153",
+   "modified": "2026-11-27T20:18:19.153",
+   "score": 6.1,
+   "severity": "MEDIUM",
+   "description": "mcp-video-analyzer 0.2.0 before 0.10.1 contains a server-side request forgery vulnerability that allows attackers to reach internal addresses by supplying any http(s) URL ending in a video extension. Attackers can use prompt injection to make tools like get_frames fetch loopback, private, or cloud metadata addresses directly or via redirects, writing responses to disk or returning rendered screenshots.",
+   "references": [
+    {
+     "url": "https://github.com/guimatheus92/mcp-video-analyzer/blob/v0.10.0/src/utils/url-detector.ts#L54-L84",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/guimatheus92/mcp-video-analyzer/blob/v0.10.0/src/utils/video-download.ts#L29-L41",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/guimatheus92/mcp-video-analyzer/commit/e684edf16a2860e73d138653c0c3cf7a4cf2d6fd",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/guimatheus92/mcp-video-analyzer/releases/tag/v0.10.1",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/guimatheus92/mcp-video-analyzer/security/advisories/GHSA-hpmc-4g74-v53v",
+     "tags": []
+    },
+    {
+     "url": "https://www.vulncheck.com/advisories/mcp-video-analyzer-0.2.0-before-0.10.1-ssrf-via-direct-video-urls",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138032",
+   "published": "2026-11-27T20:18:18.980",
+   "modified": "2026-11-27T20:18:18.980",
+   "score": 5.3,
+   "severity": "MEDIUM",
+   "description": "WhoDB from 0.88.0 before 0.132.0 contains an access control bypass in the MCP whodb_query tool, letting callers run file-writing statements without approval because the sqlguard keyword classifier omits INTO, OUTFILE and DUMPFILE. MCP clients or prompt-injected models can execute PostgreSQL lo_export or MySQL SELECT INTO OUTFILE to create files on the database host and create tables, bypassing confirmation and read-only modes.",
+   "references": [
+    {
+     "url": "https://github.com/clidey/whodb/blob/0.131.0/cli/pkg/mcp/tools.go#L585-L620",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/clidey/whodb/blob/0.131.0/cli/pkg/mcp/validation.go#L115-L145",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/clidey/whodb/blob/0.131.0/core/src/sqlguard/classify.go#L81-L97",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/clidey/whodb/commit/9de47fb365dda639aded842ec332cdc399b9939b",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/clidey/whodb/releases/tag/0.132.0",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/clidey/whodb/security/advisories/GHSA-6mr5-wx6p-65fg",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/clidey/whodb/security/advisories/GHSA-pvf2-6h4x-r24j",
+     "tags": []
+    },
+    {
+     "url": "https://www.vulncheck.com/advisories/whodb-0.88.0-before-0.132.0-mcp-read-only-bypass-via-server-side-file-writes",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138031",
+   "published": "2026-11-27T20:18:18.817",
+   "modified": "2026-11-27T20:18:18.817",
+   "score": 6.8,
+   "severity": "MEDIUM",
+   "description": "Typebot from 2.14.0 before 3.19.0 contains an authorization flaw that allows authenticated bot authors to reference another workspace's legacy webhook by saving a foreign webhookId in an HTTP request block. Attackers can have executeHttpRequestBlock return the victim's URL, headers and body client-side, or use handleSubscribeHttpRequest to overwrite the victim's webhook URL and redirect its data.",
+   "references": [
+    {
+     "url": "https://github.com/baptisteArno/typebot.io/blob/v3.18.0/apps/builder/src/features/typebot/helpers/sanitizers.ts#L42-L61",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/baptisteArno/typebot.io/blob/v3.18.0/packages/bot-engine/src/blocks/integrations/httpRequest/executeHttpRequestBlock.ts#L92-L129",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/baptisteArno/typebot.io/commit/64d47055a8248c441b05eecd3b12c486106d4562",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/baptisteArno/typebot.io/releases/tag/v3.19.0",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/baptisteArno/typebot.io/security/advisories/GHSA-w4h3-92qg-f374",
+     "tags": []
+    },
+    {
+     "url": "https://www.vulncheck.com/advisories/typebot-from-2.14.0-before-3.19.0-cross-workspace-webhook-disclosure-via-unscoped-webhookid",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138030",
+   "published": "2026-11-27T20:18:18.647",
+   "modified": "2026-11-27T20:18:18.647",
+   "score": 3.4,
+   "severity": "LOW",
+   "description": "SylphxAI pdf-reader-mcp 2.4.1 through 3.0.14, 3.0.16, and 3.1.2 through 3.1.4 contains a server-side request forgery vulnerability in its PDF URL loader, which validates the resolved address but does not pin it for fetch(). Attackers controlling DNS for a url passed to read_pdf can return a public address at check time and an internal address at connection time to reach internal services and cloud metadata endpoints.",
+   "references": [
+    {
+     "url": "https://github.com/SylphxAI/anymd/blob/b79649de57d145930e358cb1eb26282f71ecba28/src/pdf/loader.ts#L104-L150",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/SylphxAI/anymd/commit/7e0eaeab5bf377c5aafb26ce40888d86a4adfa8b",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/SylphxAI/anymd/releases/tag/v7.0.0",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/SylphxAI/anymd/security/advisories/GHSA-5r2f-7788-qp8v",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/SylphxAI/anymd/security/advisories/GHSA-rgg9-pwc3-jg39",
+     "tags": []
+    },
+    {
+     "url": "https://www.vulncheck.com/advisories/sylphxai-pdf-reader-mcp-2.4.1-through-3.1.4-ssrf-via-dns-rebinding-in-url-loader",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138029",
+   "published": "2026-11-27T20:18:18.490",
+   "modified": "2026-11-27T20:18:18.490",
+   "score": 4.7,
+   "severity": "MEDIUM",
+   "description": "Wazuh-MCP-Server before commit 2bbfe12 contains a server-side request forgery vulnerability in the blueteam_check_webshell tool because WebshellCheckInput.validate_url accepts DNS hostnames without resolving them. Attackers can supply URLs whose hostnames resolve or redirect to loopback, private, or link-local addresses, making curl reach internal services and cloud metadata endpoints and leak response details.",
+   "references": [
+    {
+     "url": "https://github.com/INFOKOM-KI/Wazuh-MCP-Server/blob/9f8243854fd487b2dadf354544b553e657d1709c/mcp_server/tools/webshell_check.py#L83-L100",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/INFOKOM-KI/Wazuh-MCP-Server/commit/2bbfe12bf90ffd0a0c1299b5ed080740b09f4de4",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/INFOKOM-KI/Wazuh-MCP-Server/security/advisories/GHSA-pw2j-pj4h-f5vg",
+     "tags": []
+    },
+    {
+     "url": "https://www.vulncheck.com/advisories/wazuh-mcp-server-before-commit-2bbfe12-ssrf-via-blueteam-check-webshell-hostname-bypass",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138028",
+   "published": "2026-11-27T20:18:18.337",
+   "modified": "2026-11-27T20:18:18.337",
+   "score": 7.5,
+   "severity": "HIGH",
+   "description": "Bagel (bagel-mcp) before 2.5.5 contains an argument injection vulnerability in RsyncFilesToLocalDirectory that allows attackers to inject rsync options because only --quiet and --log-format values are rejected. Attackers who influence the LLM through prompt-injected content can trigger run_pipeline with -e/--rsh or --rsync-path options to execute commands as the Bagel server process.",
+   "references": [
+    {
+     "url": "https://github.com/Extelligence-ai/bagel/blob/v2.5.4/bagel_mcp/pipeline/tasks/rsync_files.py#L134-L138",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/Extelligence-ai/bagel/blob/v2.5.4/bagel_mcp/pipeline/tasks/rsync_files.py#L75-L84",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/Extelligence-ai/bagel/commit/cbec958edd9ce105b9005c9e31631b1dc420ee4f",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/Extelligence-ai/bagel/releases/tag/v2.5.5",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/Extelligence-ai/bagel/security/advisories/GHSA-gx2g-3pch-43q5",
+     "tags": []
+    },
+    {
+     "url": "https://www.vulncheck.com/advisories/bagel-before-2.5.5-argument-injection-via-rsync-pipeline-task-options",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138027",
+   "published": "2026-11-27T20:18:18.177",
+   "modified": "2026-11-27T20:18:18.177",
+   "score": 7.5,
+   "severity": "HIGH",
+   "description": "Bagel (bagel-mcp) before 2.5.5 exposes unsandboxed DuckDB SQL execution through the read-only annotated query_messages MCP tool, allowing file access and network requests. Attackers who prompt-inject the driving LLM via recorded logs or topics can invoke read_csv_auto, COPY TO, or httpfs to read and write files and perform server-side request forgery.",
+   "references": [
+    {
+     "url": "https://github.com/Extelligence-ai/bagel/blob/v2.5.4/bagel_mcp/query.py#L11-L29",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/Extelligence-ai/bagel/blob/v2.5.4/bagel_mcp/server.py#L246",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/Extelligence-ai/bagel/commit/cbec958edd9ce105b9005c9e31631b1dc420ee4f",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/Extelligence-ai/bagel/releases/tag/v2.5.5",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/Extelligence-ai/bagel/security/advisories/GHSA-gx2g-3pch-43q5",
+     "tags": []
+    },
+    {
+     "url": "https://www.vulncheck.com/advisories/bagel-before-2.5.5-unsandboxed-duckdb-sql-execution-via-query-messages",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138026",
+   "published": "2026-11-27T20:18:17.927",
+   "modified": "2026-11-27T20:18:17.927",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "Crypto APIs MCP server packages (@cryptoapis-io/mcp-*) before 0.4.0, mcp-blockchain-events, mcp-blockchain-fees, mcp-broadcast and mcp-prepare-transactions before 0.5.0, and mcp-aml before 0.2.0 contain a missing authentication vulnerability that allows unauthenticated network attackers to invoke tools using the operator's API key. When started with Streamable HTTP transport and --api-key, the server binds 0.0.0.0 and exposes /mcp, letting attackers consume paid credits, read account data, redirect event subscriptions, and delete HD wallet xPubs.",
+   "references": [
+    {
+     "url": "https://github.com/CryptoAPIs-io/cryptoapis-mcp-address-history/blob/41bc11b5d629132ec3aec722eef1bbc023e56a27/src/cli.ts#L22",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/CryptoAPIs-io/cryptoapis-mcp-address-history/blob/41bc11b5d629132ec3aec722eef1bbc023e56a27/src/server.ts#L70-L96",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/CryptoAPIs-io/cryptoapis-mcp-address-history/commit/6bf985f13d162fe584b4545f60e12705420a540f",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/CryptoAPIs-io/cryptoapis-mcp-address-history/releases/tag/v0.4.0",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/CryptoAPIs-io/cryptoapis-mcp-address-latest/commit/4a63f3b836b13048e38b8126b680b637176736be",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/CryptoAPIs-io/cryptoapis-mcp-aml/commit/206063f50f88b6cc443a68a0ccfc84a5fefe1b33",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/CryptoAPIs-io/cryptoapis-mcp-block-data/commit/9941952a15469327adf9d34229ad79049788697d",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/CryptoAPIs-io/cryptoapis-mcp-blockchain-events/commit/9403302b094741bad23aea8a34f04507a98fb2da",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/CryptoAPIs-io/cryptoapis-mcp-blockchain-fees/commit/8b90a5548678fb812bbee438456b2b10692d9559",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/CryptoAPIs-io/cryptoapis-mcp-broadcast/commit/0bfced52525a41be74d31fddc5b79e87e36b69f9",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/CryptoAPIs-io/cryptoapis-mcp-contracts/commit/635ba383bcadec49125b6fb9c9e959e5c9f02fdf",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/CryptoAPIs-io/cryptoapis-mcp-hd-wallet/commit/a200c3f04b873b31473ed7188eaa795e56b7c283",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/CryptoAPIs-io/cryptoapis-mcp-hub/security/advisories/GHSA-mhj6-wq83-cqf5",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/CryptoAPIs-io/cryptoapis-mcp-market-data/commit/248d71deb64be8a0d25a4372fe01bea81bc56d94",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/CryptoAPIs-io/cryptoapis-mcp-prepare-transactions/commit/d756a838f89872955dce9e630397026d7bad7cde",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-137898",
+   "published": "2026-11-27T20:18:17.753",
+   "modified": "2026-11-27T20:18:17.870",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "A flaw was found in pam. When built with libeconf and an unconfigured vendor directory, the pam_econf configuration handler misinterprets the search path, causing it to look for configuration files in a relative directory within the current working directory. A local attacker can exploit this by placing crafted environment configuration files in a world-writable location. If an administrator executes a privileged command from that directory, the malicious variables are loaded into the privileged process, resulting in local privilege escalation.",
+   "references": [
+    {
+     "url": "https://access.redhat.com/security/cve/CVE-2026-137898",
+     "tags": []
+    },
+    {
+     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2585412",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/linux-pam/linux-pam/pull/1070",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-131776",
+   "published": "2026-11-27T20:18:16.523",
+   "modified": "2026-11-27T20:18:17.717",
+   "score": 7.1,
+   "severity": "HIGH",
+   "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Hai Zheng / Lite Speed Cache LiteSpeed Cache litespeed-cache allows Stored XSS.This issue affects LiteSpeed Cache: from n/a through 7.9.3.",
+   "references": [
+    {
+     "url": "https://patchstack.com/database/wordpress/plugin/litespeed-cache/vulnerability/wordpress-litespeed-cache-plugin-7-9-3-cross-site-scripting-xss-vulnerability?_s_id=cve",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-136117",
+   "published": "2026-11-27T19:17:00.060",
+   "modified": "2026-11-27T19:17:00.190",
+   "score": 7.1,
+   "severity": "HIGH",
+   "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Solid Plugins, LLC Solid Affiliate solid-affiliate allows Stored XSS.This issue affects Solid Affiliate: from n/a through 3.3.0.",
+   "references": [
+    {
+     "url": "https://patchstack.com/database/wordpress/plugin/solid-affiliate/vulnerability/wordpress-solid-affiliate-plugin-3-3-0-cross-site-scripting-xss-vulnerability?_s_id=cve",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-136116",
+   "published": "2026-11-27T19:16:59.900",
+   "modified": "2026-11-27T19:17:00.020",
+   "score": 7.1,
+   "severity": "HIGH",
+   "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Solid Plugins, LLC Solid Affiliate solid-affiliate allows Reflected XSS.This issue affects Solid Affiliate: from n/a through 3.3.0.",
+   "references": [
+    {
+     "url": "https://patchstack.com/database/wordpress/plugin/solid-affiliate/vulnerability/wordpress-solid-affiliate-plugin-3-3-0-cross-site-scripting-xss-vulnerability-2?_s_id=cve",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-136115",
+   "published": "2026-11-27T19:16:59.730",
+   "modified": "2026-11-27T19:16:59.870",
+   "score": 9.8,
+   "severity": "CRITICAL",
+   "description": "Incorrect Privilege Assignment vulnerability in expresstechsoftware MemberPress Discord Addon expresstechsoftwares-memberpress-discord-add-on allows Privilege Escalation.This issue affects MemberPress Discord Addon: from n/a through 1.1.5.",
+   "references": [
+    {
+     "url": "https://patchstack.com/database/wordpress/plugin/expresstechsoftwares-memberpress-discord-add-on/vulnerability/wordpress-memberpress-discord-addon-plugin-1-1-5-privilege-escalation-vulnerability?_s_id=cve",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-136114",
+   "published": "2026-11-27T19:16:59.490",
+   "modified": "2026-11-27T19:16:59.650",
+   "score": 7.1,
+   "severity": "HIGH",
+   "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in e4jvikwp VikBooking Hotel Booking Engine & PMS vikbooking allows Stored XSS.This issue affects VikBooking Hotel Booking Engine & PMS: from n/a through 1.8.22.",
+   "references": [
+    {
+     "url": "https://patchstack.com/database/wordpress/plugin/vikbooking/vulnerability/wordpress-vikbooking-hotel-booking-engine-pms-plugin-1-8-22-cross-site-scripting-xss-vulnerability?_s_id=cve",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-136113",
+   "published": "2026-11-27T19:16:59.340",
+   "modified": "2026-11-27T19:16:59.443",
+   "score": 9.3,
+   "severity": "CRITICAL",
+   "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Hello Clever Pty Hello Clever Gateway for WooCommerce cleverpay-gateway allows SQL Injection.This issue affects Hello Clever Gateway for WooCommerce: from n/a through 1.8.4.",
+   "references": [
+    {
+     "url": "https://patchstack.com/database/wordpress/plugin/cleverpay-gateway/vulnerability/wordpress-hello-clever-gateway-for-woocommerce-plugin-1-8-4-sql-injection-vulnerability?_s_id=cve",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-136112",
+   "published": "2026-11-27T19:16:59.200",
+   "modified": "2026-11-27T19:16:59.307",
+   "score": 7.1,
+   "severity": "HIGH",
+   "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Amit Mittal Shipment Tracker for Woocommerce shipment-tracker-for-woocommerce allows Stored XSS.This issue affects Shipment Tracker for Woocommerce: from n/a through 1.5.7.",
+   "references": [
+    {
+     "url": "https://patchstack.com/database/wordpress/plugin/shipment-tracker-for-woocommerce/vulnerability/wordpress-shipment-tracker-for-woocommerce-plugin-1-5-7-cross-site-scripting-xss-vulnerability?_s_id=cve",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-134129",
+   "published": "2026-11-27T19:16:59.050",
+   "modified": "2026-11-27T19:16:59.050",
+   "score": 7.5,
+   "severity": "HIGH",
+   "description": "smalot/pdfparser before 2.14.0 contains an inefficient algorithmic complexity vulnerability that allows remote attackers to cause a denial of service by submitting a crafted PDF with deeply nested unbalanced parentheses in a content-stream string. Attackers can exploit the regex-based string isolation loop in PDFObject::formatContent(), which rescans growing content on each pass to produce O(n^2) processing time, causing a small PDF to stall or exhaust PHP worker resources for seconds to minutes.",
+   "references": [
+    {
+     "url": "https://github.com/smalot/pdfparser/commit/7bc5b066b32d1d749a64f9bdfa8bbc60c6990a38",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/smalot/pdfparser/releases/tag/v2.14.0",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/smalot/pdfparser/security/advisories/GHSA-4w9h-57gf-h3px",
+     "tags": []
+    },
+    {
+     "url": "https://www.vulncheck.com/advisories/smalot-pdfparser-before-2.14.0-quadratic-time-dos-via-formatcontent",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-122093",
+   "published": "2026-11-25T01:16:48.210",
+   "modified": "2026-11-27T19:16:58.910",
+   "score": null,
+   "severity": null,
+   "description": "Strong::Random versions through 0.96 for Perl allow every later rand output to be predicted from three earlier ones.\n\nThe generator keeps its state in a single number. Each call multiplies the state by a factor derived from it, and the returned digits encode that factor, so three consecutive outputs determine the state however the generator was seeded. Outputs are also biased: the first digit after the decimal point is never zero, so rand(256) never returns 1 to 24.\n\nAn attacker who sees three consecutive outputs can predict the tokens, passwords or key bytes that the same object later issues to other users.",
+   "references": [
+    {
+     "url": "https://metacpan.org/release/TRUNAEV/Strong-Random-0.96/source/lib/Strong/Random.pm",
+     "tags": []
+    },
+    {
+     "url": "http://www.openwall.com/lists/oss-security/2026/11/25/1",
+     "tags": []
+    },
+    {
+     "url": "http://www.openwall.com/lists/oss-security/2026/11/26/2",
+     "tags": []
+    },
+    {
+     "url": "http://www.openwall.com/lists/oss-security/2026/11/27/11",
+     "tags": []
+    },
+    {
+     "url": "http://www.openwall.com/lists/oss-security/2026/11/27/3",
+     "tags": []
+    },
+    {
+     "url": "http://www.openwall.com/lists/oss-security/2026/11/27/4",
+     "tags": []
+    },
+    {
+     "url": "http://www.openwall.com/lists/oss-security/2026/11/27/5",
+     "tags": []
+    },
+    {
+     "url": "http://www.openwall.com/lists/oss-security/2026/11/27/6",
+     "tags": []
+    },
+    {
+     "url": "http://www.openwall.com/lists/oss-security/2026/11/27/7",
+     "tags": []
+    },
+    {
+     "url": "http://www.openwall.com/lists/oss-security/2026/11/27/8",
+     "tags": []
+    }
+   ],
+   "poc": null,
    "remediation": null
   },
   {
@@ -6672,955 +7775,6 @@
    "references": [
     {
      "url": "https://patchstack.com/database/wordpress/plugin/youtube-showcase/vulnerability/wordpress-youtube-showcase-plugin-4-1-0-cross-site-scripting-xss-vulnerability-2?_s_id=cve",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-133986",
-   "published": "2026-11-26T13:16:41.090",
-   "modified": "2026-11-27T16:18:03.700",
-   "score": 7.1,
-   "severity": "HIGH",
-   "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in MotoPress Getwid getwid allows Stored XSS.This issue affects Getwid: from n/a through 3.0.3.",
-   "references": [
-    {
-     "url": "https://patchstack.com/database/wordpress/plugin/getwid/vulnerability/wordpress-getwid-plugin-3-0-3-cross-site-scripting-xss-vulnerability?_s_id=cve",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-133396",
-   "published": "2026-11-27T16:18:03.577",
-   "modified": "2026-11-27T16:18:03.577",
-   "score": null,
-   "severity": null,
-   "description": "Joomla Extension - nextendweb.com - Stored XSS in thumbnail widget captions in Smart Slider 3 extension 3.0.0-3.5.1.41 - Slide titles and descriptions were output unfiltered by the thumbnail widget, allowing script injection through slider settings or generator data. Fixed in Smart Slider 3 Free 3.5.1.42.",
-   "references": [
-    {
-     "url": "https://smartslider3.com/",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-133364",
-   "published": "2026-11-27T16:18:03.453",
-   "modified": "2026-11-27T16:18:03.453",
-   "score": null,
-   "severity": null,
-   "description": "Joomla Extension - nextendweb.com - Stored XSS in link action handlers in Smart Slider 3 extension 3.0.0-3.5.1.41 - Arguments of ScrollTo and SlideEvent link actions were inserted into onclick handlers without encoding, allowing script injection through slider settings or generator data. Fixed in Smart Slider 3 Free 3.5.1.42.",
-   "references": [
-    {
-     "url": "https://smartslider3.com/",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-133363",
-   "published": "2026-11-27T16:18:03.330",
-   "modified": "2026-11-27T16:18:03.330",
-   "score": null,
-   "severity": null,
-   "description": "Joomla Extension - nextendweb.com - Stored XSS through insufficient link scheme validation in Smart Slider 3 extension 3.0.0-3.5.1.41 - Link targets and link attributes were only checked for a lowercase javascript: prefix, allowing obfuscated script URLs to be stored and executed. Fixed in Smart Slider 3 Free 3.5.1.42.",
-   "references": [
-    {
-     "url": "https://smartslider3.com/",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-130828",
-   "published": "2026-11-27T16:18:03.173",
-   "modified": "2026-11-27T16:18:03.280",
-   "score": 6.5,
-   "severity": "MEDIUM",
-   "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WPTasty AWP Classifieds another-wordpress-classifieds-plugin allows Stored XSS.This issue affects AWP Classifieds: from n/a through 4.4.10.",
-   "references": [
-    {
-     "url": "https://patchstack.com/database/wordpress/plugin/another-wordpress-classifieds-plugin/vulnerability/wordpress-awp-classifieds-plugin-4-4-10-cross-site-scripting-xss-vulnerability-2?_s_id=cve",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-129071",
-   "published": "2026-11-26T14:17:21.917",
-   "modified": "2026-11-27T16:18:03.060",
-   "score": 7.1,
-   "severity": "HIGH",
-   "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in RomanCode MapSVG mapsvg-lite-interactive-vector-maps allows Reflected XSS.This issue affects MapSVG: from n/a through 9.0.8.",
-   "references": [
-    {
-     "url": "https://patchstack.com/database/wordpress/plugin/mapsvg-lite-interactive-vector-maps/vulnerability/wordpress-mapsvg-plugin-9-0-8-cross-site-scripting-xss-vulnerability?_s_id=cve",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-129028",
-   "published": "2026-11-26T13:16:39.590",
-   "modified": "2026-11-27T16:18:02.947",
-   "score": 7.1,
-   "severity": "HIGH",
-   "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Datasolution Colissimo Officiel : Méthodes de livraison pour WooCommerce colissimo-shipping-methods-for-woocommerce allows Stored XSS.This issue affects Colissimo Officiel : Méthodes de livraison pour WooCommerce: from n/a through 3.2.0.",
-   "references": [
-    {
-     "url": "https://patchstack.com/database/wordpress/plugin/colissimo-shipping-methods-for-woocommerce/vulnerability/wordpress-colissimo-officiel-methodes-de-livraison-pour-woocommerce-plugin-3-2-0-cross-site-scripting-xss-vulnerability?_s_id=cve",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-111846",
-   "published": "2026-11-26T13:16:35.893",
-   "modified": "2026-11-27T16:18:02.813",
-   "score": 7.2,
-   "severity": "HIGH",
-   "description": "Missing Authorization vulnerability in WPExperts NOWPayments for WooCommerce nowpayments-for-woocommerce allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects NOWPayments for WooCommerce: from n/a through 1.4.1.",
-   "references": [
-    {
-     "url": "https://patchstack.com/database/wordpress/plugin/nowpayments-for-woocommerce/vulnerability/wordpress-nowpayments-for-woocommerce-plugin-1-4-1-broken-access-control-vulnerability?_s_id=cve",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-104928",
-   "published": "2026-11-27T16:18:02.673",
-   "modified": "2026-11-27T16:18:02.777",
-   "score": 2.8,
-   "severity": "LOW",
-   "description": "The system call verifier z_vrfy_k_thread_stack_space_get() in kernel/thread.c checked the result of K_SYSCALL_OBJ(thread, K_OBJ_THREAD) with the CHECKIF() macro instead of K_OOPS(). CHECKIF() compiles to if (0) when CONFIG_NO_RUNTIME_CHECKS is selected, and becomes an assertion when CONFIG_ASSERT_ON_ERRORS is selected. In both cases, the kernel-object validation result for the user-supplied thread pointer is ignored, or is a no-op when assertions are disabled.\n\nOn builds with CONFIG_USERSPACE, CONFIG_INIT_STACKS and CONFIG_THREAD_STACK_INFO plus one of those check modes, a user-mode thread can call k_thread_stack_space_get() with an arbitrary pointer. That pointer can be a fake struct k_thread in its own memory, or a thread object it has no permission on. z_impl_k_thread_stack_space_get() then dereferences thread->stack_info in supervisor mode and scans memory starting at the attacker-chosen stack_info.start.\n\nThe syscall returns the number of leading 0xAA bytes at that address. This gives an unprivileged thread a limited oracle on arbitrary kernel or peripheral memory, and allows privileged reads of attacker-selected addresses, including MMIO. No write primitive results. The default CONFIG_RUNTIME_ERROR_CHECKS configuration is not affected. The fix replaces the CHECKIF() with K_OOPS() so the object check is always enforced.",
-   "references": [
-    {
-     "url": "https://github.com/zephyrproject-rtos/zephyr/commit/02e50aa056c54bbec45727e27803bdd0cb9ab858",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-9rqv-pm73-2p49",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-102963",
-   "published": "2026-11-27T16:18:02.527",
-   "modified": "2026-11-27T16:18:02.640",
-   "score": 6.5,
-   "severity": "MEDIUM",
-   "description": "dns_resolve_cancel_with_name() in subsys/net/lib/dns/resolve.c looks up the pending query to cancel by DNS id plus a hash of the name the caller originally asked for. When a reply contains only a CNAME, the resolver sends a new query for the alias and overwrites the slot's query_hash with the hash of the alias name. After one or more CNAME hops, cancelling by the original name silently fails with -ENOENT and the query stays pending.\n\nzsock_getaddrinfo() (exec_query() in subsys/net/lib/sockets/getaddrinfo.c) passes a pointer to its stack-local ai_state as the resolver callback context. When its semaphore wait times out, it calls dns_cancel_addr_info_with_name(), ignores the result, and returns. The CNAME re-query restarts the resolver timer, so a CNAME-only response that arrives more than about 100 ms after the query lets the getaddrinfo() wait expire first. The cancel then fails and getaddrinfo() returns. An attacker who can supply DNS responses can trigger this reliably: a malicious or compromised DNS server, an on-path attacker, or any host on the link for mDNS/LLMNR lookups. The device only has to resolve a name with getaddrinfo().\n\nWhen the orphaned query later times out, dns_resolve_cb() writes the status and calls k_sem_give() on the dead stack frame. If the attacker answers the alias query instead, the callback copies attacker-supplied address data through a stale ai_arr pointer read from the reused stack. The result is a kernel fault (denial of service) or memory corruption in the calling thread's stack and whatever memory the stale pointer references.",
-   "references": [
-    {
-     "url": "https://github.com/zephyrproject-rtos/zephyr/commit/50a1257c045af73bc3e00df92728ede68627ffe8",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-j577-282h-9jjr",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-102962",
-   "published": "2026-11-27T16:18:02.343",
-   "modified": "2026-11-27T16:18:02.487",
-   "score": 4.2,
-   "severity": "MEDIUM",
-   "description": "The MCUmgr SMP client matched an incoming response to a pending command in smp_client_response_discover() (subsys/mgmt/mcumgr/smp_client/src/client.c) using only the 8-bit sequence number and the operation. It did not check the transport the response arrived on, or the group and command ID. smp_process_request_packet() hands every MGMT_OP_READ_RSP/MGMT_OP_WRITE_RSP packet received on any SMP transport to smp_client_single_response(), so a response from any SMP peer could complete any pending client command.\n\nOn a device that is both an SMP server (for example over Bluetooth LE or UDP) and an SMP client (CONFIG_SMP_CLIENT, for example using img_mgmt_client to update a companion MCU over UART), a peer on the server transport can send up to 256 forged response packets while a client operation is pending and have one of them accepted as the reply from the managed device. Non-matching responses are dropped silently. The response path bypasses the server command handlers, so restricting which server groups a peer may use does not prevent it.\n\nThe attacker can forge the results of client operations. For example, a forged image-upload offset makes img_mgmt_client_upload() report success after only part of the image was sent, a forged image-state response can report arbitrary versions or flags, and any pending command can be forced to fail. No memory corruption results: the response callbacks bound-check the decoded data. The target's own image validation limits the result to failed or suppressed updates and disrupted management operations. The fix restricts matching to commands sent on the same transport with the same group and command ID. Responses from a different peer on the same transport are still not distinguished.",
-   "references": [
-    {
-     "url": "https://github.com/zephyrproject-rtos/zephyr/commit/7b68698aebe95a761f60d1b3b7621e63b3e67c2c",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-7vjf-63w6-f743",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-132165",
-   "published": "2026-11-26T01:17:10.290",
-   "modified": "2026-11-27T15:25:22.903",
-   "score": 9.8,
-   "severity": "CRITICAL",
-   "description": "Missing Authentication for Critical Function vulnerability in Drupal Drupal core allows Exploiting Incorrectly Configured Access Control Security Levels. This issue affects Drupal core versions: from 0.0.0 to 10.6.22, from 11.0.0 to 11.3.22, from 11.4.0 to 11.4.13.",
-   "references": [
-    {
-     "url": "https://www.drupal.org/sa-core-2026-017",
-     "tags": [
-      "Vendor Advisory"
-     ]
-    },
-    {
-     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-132165",
-     "tags": [
-      "Third Party Advisory",
-      "US Government Resource"
-     ]
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-95461",
-   "published": "2026-11-23T17:18:01.510",
-   "modified": "2026-11-27T15:17:42.083",
-   "score": 6.5,
-   "severity": "MEDIUM",
-   "description": "In HandleRxPacket of logical_link.cc, there is a possible resource exhaustion due to a missing limit on packets buffered for channels that are never opened. This could lead to remote (proximal/adjacent) denial of service with no additional execution privileges needed. User interaction is not needed for exploitation.",
-   "references": [
-    {
-     "url": "https://support.google.com/product-documentation/answer/18972684",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-86586",
-   "published": "2026-11-20T10:17:11.713",
-   "modified": "2026-11-27T15:17:41.950",
-   "score": 4.2,
-   "severity": "MEDIUM",
-   "description": "Certain EZVIZ devices are affected by a replay attack vulnerability (CWE-294). An attacker may intercept communication traffic and replay specific control commands, causing the device to execute unauthorized operations.",
-   "references": [
-    {
-     "url": "https://www.ezviz.com/inter/trust-center/security/security-notice/Replay%20Attack",
-     "tags": []
-    },
-    {
-     "url": "https://www.hikvision.com/en/support/cybersecurity/security-advisory/security-vulnerabilities-in-cloud-function-modules-of-some-hikvision-products/",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-85252",
-   "published": "2026-11-27T15:17:41.823",
-   "modified": "2026-11-27T15:17:41.823",
-   "score": null,
-   "severity": null,
-   "description": "A SQL Injection vulnerability in the Revenue Reports API in Google Cloud Apigee Edge Monetization versions prior to 2026-07-16 (Public Cloud) and OPDK 4.54.00 (Private Cloud) on Apigee Edge Public Cloud and Apigee Edge for Private Cloud (OPDK) allows an authenticated attacker to gain unauthorized read access to the underlying database using crafted report filtering criteria.\n\n\nThis vulnerability was patched on 16 July 2026 in Apigee Edge Public Cloud and in OPDK version 4.54.00.",
-   "references": [
-    {
-     "url": "https://docs.cloud.google.com/apigee/docs/release-notes#October_15_2026",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-80506",
-   "published": "2026-11-27T15:17:41.460",
-   "modified": "2026-11-27T15:17:41.460",
-   "score": 5.5,
-   "severity": "MEDIUM",
-   "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains a Use of Hard-coded Cryptographic Key vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Information exposure.",
-   "references": [
-    {
-     "url": "https://www.dell.com/support/kbdoc/en-cv/000534756/dsa-2026-507-security-update-for-dell-secure-connect-gateway-virtual-edition-multiple-vulnerabilities-version-2",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-80505",
-   "published": "2026-11-27T15:17:41.340",
-   "modified": "2026-11-27T15:17:41.340",
-   "score": 7.3,
-   "severity": "HIGH",
-   "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Access Control vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Information disclosure.",
-   "references": [
-    {
-     "url": "https://www.dell.com/support/kbdoc/en-cv/000534756/dsa-2026-507-security-update-for-dell-secure-connect-gateway-virtual-edition-multiple-vulnerabilities-version-2",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-80364",
-   "published": "2026-11-25T14:17:10.007",
-   "modified": "2026-11-27T15:17:41.223",
-   "score": 7.8,
-   "severity": "HIGH",
-   "description": "Dell Secure Connect Gateway (SCG) Virtual Edition, versions prior to 5.36.00.16, contains a Download of Code Without Integrity Check vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to full compromise of confidentiality, integrity, and availability.",
-   "references": [
-    {
-     "url": "https://www.dell.com/support/kbdoc/en-us/000503504/dsa-2026-386-security-update-for-dell-secure-connect-gateway-virtual-edition-multiple-vulnerabilities",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-80363",
-   "published": "2026-11-25T14:17:09.870",
-   "modified": "2026-11-27T15:17:41.110",
-   "score": 7.8,
-   "severity": "HIGH",
-   "description": "Dell Secure Connect Gateway (SCG) Virtual Edition, versions prior to 5.36.00.16, contains a Use of Hard-coded Credentials vulnerability. A low privileged attacker with local access could potentially exploit this vulnerability, leading to unauthorized access.",
-   "references": [
-    {
-     "url": "https://www.dell.com/support/kbdoc/en-us/000503504/dsa-2026-386-security-update-for-dell-secure-connect-gateway-virtual-edition-multiple-vulnerabilities",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-80291",
-   "published": "2026-11-25T13:17:32.240",
-   "modified": "2026-11-27T15:17:40.910",
-   "score": 8.4,
-   "severity": "HIGH",
-   "description": "Dell Secure Connect Gateway (SCG) Virtual Edition, versions prior to 5.36.00.16, contains a Missing Authentication for Critical Function vulnerability. A local attacker could potentially exploit this vulnerability, leading to unauthorized access to sensitive data, modification of critical resources, and disruption of appliance functionality.",
-   "references": [
-    {
-     "url": "https://www.dell.com/support/kbdoc/en-us/000503504/dsa-2026-386-security-update-for-dell-secure-connect-gateway-virtual-edition-multiple-vulnerabilities",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-80286",
-   "published": "2026-11-25T13:17:31.723",
-   "modified": "2026-11-27T15:17:40.730",
-   "score": 7.3,
-   "severity": "HIGH",
-   "description": "Dell Secure Connect Gateway (SCG) Virtual Edition, versions prior to 5.36.00.16, contains an External Control of File Name or Path vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to unauthorized file access, modification, potentially compromising confidentiality and integrity.",
-   "references": [
-    {
-     "url": "https://www.dell.com/support/kbdoc/en-us/000503504/dsa-2026-386-security-update-for-dell-secure-connect-gateway-virtual-edition-multiple-vulnerabilities",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-80285",
-   "published": "2026-11-25T10:17:16.697",
-   "modified": "2026-11-27T15:17:40.620",
-   "score": 7.8,
-   "severity": "HIGH",
-   "description": "Dell Secure Connect Gateway (SCG) Virtual Edition, versions prior to 5.36.00.16, contains an Execution with Unnecessary Privileges vulnerability. A low privileged attacker with local access could potentially exploit this vulnerability, leading to elevation of privileges.",
-   "references": [
-    {
-     "url": "https://www.dell.com/support/kbdoc/en-us/000503504/dsa-2026-386-security-update-for-dell-secure-connect-gateway-virtual-edition-multiple-vulnerabilities",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-78095",
-   "published": "2026-11-25T11:17:13.147",
-   "modified": "2026-11-27T15:17:40.473",
-   "score": 6.1,
-   "severity": "MEDIUM",
-   "description": "Cross Site Scripting in Markdown renderer in Apache JSPWIKI 2.4 through 3.0.0 on all platforms allows attacker to bypass html encoding techniques to potentially render raw html or javascript in the browser.\nUsers are recommended to upgrade to version 3.0.1, which fixes this issue.",
-   "references": [
-    {
-     "url": "https://lists.apache.org/thread.html/vwfnpv4wfoh7768g4bmdsng55bj8c1rv",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-4642",
-   "published": "2026-11-27T15:17:40.273",
-   "modified": "2026-11-27T15:17:40.273",
-   "score": 6.6,
-   "severity": "MEDIUM",
-   "description": "Incorrect Authorization vulnerability in ABB Relion Protection Relays REX610, ABB Relion Protection Relays RE_611 IEC/CN, ABB Relion Protection Relays RBX615, ABB Relion Protection Relays REF615 ANSI, ABB Relion Protection Relays REF615R ANSI, ABB Relion Protection Relays RER615, ABB Relion Protection Relays REC615, ABB Relion Protection Relays REX615, ABB Relion Protection Relays 615 series IEC, ABB Relion Protection Relays 615 series CN, ABB Relion Protection Relays 615 series ANSI, ABB Relion Protection Relays RER620 ANSI, ABB Relion Protection Relays 620 series ANSI, ABB Relion Protection Relays 620 series IEC/CN, and ABB Substation Merging Unit SMU615.\n\nThis issue affects Relion Protection Relays REX610: 1.0, 1.1, and 1.2; Relion Protection Relays RE_611 IEC/CN: 1.0 and 2.0; Relion Protection Relays RBX615: 1.0 and 2.0; Relion Protection Relays REF615 ANSI: 4.1; Relion Protection Relays REF615R ANSI: 4.0 and 4.0 FP1; Relion Protection Relays RER615: 1.0, 1.1, and 2.0; Relion Protection Relays REC615: 1.0, 1.1, and 2.0; Relion Protection Relays REX615: PCL1 (6.0); Relion Protection Relays 615 series IEC: 3.1, 4.0, 4.0 FP1, 5.0, and 5.0 FP1; Relion Protection Relays 615 series CN: 3.1, 4.1, and 5.0 FP1; Relion Protection Relays 615 series ANSI: 4.0, 4.0 FP1, 4.0 FP2, and 5.0 FP1; Relion Protection Relays RER620 ANSI: 1.1, 1.2, and 1.3; Relion Protection Relays 620 series ANSI: 2.0 and 2.0 FP1; Relion Protection Relays 620 series IEC/CN: 2.0 and 2.0 FP1; Substation Merging Unit SMU615: 1.0.",
-   "references": [
-    {
-     "url": "https://search.abb.com/library/Download.aspx?DocumentID=2NGA002995&LanguageCode=en&DocumentPartId=pdf&Action=Launch",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-4641",
-   "published": "2026-11-27T15:17:40.047",
-   "modified": "2026-11-27T15:17:40.047",
-   "score": 7.4,
-   "severity": "HIGH",
-   "description": "Incorrect Authorization vulnerability in ABB Relion Protection Relays REX610, ABB Relion Protection Relays RE_611 IEC/CN, ABB Relion Protection Relays RBX615, ABB Relion Protection Relays REF615 ANSI, ABB Relion Protection Relays REF615R ANSI, ABB Relion Protection Relays RER615, ABB Relion Protection Relays REC615, ABB Relion Protection Relays REX615, ABB Relion Protection Relays 615 series IEC, ABB Relion Protection Relays 615 series CN, ABB Relion Protection Relays 615 series ANSI, ABB Relion Protection Relays RER620 ANSI, ABB Relion Protection Relays 620 series ANSI, ABB Relion Protection Relays 620 series IEC/CN, ABB Relion Protection Relays REX640, and ABB Substation Merging Unit SMU615.\n\nThis issue affects Relion Protection Relays REX610: 1.0, 1.1, and 1.2; Relion Protection Relays RE_611 IEC/CN: 1.0 and 2.0; Relion Protection Relays RBX615: 1.0 and 2.0; Relion Protection Relays REF615 ANSI: 4.1; Relion Protection Relays REF615R ANSI: 4.0 and 4.0 FP1; Relion Protection Relays RER615: 1.0, 1.1, and 2.0; Relion Protection Relays REC615: 1.0, 1.1, 2.0, and 3.0; Relion Protection Relays REX615: PCL1 (6.0), PCL2 (SW 6.1), and PCL3 (SW 6.2); Relion Protection Relays 615 series IEC: 3.1, 4.0, 4.0 FP1, 5.0, and 5.0 FP1; Relion Protection Relays 615 series CN: 3.1, 4.1, and 5.0 FP1; Relion Protection Relays 615 series ANSI: 4.0, 4.0 FP1, 4.0 FP2, and 5.0 FP1; Relion Protection Relays RER620 ANSI: 1.1, 1.2, and 1.3; Relion Protection Relays 620 series ANSI: 2.0 and 2.0 FP1; Relion Protection Relays 620 series IEC/CN: 2.0 and 2.0 FP1; Relion Protection Relays REX640: PCL1 (1.0), PCL1 (1.1), PCL1 (1.2), PCL1 (1.3), PCL1 (2.0), PCL2 (1.0), PCL2 (1.1), PCL2 (1.2), PCL2 (1.3), PCL2 (2.0), PCL3 (1.0), PCL3 (1.1), PCL3 (1.2), PCL3 (1.3), PCL3 (2.0), PCL4 (1.0), PCL4 (1.1), PCL4 (1.2), PCL4 (1.3), PCL4 (2.0), PCL5 (1.0), PCL5 (1.1), PCL5 (1.2), PCL5 (1.3), PCL5 (2.0), PCL6 (SW 6.1), and PCL7 (SW 6.2); Substation Merging Unit SMU615: 1.0.",
-   "references": [
-    {
-     "url": "https://search.abb.com/library/Download.aspx?DocumentID=2NGA002995&LanguageCode=en&DocumentPartId=pdf&Action=Launch",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-22062",
-   "published": "2026-11-20T00:17:26.170",
-   "modified": "2026-11-27T15:17:39.900",
-   "score": null,
-   "severity": null,
-   "description": "StorageGRID (formerly StorageGRID Webscale) versions 12.1.0 and higher are susceptible to an information exposure vulnerability which allows a remote unauthenticated attacker to acquire low-sensitivity credentials via a Man-in-the-middle attack when certain non-default features are enabled.",
-   "references": [
-    {
-     "url": "https://security.netapp.com/advisory/NTAP-20261119-0025",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135948",
-   "published": "2026-11-27T13:17:24.147",
-   "modified": "2026-11-27T15:17:39.637",
-   "score": 7.1,
-   "severity": "HIGH",
-   "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Themeisle MPG multiple-pages-generator-by-porthas allows Stored XSS.This issue affects MPG: from n/a through 4.2.6.",
-   "references": [
-    {
-     "url": "https://patchstack.com/database/wordpress/plugin/multiple-pages-generator-by-porthas/vulnerability/wordpress-mpg-plugin-4-2-6-cross-site-scripting-xss-vulnerability-2?_s_id=cve",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135585",
-   "published": "2026-11-24T14:18:13.540",
-   "modified": "2026-11-27T15:17:39.490",
-   "score": 8.8,
-   "severity": "HIGH",
-   "description": "Use-after-free in the Layout: Scrolling and Overflow component. This vulnerability was fixed in Firefox 161, Firefox ESR 153.8, Thunderbird 161, and Thunderbird 153.8.",
-   "references": [
-    {
-     "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=2089582",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-131/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-133/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-134/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-135/",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135581",
-   "published": "2026-11-24T14:18:13.107",
-   "modified": "2026-11-27T15:17:39.327",
-   "score": 8.8,
-   "severity": "HIGH",
-   "description": "Use-after-free in the Audio/Video: Playback component. This vulnerability was fixed in Firefox 161, Firefox ESR 153.8, Thunderbird 161, and Thunderbird 153.8.",
-   "references": [
-    {
-     "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=2058376",
-     "tags": []
-    },
-    {
-     "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=2082002",
-     "tags": []
-    },
-    {
-     "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=2083628",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-131/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-133/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-134/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-135/",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135580",
-   "published": "2026-11-24T14:18:13.000",
-   "modified": "2026-11-27T15:17:39.180",
-   "score": 8.8,
-   "severity": "HIGH",
-   "description": "Use-after-free in the JavaScript: WebAssembly component. This vulnerability was fixed in Firefox 161 and Thunderbird 161.",
-   "references": [
-    {
-     "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=2083306",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-131/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-134/",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135565",
-   "published": "2026-11-24T14:18:11.360",
-   "modified": "2026-11-27T15:17:39.037",
-   "score": 8.8,
-   "severity": "HIGH",
-   "description": "Use-after-free in the Graphics component. This vulnerability was fixed in Firefox 161, Firefox ESR 153.8, Thunderbird 161, and Thunderbird 153.8.",
-   "references": [
-    {
-     "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=2068399",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-131/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-133/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-134/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-135/",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135560",
-   "published": "2026-11-24T14:18:10.827",
-   "modified": "2026-11-27T15:17:38.890",
-   "score": 8.8,
-   "severity": "HIGH",
-   "description": "Use-after-free in the Gecko Profiler component. This vulnerability was fixed in Firefox 161, Firefox ESR 115.46, Firefox ESR 153.8, Thunderbird 161, and Thunderbird 153.8.",
-   "references": [
-    {
-     "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1821458",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-131/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-132/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-133/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-134/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-135/",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135557",
-   "published": "2026-11-24T14:18:10.510",
-   "modified": "2026-11-27T15:17:38.740",
-   "score": 8.8,
-   "severity": "HIGH",
-   "description": "Use-after-free in the JavaScript Engine component. This vulnerability was fixed in Firefox 161, Firefox ESR 115.46, Firefox ESR 153.8, Thunderbird 161, and Thunderbird 153.8.",
-   "references": [
-    {
-     "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=2091345",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-131/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-132/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-133/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-134/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-135/",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135555",
-   "published": "2026-11-24T14:18:10.300",
-   "modified": "2026-11-27T15:17:38.590",
-   "score": 8.8,
-   "severity": "HIGH",
-   "description": "Use-after-free in the XML component. This vulnerability was fixed in Firefox 161, Firefox ESR 115.46, Firefox ESR 153.8, Thunderbird 161, and Thunderbird 153.8.",
-   "references": [
-    {
-     "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=2090902",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-131/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-132/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-133/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-134/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-135/",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135553",
-   "published": "2026-11-24T14:18:10.083",
-   "modified": "2026-11-27T15:17:38.437",
-   "score": 8.8,
-   "severity": "HIGH",
-   "description": "Use-after-free in the DOM: Core & HTML component. This vulnerability was fixed in Firefox 161, Firefox ESR 115.46, Firefox ESR 153.8, Thunderbird 161, and Thunderbird 153.8.",
-   "references": [
-    {
-     "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=2090897",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-131/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-132/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-133/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-134/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-135/",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135538",
-   "published": "2026-11-24T14:18:08.070",
-   "modified": "2026-11-27T15:17:38.290",
-   "score": 8.8,
-   "severity": "HIGH",
-   "description": "Use-after-free in the Graphics: ImageLib component. This vulnerability was fixed in Firefox 161, Firefox ESR 115.46, Firefox ESR 153.8, Thunderbird 161, and Thunderbird 153.8.",
-   "references": [
-    {
-     "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=2089680",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-131/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-132/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-133/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-134/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-135/",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135534",
-   "published": "2026-11-24T14:18:07.643",
-   "modified": "2026-11-27T15:17:38.147",
-   "score": 8.8,
-   "severity": "HIGH",
-   "description": "Use-after-free in the DOM: Core & HTML component. This vulnerability was fixed in Firefox 161, Firefox ESR 115.46, Firefox ESR 153.8, Thunderbird 161, and Thunderbird 153.8.",
-   "references": [
-    {
-     "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=2088670",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-131/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-132/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-133/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-134/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-135/",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135532",
-   "published": "2026-11-24T14:18:07.430",
-   "modified": "2026-11-27T15:17:37.993",
-   "score": 8.8,
-   "severity": "HIGH",
-   "description": "Use-after-free in the Networking component. This vulnerability was fixed in Firefox 161, Firefox ESR 153.8, Thunderbird 161, and Thunderbird 153.8.",
-   "references": [
-    {
-     "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=2088539",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-131/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-133/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-134/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-135/",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135517",
-   "published": "2026-11-24T14:18:05.840",
-   "modified": "2026-11-27T15:17:37.823",
-   "score": 8.8,
-   "severity": "HIGH",
-   "description": "Use-after-free in the Networking: Cache component. This vulnerability was fixed in Firefox 161, Firefox ESR 115.46, Firefox ESR 153.8, Thunderbird 161, and Thunderbird 153.8.",
-   "references": [
-    {
-     "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=2079465",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-131/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-132/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-133/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-134/",
-     "tags": []
-    },
-    {
-     "url": "https://www.mozilla.org/security/advisories/mfsa2026-135/",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135032",
-   "published": "2026-11-27T14:17:03.667",
-   "modified": "2026-11-27T15:17:37.720",
-   "score": 7.5,
-   "severity": "HIGH",
-   "description": "Missing Authorization vulnerability in Everest Forms Everest Forms everest-forms allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Everest Forms: from n/a through 3.6.4.",
-   "references": [
-    {
-     "url": "https://patchstack.com/database/wordpress/plugin/everest-forms/vulnerability/wordpress-everest-forms-plugin-3-6-4-broken-access-control-vulnerability?_s_id=cve",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134983",
-   "published": "2026-11-27T14:17:02.930",
-   "modified": "2026-11-27T15:17:37.610",
-   "score": 7.1,
-   "severity": "HIGH",
-   "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Muralidharan Ramasamy Push Notification for Post and BuddyPress push-notification-for-post-and-buddypress allows Stored XSS.This issue affects Push Notification for Post and BuddyPress: from n/a through 3.24.",
-   "references": [
-    {
-     "url": "https://patchstack.com/database/wordpress/plugin/push-notification-for-post-and-buddypress/vulnerability/wordpress-push-notification-for-post-and-buddypress-plugin-3-24-cross-site-scripting-xss-vulnerability?_s_id=cve",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134963",
-   "published": "2026-11-27T13:17:23.347",
-   "modified": "2026-11-27T15:17:37.503",
-   "score": 9.9,
-   "severity": "CRITICAL",
-   "description": "Improper Control of Generation of Code ('Code Injection') vulnerability in Webdeclic WPMasterToolKit wpmastertoolkit allows Code Injection.This issue affects WPMasterToolKit: from n/a through 2.26.1.",
-   "references": [
-    {
-     "url": "https://patchstack.com/database/wordpress/plugin/wpmastertoolkit/vulnerability/wordpress-wpmastertoolkit-plugin-2-26-1-arbitrary-code-execution-vulnerability-2?_s_id=cve",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-133738",
-   "published": "2026-11-25T11:17:09.263",
-   "modified": "2026-11-27T15:17:37.373",
-   "score": null,
-   "severity": null,
-   "description": "Vulnerability involving the exposure of sensitive information in the ver_usuarios endpoint. The JSON response includes data that is not required for the query and which should remain restricted, such as Argon2id password hashes, TOTP secrets, internal configuration flags, email addresses, telephone numbers and dates of last access. An authenticated user querying this resource can access this confidential information, which is sent directly to the web client.",
-   "references": [
-    {
-     "url": "https://www.incibe.es/en/incibe-cert/notices/aviso/multiple-vulnerabilities-vorecol-web-platform",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-133720",
-   "published": "2026-11-27T13:17:22.543",
-   "modified": "2026-11-27T15:17:37.263",
-   "score": 7.1,
-   "severity": "HIGH",
-   "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WP Socio WP Telegram Widget and Join Link wptelegram-widget allows Reflected XSS.This issue affects WP Telegram Widget and Join Link: from n/a through 2.2.16.",
-   "references": [
-    {
-     "url": "https://patchstack.com/database/wordpress/plugin/wptelegram-widget/vulnerability/wordpress-wp-telegram-widget-and-join-link-plugin-2-2-16-cross-site-scripting-xss-vulnerability?_s_id=cve",
      "tags": []
     }
    ],
