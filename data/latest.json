@@ -1,8 +1,728 @@
 {
- "updated": "2026-11-28T18:34:08Z",
- "watermark": "2026-11-28T18:34:08",
+ "updated": "2026-11-29T00:08:14Z",
+ "watermark": "2026-11-29T00:08:14",
  "count": 300,
  "cves": [
+  {
+   "id": "CVE-2026-84040",
+   "published": "2026-11-28T23:16:58.103",
+   "modified": "2026-11-28T23:16:58.103",
+   "score": null,
+   "severity": null,
+   "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+   "references": [],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138091",
+   "published": "2026-11-28T23:16:57.900",
+   "modified": "2026-11-28T23:16:58.040",
+   "score": 10.0,
+   "severity": "CRITICAL",
+   "description": "A vulnerability was identified in Tenda AC10U 15.03.06.48. This affects the function TendaTelnet of the file /goform/telnet of the component Web UI. The manipulation leads to missing authentication. The attack is possible to be carried out remotely. The exploit is publicly available and might be used.",
+   "references": [
+    {
+     "url": "https://github.com/qwq-nm/CVE/tree/18f733ab4be59979078a45fe74420c76b5deccdb/CVE4",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138091",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1071535",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445008",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445008/cti",
+     "tags": []
+    },
+    {
+     "url": "https://www.tenda.com.cn/",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138090",
+   "published": "2026-11-28T23:16:57.713",
+   "modified": "2026-11-28T23:16:57.850",
+   "score": 10.0,
+   "severity": "CRITICAL",
+   "description": "A vulnerability was determined in Tenda AC10U 15.03.06.48. Affected by this issue is the function ate_ifconfig_set of the file /bin/httpd of the component ATE Service. Executing a manipulation can lead to os command injection. The attack can be executed remotely. The exploit has been publicly disclosed and may be utilized.",
+   "references": [
+    {
+     "url": "https://github.com/qwq-nm/CVE/tree/99748fed609c9e6bbf4804d809fd570caa440861/cve3",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/qwq-nm/CVE/tree/99748fed609c9e6bbf4804d809fd570caa440861/cve3/poc",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138090",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1071530",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445007",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445007/cti",
+     "tags": []
+    },
+    {
+     "url": "https://www.tenda.com.cn/",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138089",
+   "published": "2026-11-28T23:16:57.520",
+   "modified": "2026-11-28T23:16:57.663",
+   "score": 5.3,
+   "severity": "MEDIUM",
+   "description": "A vulnerability was found in Youzan ZanProxy up to 5.1.0. Affected by this vulnerability is the function processRedirect of the file src/core/proxy/middleware/rule.ts of the component Forwarding Rule Redirect. Performing a manipulation of the argument Target results in path traversal. Remote exploitation of the attack is possible. The exploit has been made public and could be used. The project was informed of the problem early through an issue report but has not responded yet.",
+   "references": [
+    {
+     "url": "https://github.com/youzan/zan-proxy/issues/152",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138089",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1071458",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445006",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445006/cti",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138088",
+   "published": "2026-11-28T23:16:56.327",
+   "modified": "2026-11-28T23:16:57.470",
+   "score": 5.3,
+   "severity": "MEDIUM",
+   "description": "A vulnerability has been found in SchneeHertz exhentai-manga-manager up to 1.6.16. Affected is the function mangaToLANraragiArchive of the file index.js of the component LAN Browsing Service. Such manipulation leads to missing authentication. The attack may be launched remotely. The exploit has been disclosed to the public and may be used. The reported GitHub issue was closed with the reason \"completed\". However, it was not possible to determine the PR or commit which could have fixed this issue.",
+   "references": [
+    {
+     "url": "https://github.com/SchneeHertz/exhentai-manga-manager/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/SchneeHertz/exhentai-manga-manager/issues/336",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138088",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1071435",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445005",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445005/cti",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-99362",
+   "published": "2026-11-19T15:17:47.803",
+   "modified": "2026-11-28T22:16:52.753",
+   "score": 9.8,
+   "severity": "CRITICAL",
+   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnfsd: preflight SEQUENCE replies before accepting a slot\n\nnfsd4_sequence() narrows the reply buffer to the session's cached\nreply limit before it accepts the slot seqid. A client may negotiate\nca_maxresponsesize_cached down to NFSD_MIN_HDR_SEQ_SZ, and\nnfsd4_alloc_slot() then gives every slot a zero-length sl_data[]. A\nCOMPOUND tag can fill that narrowed buffer until it holds the\nSEQUENCE opcode but not the status word that follows.\nnfsd4_encode_operation() returns without running\nnfsd4_encode_sequence(), so cstate.data_offset stays zero. It leaves\nop->status at nfs_ok as well, so the COMPOUND is treated as having\nsucceeded.\n\nnfsd4_store_cache_entry() declines to cache a lone SEQUENCE that\nreturned an error. That test reads the status the operation\nreported, so it passes here. The copy starts at offset zero and\ntakes the whole reply, RPC and COMPOUND headers included, into the\nzero-length sl_data[]. The COMPOUND tag is copied along with it, so\nthe client picks most of the bytes written past the end of the slot:\n\n  BUG: KASAN: slab-out-of-bounds in read_bytes_from_xdr_buf+0x1bc/0x390\n  Write of size 80 at addr ffff888003a549cd by task kunit_try_catch/24\n   __asan_memcpy+0x38/0x60\n   read_bytes_from_xdr_buf+0x1bc/0x390\n   nfsd4_sequence_done+0x5b0/0x810\n   nfs4svc_encode_compoundres+0x1bf/0x240\n\nCheck that the fixed-size SEQUENCE result, plus room for a following\noperation's error status, fits the negotiated limit before narrowing\nthe buffer and consuming the slot seqid. The slot and its reply\ncache are left unchanged, as RFC 8881 Section 2.10.6.1.2 requires of\nan error returned from SEQUENCE.",
+   "references": [
+    {
+     "url": "https://git.kernel.org/stable/c/1a5a227bca6a8a9f9d31230697aeb84c62a21da6",
+     "tags": []
+    },
+    {
+     "url": "https://git.kernel.org/stable/c/35ff1a7a7e3835c3e974bc5c45d335897564ceae",
+     "tags": []
+    },
+    {
+     "url": "https://git.kernel.org/stable/c/37fc2ec211630360e9aefcaaec8730db964645f2",
+     "tags": []
+    },
+    {
+     "url": "https://git.kernel.org/stable/c/6a26c5473bb112d8420ffd48d5331bc5fb5a2065",
+     "tags": []
+    },
+    {
+     "url": "https://git.kernel.org/stable/c/aff12e327620258123f847d7d06565f4555c5cb4",
+     "tags": []
+    },
+    {
+     "url": "https://git.kernel.org/stable/c/cd303eb29cf34a6780f4c42aca5b8ca4a05a5d59",
+     "tags": []
+    },
+    {
+     "url": "https://git.kernel.org/stable/c/ed98b0c57e5e84290c5b35428144ab26778905f3",
+     "tags": []
+    },
+    {
+     "url": "https://git.kernel.org/stable/c/fa85acf074f000ad3d1a5ffb703128ff97de983d",
+     "tags": []
+    },
+    {
+     "url": "http://www.openwall.com/lists/oss-security/2026/11/28/2",
+     "tags": []
+    },
+    {
+     "url": "https://lists.debian.org/debian-lts-announce/2026/11/msg00069.html",
+     "tags": []
+    }
+   ],
+   "poc": [
+    {
+     "name": "Anhydrite/nfs2root",
+     "url": "https://github.com/Anhydrite/nfs2root",
+     "description": "NFS2ROOT — CVE-2026-99362",
+     "stars": 1,
+     "updated": "2026-11-28T18:52:41Z"
+    },
+    {
+     "name": "suominen/CVE-2026-99362",
+     "url": "https://github.com/suominen/CVE-2026-99362",
+     "description": "",
+     "stars": 0,
+     "updated": "2026-11-27T08:43:05Z"
+    },
+    {
+     "name": "Quaerendir/cve-2026-99362-audit",
+     "url": "https://github.com/Quaerendir/cve-2026-99362-audit",
+     "description": "Read-only audit for CVE-2026-99362 (NFS2Root): Linux kernel nfsd NFSv4.1 SEQUENCE slab overflow, remote and unauthenticated. POSIX sh.",
+     "stars": 0,
+     "updated": "2026-11-28T10:55:33Z"
+    },
+    {
+     "name": "ansonhsu-ai/proxmox-nfs2root-cve-2026-99362-ste",
+     "url": "https://github.com/ansonhsu-ai/proxmox-nfs2root-cve-2026-99362-ste",
+     "description": "",
+     "stars": 0,
+     "updated": "2026-11-28T05:52:10Z"
+    },
+    {
+     "name": "al00000000al/nfs2root_demo",
+     "url": "https://github.com/al00000000al/nfs2root_demo",
+     "description": "NFS2ROOT (CVE-2026-99362) local lab demo — QEMU PoC; authorized testing only",
+     "stars": 0,
+     "updated": "2026-11-28T03:15:01Z"
+    }
+   ],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138087",
+   "published": "2026-11-28T22:16:52.540",
+   "modified": "2026-11-28T22:16:52.680",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "A flaw has been found in linhaojun857 aurora up to 07e9524caacf6ceb021f3408e73f900f230d05f2. This impacts the function generalKey of the file aurora-springboot/src/main/resources/application-prod.yml of the component JWT Token Service. This manipulation of the argument secret causes use of hard-coded cryptographic key\r . The attack may be initiated remotely. The exploit has been published and may be used. This product uses a rolling release model to deliver continuous updates. As a result, specific version information for affected or updated releases is not available. The project was informed of the problem early through an issue report but has not responded yet.",
+   "references": [
+    {
+     "url": "https://github.com/linhaojun857/aurora/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/linhaojun857/aurora/issues/185",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138087",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1071383",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445004",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445004/cti",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138086",
+   "published": "2026-11-28T22:16:51.407",
+   "modified": "2026-11-28T22:16:52.490",
+   "score": 6.5,
+   "severity": "MEDIUM",
+   "description": "A security vulnerability has been detected in wonderunit storyboarder 3.0.0. The impacted element is the function MobileServer of the file src/js/express-app/app.js. The manipulation leads to missing authentication. The attack can be initiated remotely. The exploit has been disclosed publicly and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
+   "references": [
+    {
+     "url": "https://github.com/wonderunit/storyboarder/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/wonderunit/storyboarder/issues/2682",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138086",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1071376",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445002",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445002/cti",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138085",
+   "published": "2026-11-28T21:17:07.153",
+   "modified": "2026-11-28T21:17:07.303",
+   "score": 6.3,
+   "severity": "MEDIUM",
+   "description": "A weakness has been identified in ThingsBoard up to 4.2.2.7/4.3.1.7/4.4.0. The affected element is the function downloadTestReport of the file application/src/main/java/org/thingsboard/server/controller/DashboardReportController.java of the component Report Service. Executing a manipulation of the argument userId can lead to authorization bypass. It is possible to launch the attack remotely. The exploit has been made available to the public and could be used for attacks. Upgrading to version 4.2.2.8, 4.3.1.8 and 4.4.1 is sufficient to fix this issue. This patch is called 6d972420afead072ba094963592c02ca40b9445c. The affected component should be upgraded.",
+   "references": [
+    {
+     "url": "https://github.com/thingsboard/thingsboard/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/thingsboard/thingsboard/commit/6d972420afead072ba094963592c02ca40b9445c",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/thingsboard/thingsboard/releases/tag/v4.4.1",
+     "tags": []
+    },
+    {
+     "url": "https://rcn42oazznuk.feishu.cn/file/HB60bv8NnoBtnbx1mFBcPi0Hn5e",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138085",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1071345",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445001",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445001/cti",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138084",
+   "published": "2026-11-28T21:17:06.963",
+   "modified": "2026-11-28T21:17:07.107",
+   "score": 6.3,
+   "severity": "MEDIUM",
+   "description": "A security flaw has been discovered in DefaultFuction Sales and Inventory Management System Project In PHP 1.0. Impacted is an unknown function of the file /pages/emp_edit.php. Performing a manipulation of the argument ID results in sql injection. It is possible to initiate the attack remotely. The exploit has been released to the public and may be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.",
+   "references": [
+    {
+     "url": "https://github.com/DefaultFuction/Sales-and-Inventory-System/issues/5",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138084",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1071332",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445000",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445000/cti",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138083",
+   "published": "2026-11-28T21:17:06.773",
+   "modified": "2026-11-28T21:17:06.920",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "A vulnerability was found in 2227324689 gpmall up to c5dd5bacb052e2d4afda5ed1f7f07c17428192d5. This issue affects the function creatJwtToken/freeJwt of the file user-service/user-provider/src/main/java/com/gpmall/user/utils/JwtTokenUtils.java. Performing a manipulation results in use of hard-coded cryptographic key\r . The attack is possible to be carried out remotely. The exploit has been made public and could be used. This product adopts a rolling release strategy to maintain continuous delivery. Therefore, version details for affected or updated releases cannot be specified. The project was informed of the problem early through an issue report but has not responded yet.",
+   "references": [
+    {
+     "url": "https://github.com/2227324689/gpmall/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/2227324689/gpmall/issues/226",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138083",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1069789",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/444988",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/444988/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138082",
+   "published": "2026-11-28T21:17:06.570",
+   "modified": "2026-11-28T21:17:06.727",
+   "score": 10.0,
+   "severity": "CRITICAL",
+   "description": "A vulnerability has been found in Tenda AC10U 15.03.06.48_multi_TDE01. This vulnerability affects the function ate_ifconfig_set of the file /bin/httpd of the component ATE Service. Such manipulation leads to os command injection. The attack can be executed remotely. The exploit has been disclosed to the public and may be used.",
+   "references": [
+    {
+     "url": "https://github.com/qwq-nm/CVE/tree/dbcc7f5efc5075d62610224c1d8e6b2bb66c83d2/CVE3",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138082",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1069611",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/444987",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/444987/cti",
+     "tags": []
+    },
+    {
+     "url": "https://www.tenda.com.cn/",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138081",
+   "published": "2026-11-28T20:17:50.930",
+   "modified": "2026-11-28T20:17:51.073",
+   "score": 4.3,
+   "severity": "MEDIUM",
+   "description": "A flaw has been found in alexta69 MeTube up to 2026.09.23. This affects the function _read_json_request of the file /add of the component State-Changing HTTP Endpoint. This manipulation causes cross-site request forgery. Remote exploitation of the attack is possible. The exploit has been published and may be used. Upgrading to version 2026.09.25 is able to mitigate this issue. You should upgrade the affected component.",
+   "references": [
+    {
+     "url": "https://github.com/alexta69/metube/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/alexta69/metube/issues/1085",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/alexta69/metube/releases/tag/2026.09.25",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/alexta69/metube/security/advisories/GHSA-cxj8-27g9-669f",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138081",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1069177",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/444986",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/444986/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138080",
+   "published": "2026-11-28T20:17:50.740",
+   "modified": "2026-11-28T20:17:50.880",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "A vulnerability was detected in TencentCloud Octop up to 1.0.3b7. Affected by this issue is the function _enforce_wizard_token_phase of the file src/octop/api/routers/setup.py of the component Setup Wizard. The manipulation results in missing authentication. The attack may be launched remotely. The exploit is now public and may be used. Upgrading to version 1.0.3b8 can resolve this issue. The patch is identified as 5670016f1259405f1ffa0876bdbf8a44190adb25. It is advisable to upgrade the affected component.",
+   "references": [
+    {
+     "url": "https://github.com/TencentCloud/Octop/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/TencentCloud/Octop/commit/5670016f1259405f1ffa0876bdbf8a44190adb25",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/TencentCloud/Octop/issues/2732",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/TencentCloud/Octop/pull/3050",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/TencentCloud/Octop/releases/tag/v1.0.3b8",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138080",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1069100",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/444985",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/444985/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138079",
+   "published": "2026-11-28T20:17:50.537",
+   "modified": "2026-11-28T20:17:50.690",
+   "score": 7.4,
+   "severity": "HIGH",
+   "description": "A security vulnerability has been detected in TencentCloud Octop up to 1.0.3b7. Affected by this vulnerability is the function _workspace_io_path of the file src/octop/api/routers/workspace.py of the component Workspace File API. The manipulation of the argument path leads to path traversal. The attack may be initiated remotely. Upgrading to version 1.0.3b8 addresses this issue. The identifier of the patch is 5670016f1259405f1ffa0876bdbf8a44190adb25. Upgrading the affected component is advised.",
+   "references": [
+    {
+     "url": "https://github.com/TencentCloud/Octop/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/TencentCloud/Octop/commit/5670016f1259405f1ffa0876bdbf8a44190adb25",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/TencentCloud/Octop/issues/2733",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/TencentCloud/Octop/pull/3050",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/TencentCloud/Octop/releases/tag/v1.0.3b8",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138079",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1069099",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/444984",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/444984/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138078",
+   "published": "2026-11-28T20:17:50.337",
+   "modified": "2026-11-28T20:17:50.483",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "A weakness has been identified in 0x2E fusion up to 1.3.0. Affected is an unknown function of the file backend/internal/handler/fever.go of the component Fever API. Executing a manipulation can lead to hard-coded credentials. The attack can be launched remotely. Upgrading to version 1.3.1 is able to address this issue. This patch is called c281770cfb308d6ab31ac5c91650fe14357e0082. It is recommended to upgrade the affected component.",
+   "references": [
+    {
+     "url": "https://github.com/0x2E/fusion/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/0x2E/fusion/commit/c281770cfb308d6ab31ac5c91650fe14357e0082",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/0x2E/fusion/issues/276",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/0x2E/fusion/pull/287",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/0x2E/fusion/releases/tag/v1.3.1",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138078",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1069098",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/444983",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/444983/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-134401",
+   "published": "2026-11-24T00:17:30.460",
+   "modified": "2026-11-28T20:17:50.157",
+   "score": 9.6,
+   "severity": "CRITICAL",
+   "description": "Improper input validation in Variations in Google Chrome prior to 158.0.8127.88 allowed a remote attacker to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: Critical)",
+   "references": [
+    {
+     "url": "https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_01734282054.html",
+     "tags": [
+      "Release Notes",
+      "Vendor Advisory"
+     ]
+    },
+    {
+     "url": "https://issues.chromium.org/issues/554051967",
+     "tags": [
+      "Permissions Required"
+     ]
+    },
+    {
+     "url": "https://lists.debian.org/debian-lts-announce/2026/11/msg00075.html",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-126988",
+   "published": "2026-11-28T20:17:49.997",
+   "modified": "2026-11-28T20:17:50.110",
+   "score": 6.1,
+   "severity": "MEDIUM",
+   "description": "The Database for Contact Form 7, WPforms, Elementor forms plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'post_id' parameter in all versions up to, and including, 1.5.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The malicious payload is stored via the unauthenticated Elementor Pro form submission endpoint and is surfaced to administrators through the 'Entries by Same User' box, which correlates entries by the attacker-controlled vx_user cookie value with no form restriction, allowing a payload-carrying entry to be reached from an ordinary clean entry. Successful exploitation additionally requires an action by an administrator — the attacker cannot trigger the vulnerability on their own.",
+   "references": [
+    {
+     "url": "https://plugins.trac.wordpress.org/browser/contact-form-entries/tags/1.5.5/contact-form-entries.php#L3113",
+     "tags": []
+    },
+    {
+     "url": "https://plugins.trac.wordpress.org/browser/contact-form-entries/tags/1.5.5/contact-form-entries.php#L630",
+     "tags": []
+    },
+    {
+     "url": "https://plugins.trac.wordpress.org/browser/contact-form-entries/tags/1.5.5/includes/data.php#L564",
+     "tags": []
+    },
+    {
+     "url": "https://plugins.trac.wordpress.org/browser/contact-form-entries/tags/1.5.5/includes/plugin-pages.php#L293",
+     "tags": []
+    },
+    {
+     "url": "https://plugins.trac.wordpress.org/browser/contact-form-entries/tags/1.5.5/templates/crm-entry-box.php#L42",
+     "tags": []
+    },
+    {
+     "url": "https://plugins.trac.wordpress.org/changeset/3830953/contact-form-entries",
+     "tags": []
+    },
+    {
+     "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/b23ff2d7-abd2-403c-a9e0-1f3e1b2b1069?source=cve",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
   {
    "id": "CVE-2026-138077",
    "published": "2026-11-28T18:17:27.610",
@@ -8566,410 +9286,6 @@
     },
     {
      "url": "https://www.vulncheck.com/advisories/web-token-jwt-framework-before-3.4.13-dos-via-jwe-jws-multiple-recipients",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137575",
-   "published": "2026-11-26T14:17:26.130",
-   "modified": "2026-11-27T17:17:55.223",
-   "score": 4.3,
-   "severity": "MEDIUM",
-   "description": "Listmonk 4.1.0 through 7.0.0-beta.2 contains an authorization bypass vulnerability in CSV subscriber import that allows list-scoped users to overwrite subscribers outside their permitted lists. Attackers holding subscribers:import and list:manage on one list can import CSV rows with victims' emails and overwrite enabled to modify names, attributes, and list memberships.",
-   "references": [
-    {
-     "url": "https://github.com/knadh/listmonk/blob/v7.0.0-beta.2/queries/subscribers.sql#L115-L126",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/knadh/listmonk/commit/443d0170e0b637efa7ab96e727e0faa94b8aa7d3",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/listmonk-4.1.0-through-7.0.0-beta.2-incorrect-authorization-via-csv-subscriber-import",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137571",
-   "published": "2026-11-26T14:17:25.477",
-   "modified": "2026-11-27T17:17:55.020",
-   "score": 5.3,
-   "severity": "MEDIUM",
-   "description": "Iceburg CRM through 5.0.0 contains an information disclosure vulnerability that allows unauthenticated attackers to view server configuration through public/v.php calling phpinfo(). Attackers can request v.php directly, bypassing Laravel routing, to obtain PHP version, extensions, INI settings, DOCUMENT_ROOT, and environment variables.",
-   "references": [
-    {
-     "url": "https://github.com/iceburgcrm/iceburgcrm/blob/v5.0.0/public/v.php",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/iceburgcrm/iceburgcrm/issues/31",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/iceburg-crm-through-5.0.0-information-disclosure-via-public-v-php-phpinfo",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137566",
-   "published": "2026-11-26T14:17:24.630",
-   "modified": "2026-11-27T17:17:54.860",
-   "score": 8.8,
-   "severity": "HIGH",
-   "description": "Argo Workflows 3.0.0 through 3.7.18, 4.0.0 before 4.0.12, and 4.1.0 before 4.1.4 contains a path traversal vulnerability in the S3, GCS, and Azure Blob artifact drivers. Attackers who can write bucket objects or supply malicious artifact sources can use object keys containing ../ sequences to write arbitrary files in the executor pod, achieving code execution.",
-   "references": [
-    {
-     "url": "https://github.com/argoproj/argo-workflows/blob/v4.1.3/workflow/artifacts/s3/s3.go#L800-L802",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/argoproj/argo-workflows/commit/b5b4d665e9be9b87c115f943584c3e0ae96fe073",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/argoproj/argo-workflows/commit/d087979dfac1f6b1f8a57b44c2ccd6bd55f1d696",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/argoproj/argo-workflows/releases/tag/v4.0.12",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/argoproj/argo-workflows/releases/tag/v4.1.4",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/argoproj/argo-workflows/security/advisories/GHSA-vm9v-p987-xm32",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/argo-workflows-3.0.0-through-3.7.18-before-4.0.12-and-4.1.4-path-traversal-via-artifact-drivers",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137564",
-   "published": "2026-11-26T16:18:10.920",
-   "modified": "2026-11-27T17:17:54.403",
-   "score": 5.9,
-   "severity": "MEDIUM",
-   "description": "web-token jwt-framework and jwt-library before 3.4.13, 4.0.x before 4.0.9, 4.1.x before 4.1.11, and 4.2.x before 4.2.6 (and jwt-encryption through 3.2.10) do not check the key length in JWEBuilder and JWEDecrypter for direct (dir) encryption, so undersized keys are zero-padded. Anyone holding a token issued with a half-size AES-CBC-HMAC key can decrypt it, and an empty key also allows forging tokens the decrypter accepts.",
-   "references": [
-    {
-     "url": "https://github.com/web-token/jwt-framework/security/advisories/GHSA-jc6j-46g2-xwqc",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/web-token-jwt-framework-before-3.4.13-missing-key-size-check-in-direct-encryption",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137559",
-   "published": "2026-11-26T16:18:10.020",
-   "modified": "2026-11-27T17:17:54.133",
-   "score": 5.9,
-   "severity": "MEDIUM",
-   "description": "web-token jwt-framework and jwt-library before 3.4.13, 4.0.x before 4.0.9, 4.1.x before 4.1.11, and 4.2.x before 4.2.6 allow CPU exhaustion because, on PHP without GMP, AbstractECDH falls back to pure PHP curve code that converts unbounded ECDH-ES epk x and y coordinates to big integers before any length check. Unauthenticated attackers who know only the recipient key's curve can send small JWEs with oversized epk coordinates, keeping workers busy for seconds to minutes per token.",
-   "references": [
-    {
-     "url": "https://github.com/web-token/jwt-framework/security/advisories/GHSA-wwq7-mh3q-hwrh",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/web-token-jwt-framework-before-3.4.13-ecdh-es-dos-via-oversized-epk-coordinate",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137555",
-   "published": "2026-11-26T16:18:09.353",
-   "modified": "2026-11-27T17:17:53.813",
-   "score": 4.6,
-   "severity": "MEDIUM",
-   "description": "Frappe Framework before 15.119.0 and 16.x before 16.32.0 does not neutralize spreadsheet formula elements in user-supplied data included in CSV and XLSX exports, resulting in stored formula injection. Authenticated attackers can store crafted values that are interpreted as formulas when another user opens the exported file in a spreadsheet application.",
-   "references": [
-    {
-     "url": "https://github.com/frappe/frappe/security/advisories/GHSA-c76w-4wg2-hpgf",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/frappe-framework-before-16.32.0-stored-formula-injection-in-csv-and-xlsx-exports",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137549",
-   "published": "2026-11-26T16:18:08.507",
-   "modified": "2026-11-27T17:17:53.670",
-   "score": 7.5,
-   "severity": "HIGH",
-   "description": "pypdf before 7.0.1 contains a resource exhaustion vulnerability in image loading because data size estimates for some image modes are too low, defeating limits for filters without their own size limit. Attackers can craft a PDF whose images, when loaded, cause large memory usage and denial of service.",
-   "references": [
-    {
-     "url": "https://github.com/py-pdf/pypdf/security/advisories/GHSA-fhff-j4m8-439h",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/pypdf-before-7.0.1-excessive-memory-usage-via-crafted-pdf-images",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137545",
-   "published": "2026-11-26T16:18:07.773",
-   "modified": "2026-11-27T17:17:53.253",
-   "score": 6.5,
-   "severity": "MEDIUM",
-   "description": "Coder 2.9.0 before 2.29.27, 2.30.0 before 2.34.12, 2.35.0 before 2.35.9, 2.36.0 before 2.36.7, and 2.37.0 before 2.37.3 contains a nil pointer dereference in the tailnet coordinator, which reads UpdateSelf.Node fields during authorization without checking that Node is set. An authenticated user or workspace agent token holder can send a CoordinateRequest with UpdateSelf present but Node empty to crash coderd, disconnecting all users on the affected replica.",
-   "references": [
-    {
-     "url": "https://github.com/coder/coder/security/advisories/GHSA-7hf9-gp2x-ppfm",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/coder-2.37.0-before-2.37.3-dos-via-nil-node-in-tailnet-updateself",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137540",
-   "published": "2026-11-26T16:18:06.913",
-   "modified": "2026-11-27T17:17:53.073",
-   "score": 5.3,
-   "severity": "MEDIUM",
-   "description": "Tornado before 6.6.1 contains an information disclosure vulnerability in StaticFileHandler on Windows that allows unauthenticated attackers to read NTFS Alternate Data Streams by appending :streamname to URL paths. Attackers can request stream paths that pass the get_absolute_path and _check_in_root prefix checks to read hidden stream content, such as stored secrets or Zone.Identifier source data.",
-   "references": [
-    {
-     "url": "https://github.com/tornadoweb/tornado/security/advisories/GHSA-p3r8-9mfh-25p7",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/tornado-before-6.6.1-ntfs-alternate-data-stream-disclosure-via-staticfilehandler",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137539",
-   "published": "2026-11-26T20:17:24.283",
-   "modified": "2026-11-27T17:17:52.920",
-   "score": 8.8,
-   "severity": "HIGH",
-   "description": "lastversion before 3.6.20 contains a path traversal vulnerability in extract_tar() that allows attackers to write files outside the extraction directory via tar symlink members. Attackers controlling a project's release assets can craft a tarball with a symlink followed by a file beneath it, writing files like usercustomize.py to achieve code execution.",
-   "references": [
-    {
-     "url": "https://github.com/dvershinin/lastversion/blob/17e18ae09ad3038bc4a09e5026405d614eacd7b7/src/lastversion/utils.py#L348-L391",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/dvershinin/lastversion/commit/feb362e7af52c03063755dbbce82ff53ff4bafbf",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/dvershinin/lastversion/issues/246",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/dvershinin/lastversion/releases/tag/v3.6.20",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/lastversion-before-3.6.20-arbitrary-file-write-via-tar-symlink-members",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137535",
-   "published": "2026-11-26T16:18:06.230",
-   "modified": "2026-11-27T17:17:52.757",
-   "score": 6.4,
-   "severity": "MEDIUM",
-   "description": "ToolJet before 3.21.96-LTS contains an information disclosure vulnerability that allows authenticated low-privilege users to recover plaintext workspace secret constants through OAuth URL generation. Attackers can send POST /api/data-sources/fetch-oauth2-base-url with {{secrets.*}} in source_options and arbitrary organization_id and environment_id to receive secrets, including other workspaces' secrets, in the returned authorization URL.",
-   "references": [
-    {
-     "url": "https://github.com/ToolJet/ToolJet/security/advisories/GHSA-6c72-fxvv-xp9f",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/tooljet-before-3.21.96-lts-secret-disclosure-via-fetch-oauth2-base-url",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137528",
-   "published": "2026-11-26T16:18:05.373",
-   "modified": "2026-11-27T17:17:52.607",
-   "score": 4.3,
-   "severity": "MEDIUM",
-   "description": "ToolJet before 3.21.96-LTS contains an authorization bypass vulnerability that allows authenticated same-organization users to invoke OAuth2 authorization on data sources they cannot configure. Attackers can send POST requests to /api/data-sources/:id/authorize_oauth2 to bind attacker-controlled OAuth credentials or overwrite token state for foreign data sources.",
-   "references": [
-    {
-     "url": "https://github.com/ToolJet/ToolJet/security/advisories/GHSA-hvp6-4m78-gpqh",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/tooljet-before-3.21.96-lts-authorization-bypass-via-authorize-oauth2-data-source-route",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137524",
-   "published": "2026-11-26T16:18:04.690",
-   "modified": "2026-11-27T17:17:52.457",
-   "score": 6.5,
-   "severity": "MEDIUM",
-   "description": "ToolJet from 3.20.84 before 3.21.96-LTS contains an authentication bypass vulnerability in the instance-level SSO sign-in path that hardcodes signup as enabled, ignoring all signup-disable controls. Any user with an account on the configured GitHub or Google identity provider can sign in via the OAuth endpoint to obtain an admin session in a newly created workspace.",
-   "references": [
-    {
-     "url": "https://github.com/ToolJet/ToolJet/security/advisories/GHSA-mqm7-jw6q-g78g",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/tooljet-3.20.84-before-3.21.96-lts-signup-control-bypass-via-instance-level-sso",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137519",
-   "published": "2026-11-26T16:18:03.840",
-   "modified": "2026-11-27T17:17:52.303",
-   "score": 6.3,
-   "severity": "MEDIUM",
-   "description": "ToolJet before 3.21.94-beta contains an improper authorization vulnerability that allows Builders with only data source Delete permission to update global data sources via the PUT /api/data-sources endpoint. Attackers can change a REST data source base URL so later query executions send stored Bearer credentials to an attacker-controlled endpoint.",
-   "references": [
-    {
-     "url": "https://github.com/ToolJet/ToolJet/security/advisories/GHSA-xppg-v9wx-gh3q",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/tooljet-before-3.21.94-beta-improper-authorization-in-data-source-update",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137514",
-   "published": "2026-11-26T16:18:03.143",
-   "modified": "2026-11-27T17:17:52.160",
-   "score": 6.5,
-   "severity": "MEDIUM",
-   "description": "Nodemailer 9.1.0 before 10.4.1 lowercases recipient domains with JavaScript toLowerCase() in _normalizeAddress before UTS-46 mapping, which converts U+1E9E and word-final U+03A3 differently than WHATWG/UTS-46 validators. An unprivileged attacker can submit an address an application's allow-list approves, causing invites or shared links to reach an attacker-registered domain.",
-   "references": [
-    {
-     "url": "https://github.com/nodemailer/nodemailer/security/advisories/GHSA-2g53-87p2-4qq8",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/nodemailer-9.1.0-before-10.4.1-idn-allow-list-bypass-via-tolowercase-domain-normalization",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137509",
-   "published": "2026-11-26T16:18:02.287",
-   "modified": "2026-11-27T17:17:52.007",
-   "score": 7.5,
-   "severity": "HIGH",
-   "description": "Scriban before 7.6.0 contains a resource exhaustion vulnerability that allows template authors to bypass LimitToString by rendering a ScriptObject with many members. Attackers can supply a small template whose ScriptObject.ToString concatenates large member values without length tracking, allocating multi-gigabyte strings and causing memory exhaustion.",
-   "references": [
-    {
-     "url": "https://github.com/scriban/scriban/security/advisories/GHSA-jhv7-5x5p-vh8w",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/scriban-before-7.6.0-limittostring-bypass-via-scriptobject-string-conversion",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137503",
-   "published": "2026-11-26T16:18:01.647",
-   "modified": "2026-11-27T17:17:51.867",
-   "score": 8.1,
-   "severity": "HIGH",
-   "description": "Budibase before 4.0.0 contains a JSON injection vulnerability that allows attackers to inject JSON structure into S3 delete and Google Sheets row fields via unescaped template parameters. Attackers can submit crafted parameters to the queries endpoint to add extra Key entries, deleting chosen S3 objects or overriding Sheets row columns.",
-   "references": [
-    {
-     "url": "https://github.com/Budibase/budibase/security/advisories/GHSA-7h79-cmq7-455p",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/budibase-before-4.0.0-json-injection-via-s3-delete-and-google-sheets-query-fields",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137497",
-   "published": "2026-11-26T16:18:00.477",
-   "modified": "2026-11-27T17:17:51.720",
-   "score": 7.5,
-   "severity": "HIGH",
-   "description": "Budibase before 4.0.0 contains an information disclosure vulnerability that allows unauthenticated attackers to retrieve legacy LiteLLM credentials by querying the public settings endpoint. Attackers can send unauthenticated GET requests to /api/global/configs/public to obtain liteLLM.keyId and secretKey, enabling unauthorized use of tenant LiteLLM resources.",
-   "references": [
-    {
-     "url": "https://github.com/Budibase/budibase/commit/a2ed7806fd4b79b04ed459513b826445514104b3",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/Budibase/budibase/security/advisories/GHSA-c24r-7gmq-4rgm",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/budibase-before-4.0.0-information-disclosure-via-api-global-configs-public",
      "tags": []
     }
    ],
