@@ -1,8 +1,1224 @@
 {
- "updated": "2026-11-29T16:34:20Z",
- "watermark": "2026-11-29T16:34:20",
+ "updated": "2026-11-29T22:56:08Z",
+ "watermark": "2026-11-29T22:56:08",
  "count": 300,
  "cves": [
+  {
+   "id": "CVE-2026-88373",
+   "published": "2026-09-24T17:17:07.197",
+   "modified": "2026-11-29T22:18:15.850",
+   "score": 7.5,
+   "severity": "HIGH",
+   "description": "libde265 commit 4d45a6b contains a NULL pointer dereference vulnerability in the NAL parsing path. When de265_push_NAL() is called with a zero-length NAL unit, the resulting NAL_unit may retain a NULL backing buffer, which is subsequently passed as the destination argument to memcpy() in NAL_unit::set_data(). Although the copy length is zero, this violates the nonnull requirement of memcpy() and results in undefined behavior, causing process termination in UBSan-instrumented builds and denial of service.",
+   "references": [
+    {
+     "url": "https://github.com/strukturag/libde265/commit/f8d324914e43d92af23614f22959cf9eee7bf9ea",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/strukturag/libde265/issues/534",
+     "tags": []
+    },
+    {
+     "url": "https://lists.debian.org/debian-lts-announce/2026/11/msg00079.html",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/strukturag/libde265/issues/534",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138328",
+   "published": "2026-11-29T22:18:15.633",
+   "modified": "2026-11-29T22:18:15.780",
+   "score": 6.3,
+   "severity": "MEDIUM",
+   "description": "A vulnerability was found in chenhg5 cc-connect up to 1.5.1-beta.3. This vulnerability affects the function handleUserMessage of the file platform/wps-agentspace/wpsagentspace.go of the component WPS Agentspace Platform Adapter. The manipulation results in missing authorization. It is possible to launch the attack remotely. The exploit has been made public and could be used. Upgrading to version 1.5.1-beta.4 is able to resolve this issue. The patch is identified as 3c3158303bde48d44af642906633f7673584f9e4. The affected component should be upgraded.",
+   "references": [
+    {
+     "url": "https://github.com/chenhg5/cc-connect/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/chenhg5/cc-connect/commit/3c3158303bde48d44af642906633f7673584f9e4",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/chenhg5/cc-connect/issues/1961",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/chenhg5/cc-connect/pull/1962",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/chenhg5/cc-connect/releases/tag/v1.5.1-beta.4",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138328",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1078327",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445141",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445141/cti",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138315",
+   "published": "2026-11-29T22:18:15.447",
+   "modified": "2026-11-29T22:18:15.590",
+   "score": 4.3,
+   "severity": "MEDIUM",
+   "description": "A vulnerability has been found in CodeAstro Student Management System 1.0.1. This affects an unknown part of the file sms/api.py of the component REST API. The manipulation of the argument student leads to authorization bypass. It is possible to initiate the attack remotely. The exploit has been disclosed to the public and may be used.",
+   "references": [
+    {
+     "url": "https://codeastro.com/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/khanhphamvn222/CVE-codeastro-sms-bola/tree/main",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138315",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1075665",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445140",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445140/cti",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138314",
+   "published": "2026-11-29T22:18:15.243",
+   "modified": "2026-11-29T22:18:15.397",
+   "score": 6.3,
+   "severity": "MEDIUM",
+   "description": "A flaw has been found in RT-Thread up to 5.3.0. Affected by this issue is the function msix_table_remap of the file components/drivers/pci/msi/msi.c of the component PCI MSI Driver/MSI-X Driver. Executing a manipulation can lead to improper validation of array index. The attack requires local access. The exploit has been published and may be used. This patch is called f6857f9fb0f8e1a7e6064ed3078e21587d497ea5. A patch should be applied to remediate this issue.",
+   "references": [
+    {
+     "url": "https://github.com/RT-Thread/rt-thread/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/RT-Thread/rt-thread/commit/f6857f9fb0f8e1a7e6064ed3078e21587d497ea5",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/RT-Thread/rt-thread/issues/11985",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/RT-Thread/rt-thread/pull/11986",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138314",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1075664",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445139",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445139/cti",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-130488",
+   "published": "2026-11-29T22:18:15.110",
+   "modified": "2026-11-29T22:18:15.110",
+   "score": null,
+   "severity": null,
+   "description": "PAGI::FastAPI versions from 1.0.0 before 1.4.0 for Perl serve requests without registered authentication or CSRF middleware in applications built with to_app.\n\nadd_middleware keeps middleware objects in a separate stack. These include PAGI::Middleware classes such as Auth::Basic, and the CSRF middleware that enable_csrf installs. to_app, the entry point the documentation deploys with, never applies that stack, and nothing warns that the middleware does not run. Middleware registered as a code reference is unaffected.\n\nA remote attacker can call protected routes without credentials and forge cross-site state-changing requests.",
+   "references": [
+    {
+     "url": "https://metacpan.org/release/MANWAR/PAGI-FastAPI-v1.4.0/changes",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-95821",
+   "published": "2026-11-29T21:17:02.987",
+   "modified": "2026-11-29T21:17:03.097",
+   "score": 6.5,
+   "severity": "MEDIUM",
+   "description": "The SOCKS5 client in subsys/net/lib/socks/socks.c passes the addresses of two of socks5_tcp_connect()'s own stack variables, method_rsp and cmd_rsp, to net_context_recv() as the user data for the negotiation and CONNECT response callbacks. For a TCP context net_context_recv() reaches net_tcp_recv(), which only stores context->recv_cb and conn->recv_user_data and never removes them. On the success path zsock_connect_ctx() immediately replaces them with zsock_received_cb(), but on every error path nothing did, so the network context was left holding a pointer into a stack frame that had already been destroyed.\n\nAny remote peer acting as the proxy can arm this with a protocol-legal response: answering the method negotiation with NO ACCEPTABLE METHODS (0xFF), sending a bad version byte, returning a non-success REP in the CONNECT reply, or simply stalling until CONFIG_NET_SOCKETS_CONNECT_TIMEOUT expires all make socks5_tcp_connect() return an error while the callbacks stay installed. The dangling pointer is then dereferenced asynchronously from the networking threads: tcp_conn_close() in subsys/net/ip/tcp.c invokes context->recv_cb() on FIN, RST or timeout, and the callback memset()s through the stale pointer, while any further data on the socket reaches net_context_packet_received() and makes net_pkt_read() write peer-supplied bytes there.\n\nThe result is a write of two to four bytes (zeroes on the teardown path, peer-chosen bytes on the data path) into a stack region of the thread that called connect(), at a moment when that thread may have reused the memory for a live frame. The write address is not attacker-controlled, so the practical impact is limited corruption or a crash rather than a directed memory-write primitive; the author observed it as a SEGV in tcp_conn_close() under CONFIG_ASAN. Only configurations with CONFIG_SOCKS enabled and a SOCKS5 proxy configured on the socket are affected.\n\nThe fix routes the error returns through a common exit that calls net_context_recv(ctx, NULL, K_NO_WAIT, NULL), uninstalling the callback and the user-data pointer before the stack frame goes away.",
+   "references": [
+    {
+     "url": "https://github.com/zephyrproject-rtos/zephyr/commit/5bf0cb3eef2f9d5700d35df8e84a8cd52be47af7",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/zephyrproject-rtos/zephyr/pull/126144",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-jc9q-r4vv-8jjx",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138313",
+   "published": "2026-11-29T21:17:02.773",
+   "modified": "2026-11-29T21:17:02.920",
+   "score": 6.3,
+   "severity": "MEDIUM",
+   "description": "A vulnerability was detected in RT-Thread up to 5.3.0. Affected by this vulnerability is the function _graphic_read/_graphic_write of the file components/drivers/graphic/graphic.c of the component Graphic Device Driver. Performing a manipulation of the argument Pos results in out-of-bounds write. The attack requires a local approach. The exploit is now public and may be used. The patch is named 3277e831bfcef03c26158b110f0e925e9c5e71ee. It is suggested to install a patch to address this issue.",
+   "references": [
+    {
+     "url": "https://github.com/RT-Thread/rt-thread/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/RT-Thread/rt-thread/commit/3277e831bfcef03c26158b110f0e925e9c5e71ee",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/RT-Thread/rt-thread/issues/11969",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/RT-Thread/rt-thread/pull/11970",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138313",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1075661",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445138",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445138/cti",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138312",
+   "published": "2026-11-29T21:17:02.577",
+   "modified": "2026-11-29T21:17:02.717",
+   "score": 4.4,
+   "severity": "MEDIUM",
+   "description": "A security vulnerability has been detected in RT-Thread up to 5.3.0. Affected is the function pipe_fops_ioctl of the file components/drivers/ipc/pipe.c of the component POSIX Pipe IPC Driver. Such manipulation leads to out-of-bounds write. The attack needs to be performed locally. The exploit has been disclosed publicly and may be used. The name of the patch is 7b0edb49799630b56aec5c24d639ff530ebcf1a8. Applying a patch is advised to resolve this issue.",
+   "references": [
+    {
+     "url": "https://github.com/RT-Thread/rt-thread/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/RT-Thread/rt-thread/commit/7b0edb49799630b56aec5c24d639ff530ebcf1a8",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/RT-Thread/rt-thread/issues/11958",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/RT-Thread/rt-thread/pull/11971",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138312",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1075659",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445137",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445137/cti",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138311",
+   "published": "2026-11-29T21:17:02.387",
+   "modified": "2026-11-29T21:17:02.530",
+   "score": 7.5,
+   "severity": "HIGH",
+   "description": "A weakness has been identified in RT-Thread 5.3.0. This impacts the function get_rx_value64_of of the file components/dfs/dfs_v1/filesystems/9pfs/dfs_9pfs.c of the component 9PFS Filesystem Driver. This manipulation causes incorrect type conversion. Remote exploitation of the attack is possible. Patch name: 47831b738626b93c6d5700f41b7d52f9253f9625. It is recommended to apply a patch to fix this issue.",
+   "references": [
+    {
+     "url": "https://github.com/RT-Thread/rt-thread/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/RT-Thread/rt-thread/commit/47831b738626b93c6d5700f41b7d52f9253f9625",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/RT-Thread/rt-thread/issues/11868",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/RT-Thread/rt-thread/pull/11876",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138311",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1075658",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445136",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445136/cti",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138310",
+   "published": "2026-11-29T21:17:02.197",
+   "modified": "2026-11-29T21:17:02.340",
+   "score": 5.3,
+   "severity": "MEDIUM",
+   "description": "A security flaw has been discovered in lettoz libnodave up to 0.8.5. This affects the function _daveReadISOPacket of the file nodave.c. The manipulation results in out-of-bounds write. The attack may be launched remotely. The exploit has been released to the public and may be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.",
+   "references": [
+    {
+     "url": "https://sourceforge.net/p/libnodave/bugs/22/",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138310",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1075420",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445135",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445135/cti",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-130477",
+   "published": "2026-11-29T21:17:02.033",
+   "modified": "2026-11-29T21:17:02.140",
+   "score": 8.8,
+   "severity": "HIGH",
+   "description": "In the kernel's user-mode object management, unref_check() in kernel/userspace/userspace.c frees a dynamically allocated kernel object as soon as its permission bitmap becomes empty. It does not check the object type or whether the kernel still uses the object. k_thread_create() keeps pointers to a dynamic struct k_thread (from k_object_alloc(K_OBJ_THREAD)) and a dynamic stack (from k_object_alloc_size(K_OBJ_THREAD_STACK_ELEMENT, ...) or k_thread_stack_alloc() with K_USER) for the whole life of the thread, but nothing in the bitmap records this. z_thread_user_init() gives the new thread permission on its own thread object only, not on its stack. When the thread terminates, halt_thread() calls z_thread_release(), and its z_thread_user_exit() drops all of the thread's permissions. If that leaves the bitmap empty, the thread's own struct k_thread (and a stack it holds the last permission on) is freed before the abort path and the context switch are done with it.\n\nAny user thread with a resource pool can trigger this through syscalls it is allowed to make. If it creates a thread on a dynamic stack and then calls k_object_release() on the stack, or exits, the stack block is freed while the child still runs on it. With CONFIG_GEN_PRIV_STACKS that block also holds the privileged stack and z_stack_data, and the child keeps user-mode access to it. Once the creator has released a dynamic thread object, the thread itself can call k_object_release() on its own thread object and free its struct k_thread while it is running. z_vrfy_k_object_release() checks only that the caller holds permission on the object. If the creator has dropped its permissions, the child's ordinary termination frees the thread object inside halt_thread(). The kernel then still reads and writes the freed memory: thread->stack_obj, the thread state, swap_retval and switch_handle, and CPUs waiting for the halt spin on it. On SMP builds, another CPU can reallocate the memory in that window. All of this needs CONFIG_USERSPACE and CONFIG_DYNAMIC_OBJECTS.\n\nFreed blocks go back to the thread's resource pool, which also serves later kernel allocations such as other dynamic kernel objects and their metadata. A user thread can then read and write kernel heap memory it was never granted, overwrite kernel data later placed there, or control the contents of a struct k_thread that the scheduler still uses. This breaks kernel integrity (P1) and user-mode isolation (P2) from an unprivileged user thread. The supervisor-only k_object_free() states that it is not exposed to user mode because the kernel cannot tell whether an object is still in use, and k_thread_stack_free() refuses to free a stack in use. Dropping permissions gets around both.",
+   "references": [
+    {
+     "url": "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-624h-x2xx-2h3w",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-105415",
+   "published": "2026-11-29T21:17:01.883",
+   "modified": "2026-11-29T21:17:01.990",
+   "score": 7.0,
+   "severity": "HIGH",
+   "description": "The Espressif MCPWM PWM driver (drivers/pwm/pwm_mc_esp32.c) indexed its per-channel configuration array config->channel_config[] with the caller-supplied channel_idx in mcpwm_esp32_set_cycles() without any bounds check; the existing if (!channel) test can never fail. The driver then wrote channel->freq, channel->duty and channel->inverted through the out-of-bounds element and used out-of-bounds timer_id/operator_id/generator_id values to index MCPWM hardware registers.\n\npwm_set_cycles() is a system call, and neither z_vrfy_pwm_set_cycles() nor z_impl_pwm_set_cycles() validates the channel. With CONFIG_USERSPACE enabled on an Espressif RISC-V SoC with PMP (ESP32-C6, and ESP32-C5 in later code), an unprivileged user-mode thread that has been granted access to the MCPWM device can pass an arbitrary channel number and cause the kernel-mode driver to write outside the array.\n\nThe configuration object is a writable static in kernel RAM, so this gives a user thread a partially controlled kernel memory write (and stray peripheral register writes), which can crash the system and may be leveraged for privilege escalation. Builds without CONFIG_USERSPACE are not affected in a security sense, since only trusted code can call the driver. The fix adds a channel bounds check to mcpwm_esp32_set_cycles().",
+   "references": [
+    {
+     "url": "https://github.com/zephyrproject-rtos/zephyr/commit/4e42cd021b1b41e4d80cf56839432adb8360fe88",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-wjc6-4j74-9wrh",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-104930",
+   "published": "2026-11-29T21:17:01.743",
+   "modified": "2026-11-29T21:17:01.850",
+   "score": 5.9,
+   "severity": "MEDIUM",
+   "description": "The STM32 Ethernet driver built with CONFIG_ETH_STM32_HAL_API_V2 can stop receiving permanently after it drops one frame. eth_stm32_rx() in drivers/ethernet/eth_stm32_hal_v2.c drops a received frame when net_pkt_rx_alloc_with_buffer() or net_pkt_write() fails. It releases the frame's DMA buffers and returns NULL. rx_thread() reads that NULL as \"ring empty\" and blocks on rx_int_sem. The HAL only re-arms RX descriptors inside the next HAL_ETH_ReadData() call, because the dropped frame's buffers were still marked in use while HAL_ETH_ReadData() ran. So that frame's descriptors are left without DMA ownership.\n\nThe drop path is reachable over the network. A remote sender can exhaust the RX packet pool (CONFIG_NET_PKT_RX_COUNT defaults to 4) by flooding the device or by filling queues that hold received packets. If the drop happens while the rest of the small descriptor ring is already full and the burst's RX-complete interrupts have been merged, no DMA-owned descriptor is left to raise another interrupt. Nothing then calls HAL_ETH_ReadData() again. Hitting this window is timing-dependent.\n\nWhen it happens, Ethernet reception stays dead after the attack stops and after the packet pool recovers, until the interface is restarted or the device reboots. There is no memory corruption or information disclosure. The fix gives rx_int_sem again after a dropped frame, so the RX thread re-runs HAL_ETH_ReadData() and the descriptors are re-armed.",
+   "references": [
+    {
+     "url": "https://github.com/zephyrproject-rtos/zephyr/commit/51b320b1c2a89c36374593c77abc0d4c9dba6349",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-m9q6-cg3f-c43h",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-104929",
+   "published": "2026-11-29T21:17:01.597",
+   "modified": "2026-11-29T21:17:01.703",
+   "score": 6.5,
+   "severity": "MEDIUM",
+   "description": "The STM32WBA HCI driver (drivers/bluetooth/hci/hci_stm32wba.c) receives every HCI event and ACL/ISO packet from the ST link-layer library through BLECB_Indication(). Returning 1 from this callback, together with setting ll_state_busy, tells the controller that the host has no buffers. The controller then holds the packet and indicates it again later. Before this fix, receive_data() turned every failure from treat_evt(), treat_acl() and treat_iso() into -ENOMEM, and BLECB_Indication() reported it as busy. Malformed packets and packets too large for the host RX buffer were included.\n\nA packet that can never be accepted is therefore re-indicated, rejected and held again indefinitely. Any remote device that can open a BLE connection can trigger this without pairing. The attacker negotiates the LE Data Length Extension and sends an ACL data PDU whose payload exceeds the host RX buffer tailroom. With default configurations, CONFIG_BT_BUF_ACL_RX_SIZE is typically 27 to 70 bytes and CONFIG_BT_HCI_ACL_FLOW_CONTROL is not enabled, while the controller delivers up to 251 bytes. This makes treat_acl() fail its tailroom check on every attempt.\n\nThe result is a permanent stall of the Bluetooth receive path for all connections, plus continuous reprocessing in the cooperative-priority controller workqueue, until the device is reset. Separately, the pre-fix treat_evt() asserted on event-buffer allocation failure, including for discardable advertising reports. With CONFIG_ASSERT=y, an advertising flood during scanning could therefore panic the system. The fix reports busy only for genuine buffer exhaustion (-ENOMEM) and drops all other bad packets. There is no memory corruption; the impact is limited to availability.",
+   "references": [
+    {
+     "url": "https://github.com/zephyrproject-rtos/zephyr/commit/d4039f369d1b03cb44416b57336cc689bed54228",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-h6hh-rjcc-w28j",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-104379",
+   "published": "2026-11-29T21:17:01.450",
+   "modified": "2026-11-29T21:17:01.557",
+   "score": 5.9,
+   "severity": "MEDIUM",
+   "description": "net_if_try_send_data() in subsys/net/ip/net_if.c reads net_pkt_family(pkt) a second time after calling net_ipv6_prepare_for_send(). When that function returns NET_CONTINUE it has already handed the packet off: IPv6 fragmentation (CONFIG_NET_IPV6_FRAGMENT) unreferences it before returning, and the neighbor discovery path queues it on the neighbor's pending queue, from where the RX thread may transmit and free it as soon as a Neighbor Advertisement arrives, or the NS error and timeout paths may free it.\n\nIf the freed net_pkt is reallocated to an IPv4 or ARP packet before the sending thread resumes (the slab free list is LIFO, so the next TX allocation receives it), the stale pointer now reports NET_AF_INET. net_ipv4_prepare_for_send() then runs on a packet the caller does not own, replaces the NET_CONTINUE verdict with NET_OK, and net_if_try_queue_tx() queues the foreign packet for transmission a second time. The packet is then transmitted and unreferenced twice, or the TX thread dereferences an already released buffer.\n\nOn a dual-stack device an adjacent attacker can open this window by answering the device's Neighbor Solicitations while sending IPv4 traffic that makes the stack allocate TX packets, such as ICMPv4 echo requests. The result is a double free or use-after-free of network packet and buffer memory in the kernel network stack, which typically crashes the device. Exploiting it requires winning a race, and ordinary dual-stack traffic can also trigger it.",
+   "references": [
+    {
+     "url": "https://github.com/zephyrproject-rtos/zephyr/commit/a38cb68982a7da25d75151997e1c3e4fe62772d9",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-h75p-j842-39jq",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-104378",
+   "published": "2026-11-29T21:17:01.310",
+   "modified": "2026-11-29T21:17:01.417",
+   "score": 8.8,
+   "severity": "HIGH",
+   "description": "The Synopsys DesignWare I3C controller driver (drivers/i3c/i3c_dw.c) builds one command descriptor per target when issuing a direct CCC in dw_i3c_do_ccc(). It stored payload->targets.num_targets in xfer->ncmds and filled xfer->cmds[i] for every target without checking the count against the size of the cmds[] array (DW_I3C_MAX_CMD_BUF_SIZE, 16 entries). A direct CCC with more than 16 targets wrote command descriptors past the end of struct dw_i3c_xfer, which is embedded in the driver's per-instance struct dw_i3c_data.\n\ni3c_do_ccc() is a system call. On builds with CONFIG_USERSPACE, a user-mode thread that has been granted access to the I3C controller device can supply the payload. In released versions the z_vrfy_i3c_do_ccc() handler only checked that the caller's target array was accessible user memory and placed no upper bound on num_targets; the driver therefore performed the out-of-bounds writes in supervisor mode. The only requirement for each target is an address the controller already knows (the same address may be repeated), and the writes happen before any bus transaction.\n\nThe overflowing descriptors contain values the caller largely controls (data length, defining byte, CCC id, a user buffer pointer and transfer lengths). They overwrite the rest of the driver data, including the device-index table, the deftgts_work work item and device pointer when both controller and target roles are enabled, and any memory that follows. This lets an unprivileged thread corrupt kernel memory, which can lead to privilege escalation or denial of service. In-kernel callers in the tree only issue single-target direct CCCs, so builds without CONFIG_USERSPACE are only exposed to their own application code.",
+   "references": [
+    {
+     "url": "https://github.com/zephyrproject-rtos/zephyr/commit/a7986d606ce0a78060abf1ac37f2dfc69568c7a5",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-gfvp-74wv-q953",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-104377",
+   "published": "2026-11-29T21:17:01.160",
+   "modified": "2026-11-29T21:17:01.273",
+   "score": 3.7,
+   "severity": "LOW",
+   "description": "The Zephyr TFTP client library (subsys/net/lib/tftp/tftp_client.c) reports server ERROR packets to the application through a TFTP_EVT_ERROR event whose evt.param.error.msg field is a bare char * pointing at client->tftp_buf + TFTP_HEADER_SIZE, with no length. RFC 1350 requires the ERROR message to be NUL-terminated, but tftp_get(), tftp_put() and send_data() never checked or enforced this before invoking the callback.\n\nA TFTP server (or an on-path/spoofing attacker able to inject a UDP datagram from the server's address) can answer a client request with a full-size 516-byte ERROR datagram whose message has no terminator. The callback then receives a string that runs to the end of tftp_buf, which is the last member of the application-owned struct tftpc, so any string operation on it (for example the %s logging done by the in-tree sample and net tftp shell callbacks) reads past the end of the object until a stray zero byte is found. A 4-byte ERROR with no message similarly exposes stale, possibly unterminated buffer contents from the previous packet.\n\nThe impact is an out-of-bounds read of memory adjacent to the struct tftpc object in the context of the application callback. Depending on what the application does with the message, this can disclose adjacent memory (e.g. into logs or anything the application forwards) or fault if the read reaches unmapped or protected memory. No out-of-bounds write is possible. The fix NUL-terminates the message inside tftp_buf at the received length, clamped to the last byte of the buffer.",
+   "references": [
+    {
+     "url": "https://github.com/zephyrproject-rtos/zephyr/commit/c6389cc2295be461cd9177090481a1d8a2bb5636",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-g2h6-wxf8-crvg",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-104376",
+   "published": "2026-11-29T21:17:01.013",
+   "modified": "2026-11-29T21:17:01.123",
+   "score": 7.7,
+   "severity": "HIGH",
+   "description": "The kernel object core framework (kernel/obj_core.c) linked every participating kernel object (semaphores, mutexes, message queues, stacks, pipes, events, and so on) into a per-type singly linked list through a sys_snode_t embedded in the object itself. k_obj_core_link() appended the object with sys_slist_append(), and nothing ever unlinked these objects except threads. When an object's storage was freed, went out of scope, or was reused while it was the list tail, the list kept pointing into dead memory. The next k_obj_core_init_and_link() (for example from k_sem_init()) then wrote a pointer through that stale node. Re-initializing the current tail object also made the list self-referential, so k_obj_type_walk_locked() / k_obj_type_walk_unlocked() loop forever.\n\nWhen CONFIG_OBJ_CORE, CONFIG_USERSPACE and CONFIG_DYNAMIC_OBJECTS are all enabled, an unprivileged user-mode thread can trigger this through system calls alone. It allocates a semaphore with k_object_alloc(), initializes it with k_sem_init(), and releases it with k_object_release(). unref_check() then frees the object without unlinking it, and the thread's next k_sem_init() makes the kernel write a kernel pointer into the freed (and possibly reallocated) kernel heap chunk. In kernel-only builds with CONFIG_OBJ_CORE enabled, the same defect corrupts memory during ordinary operation, because k_work_flush() and k_work_cancel_sync() initialize semaphores on the caller's stack.\n\nThe result is supervisor-mode memory corruption that crosses the userspace isolation boundary. It can crash the system, corrupt unrelated kernel objects that reuse the freed memory, or hang any walker of the object-core lists. CONFIG_OBJ_CORE is disabled by default. The fix replaces the intrusive lists with a kernel-owned registry keyed by object address, so the code no longer writes into registered objects' storage.",
+   "references": [
+    {
+     "url": "https://github.com/zephyrproject-rtos/zephyr/commit/8c1692043a2e3bb23544ba3009b8b2092837d516",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-444q-r3f3-h2x4",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-102961",
+   "published": "2026-11-29T21:17:00.840",
+   "modified": "2026-11-29T21:17:00.960",
+   "score": 5.9,
+   "severity": "MEDIUM",
+   "description": "Zephyr's IPv6, IPv4 and IEEE 802.15.4 (6LoWPAN) fragment reassembly implementations each keep a global reassembly cache that two threads modify with no synchronization. In the IPv6 code in subsys/net/ip/ipv6_fragment.c, the receive path runs net_ipv6_handle_fragment_hdr() and reassemble_packet(), and the reassembly_timeout() delayable-work handler runs on the system workqueue. When a datagram completes, reassemble_packet() calls only the non-synchronous k_work_cancel_delayable(), which does not stop a timeout handler that is already running. Separately, reassembly_get() treats a slot as free as soon as its timer is no longer pending, even while that slot's handler is still running. The IPv4 code in subsys/net/ip/ipv4_fragment.c has the same structure. In the 6LoWPAN code in subsys/net/l2/ieee802154/ieee802154_6lo_fragment.c, the reass_timeout() handler frees a cache entry's packet and releases the entry while fragment_add_to_cache() on the receive path may still be using it, and set_reass_cache() re-initializes the entry's timer on every allocation.\n\nA remote, unauthenticated attacker who can send fragmented packets to a device built with CONFIG_NET_IPV6_FRAGMENT, CONFIG_NET_IPV4_FRAGMENT or CONFIG_NET_L2_IEEE802154_FRAGMENT (for 6LoWPAN, from within IEEE 802.15.4 radio range) can time fragments around the reassembly timeout. In the IPv6 code two interleavings are reachable. In the first, the timeout handler frees the stored fragments with reassembly_cancel() while the receive path is still merging them. In the second, the receive path reuses the slot and frees a stale first fragment while the handler is blocked inside net_icmpv6_send_error() still using that fragment as the source of the ICMPv6 Time Exceeded message. The race is widest with preemptive network threads, driver-context receive processing, or SMP. With the default cooperative threads on a single core, the attacker needs the handler to block while allocating a buffer.\n\nWinning the race causes use-after-free, double free of net_pkt objects, or a NULL pointer dereference in the network receive or workqueue thread. The typical result is a crash, which is a remote denial of service. The fixes add a mutex to each implementation that serializes its cache between the receive path and the timeout handler (and, for IPv6 and IPv4, the slot iterator net_ipv6_frag_foreach() / net_ipv4_frag_foreach()), and make a handler whose entry was released or reused while it waited leave that entry alone. The IPv6 fix also detaches the first fragment before sending the ICMPv6 error, and the 6LoWPAN fix initializes the entry timers once instead of on every allocation.",
+   "references": [
+    {
+     "url": "https://github.com/zephyrproject-rtos/zephyr/commit/30f8c581fc4623f7d645b864e500c4ecf0b2da85",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/zephyrproject-rtos/zephyr/commit/5c2cf0d57765550f12b61f712499af744e7bee0b",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/zephyrproject-rtos/zephyr/commit/6222db4de27ab2418eda5167fade6fa907a8a37c",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-rwm8-p5fg-rwq7",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138309",
+   "published": "2026-11-29T20:16:58.420",
+   "modified": "2026-11-29T20:16:58.567",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "A vulnerability was identified in lettoz libnodave up to 0.8.5. The impacted element is the function _daveSetupReceivedPDU of the file nodave.c of the component S7 Response PDU Handler. The manipulation leads to out-of-bounds read. The attack may be initiated remotely. The exploit is publicly available and might be used. The project was informed of the problem early through an issue report but has not responded yet.",
+   "references": [
+    {
+     "url": "https://sourceforge.net/p/libnodave/bugs/23/",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138309",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1075418",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445134",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445134/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138308",
+   "published": "2026-11-29T20:16:58.230",
+   "modified": "2026-11-29T20:16:58.377",
+   "score": 6.3,
+   "severity": "MEDIUM",
+   "description": "A vulnerability was determined in Ylianst MeshCentral up to 1.3.1. The affected element is the function serverCommandAddDeviceUser of the file meshuser.js. Executing a manipulation of the argument rights can lead to improper privilege management. The attack can be launched remotely. The exploit has been publicly disclosed and may be utilized. The vendor was initially informed about this issue in version 1.2.5 which caused him to \"dispute this as the reporter is not using th[e] latest version of the software 1.3.1 and are testing against an older version.\"",
+   "references": [
+    {
+     "url": "https://gist.github.com/k4z01/8f9d5ff48577aa2b886575e2bdfc870b",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138308",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1076936",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445133",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445133/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138307",
+   "published": "2026-11-29T20:16:57.113",
+   "modified": "2026-11-29T20:16:58.177",
+   "score": 6.3,
+   "severity": "MEDIUM",
+   "description": "A vulnerability has been found in itsourcecode Stock Management System 1.0. This issue affects some unknown processing of the file /php_action/createProduct.php. Such manipulation of the argument productName leads to sql injection. It is possible to launch the attack remotely. The exploit has been disclosed to the public and may be used.",
+   "references": [
+    {
+     "url": "https://github.com/echoen/submit/issues/1",
+     "tags": []
+    },
+    {
+     "url": "https://itsourcecode.com/",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138307",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1075663",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445131",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445131/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138406",
+   "published": "2026-11-29T19:17:02.237",
+   "modified": "2026-11-29T19:17:02.237",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "psqlODBC uses pgenlist.dll, which is installed with the driver, for MSDTC enlistment. It loads the DLL the first time an application enlists. On builds made with Visual C++ 14 or later, it loaded the DLL by name, not by its path. Windows then searched the application's directory, the current directory and the directories on PATH, and none of them is where the driver installs pgenlist.dll.\n\nSo another local user who could write to one of those directories could put their own pgenlist.dll there. The next time the application enlisted in MSDTC, that DLL's code ran in the application, under the application's account. On a server, that account can have more privileges than the attacker's own.\n\nAn application that never sets SQL_ATTR_ENLIST_IN_DTC does not load pgenlist.dll and is unaffected. Only the Windows builds of the driver use pgenlist.dll.\n\nVersions up to and including psqlODBC 18.00.0007 are affected.",
+   "references": [
+    {
+     "url": "https://github.com/postgresql-interfaces/psqlodbc/security/advisories/GHSA-xqhj-2prq-g662",
+     "tags": []
+    },
+    {
+     "url": "https://odbc.postgresql.org/changelog/",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138405",
+   "published": "2026-11-29T19:17:02.110",
+   "modified": "2026-11-29T19:17:02.110",
+   "score": 5.0,
+   "severity": "MEDIUM",
+   "description": "Before psqlODBC writes a connection string to its debug log, it masks the password. It masked only a keyword written exactly as PWD or Password. A password given under \" PWD\", \"PWD \", \"Passwd\" or \"sslpassword\" went into the log unmasked. The log line for each keyword also showed the value of any keyword the driver does not recognise, so a password under a misspelled keyword was logged as well.\n\nA masked secret was replaced one character at a time, so the log showed the length of the password, and of each secret in pqopt.\n\nCVE-2026-136504 covers two other ways the password reached the log: the setup dialog's Test button and the Unicode connect functions logged the connection string before it was masked. That is fixed in 18.00.0007. The faults described here are in the masking itself, and they remain in 18.00.0007.\n\nThe debug log is off by default, and only an administrator turns it on with the Debug setting. Only someone who later reads the log sees the password, which in practice means a log attached to a bug report or sent to support.\n\nVersions up to and including psqlODBC 18.00.0007 are affected.",
+   "references": [
+    {
+     "url": "https://github.com/postgresql-interfaces/psqlodbc/security/advisories/GHSA-vj88-7qrf-48fg",
+     "tags": []
+    },
+    {
+     "url": "https://odbc.postgresql.org/changelog/",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138404",
+   "published": "2026-11-29T19:17:01.823",
+   "modified": "2026-11-29T19:17:01.823",
+   "score": 6.3,
+   "severity": "MEDIUM",
+   "description": "With Debug or CommLog on, psqlODBC writes its log files to a shared directory under predictable names. By default that is /tmp on Unix-like systems and C:\\ on Windows, and each file name holds the process ID. The logs hold SQL text, data and connection details.\n\nOn Unix-like systems, the fix for CVE-2026-120066 in 18.00.0006 made the driver refuse a symbolic link at the log path. It used an existing file only if it was a regular file owned by the user running the application. It did not check whether the file had other hard links. So another local user could create a hard link at the log path to a file the victim owns. The link passed every check, and the driver appended its log to the victim's file. A FIFO at the log path is a second case, which CVE-2026-120066 did not cover: opening it blocked the application until another process read from it.\n\nOn Windows, the fix for CVE-2026-120066 did not apply, and the driver opened the log file without any of these checks. A log file created in C:\\ by a service or an elevated process got that directory's permissions, which let other local users read it. In a log directory created under C:\\ with default permissions, they could also modify it. A file that another user had already created at the log path was used as it was. The MSDTC log in C:\\ or C:\\pgdtclog was opened the same way.\n\nDebug and CommLog are off by default, and only an administrator turns them on.\n\nVersions up to and including psqlODBC 18.00.0007 are affected.",
+   "references": [
+    {
+     "url": "https://github.com/postgresql-interfaces/psqlodbc/security/advisories/GHSA-g696-gg8r-7j45",
+     "tags": []
+    },
+    {
+     "url": "https://odbc.postgresql.org/changelog/",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138306",
+   "published": "2026-11-29T19:17:01.397",
+   "modified": "2026-11-29T19:17:01.620",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "A flaw has been found in Youzan ZanProxy up to 5.1.0. This vulnerability affects the function Add of the file src/core/manager/controller/plugin.ts of the component Plugin Installation. This manipulation of the argument registry causes missing authentication. It is possible to initiate the attack remotely. The exploit has been published and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
+   "references": [
+    {
+     "url": "https://github.com/youzan/zan-proxy/issues/153",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138306",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1075366",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445130",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445130/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138305",
+   "published": "2026-11-29T19:17:00.867",
+   "modified": "2026-11-29T19:17:01.137",
+   "score": 3.3,
+   "severity": "LOW",
+   "description": "A vulnerability was detected in Espruino up to 2v29. This affects the function jsfReadFile of the file src/jsflash.c of the component Storage Handler. The manipulation of the argument length results in integer overflow. The attack needs to be approached locally. The exploit is now public and may be used. The patch is identified as a596a89e45685ff7464d6f0f94f7509ef2fc8286. Applying a patch is advised to resolve this issue.",
+   "references": [
+    {
+     "url": "https://github.com/espruino/Espruino/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/espruino/Espruino/commit/a596a89e45685ff7464d6f0f94f7509ef2fc8286",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/espruino/Espruino/issues/2776",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138305",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1074814",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445129",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445129/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138304",
+   "published": "2026-11-29T19:17:00.390",
+   "modified": "2026-11-29T19:17:00.597",
+   "score": 5.3,
+   "severity": "MEDIUM",
+   "description": "A security vulnerability has been detected in Espruino up to 2v29. Affected by this issue is the function matchhere of the file src/jswrap_regexp.c of the component RegExp Engine. The manipulation leads to out-of-bounds write. The attack is possible to be carried out remotely. The exploit has been disclosed publicly and may be used. The identifier of the patch is 54983bbe8f3c3fed46e5416c9e60bf00bbc98137. It is recommended to apply a patch to fix this issue.",
+   "references": [
+    {
+     "url": "https://github.com/espruino/Espruino/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/espruino/Espruino/commit/54983bbe8f3c3fed46e5416c9e60bf00bbc98137",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/espruino/Espruino/issues/2775",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138304",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1074812",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445128",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445128/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138298",
+   "published": "2026-11-29T19:16:57.953",
+   "modified": "2026-11-29T19:17:00.207",
+   "score": 5.3,
+   "severity": "MEDIUM",
+   "description": "A flaw has been found in MayDay-wpf snow-cli up to 0.9.14. Impacted is the function executeTeammate of the file source/utils/execution/teamExecutor.ts of the component Team Mode. Executing a manipulation can lead to improper authorization. The attack needs to be launched locally. The exploit has been published and may be used. Upgrading to version 0.9.15 is recommended to address this issue. This patch is called e838351e2c17929fa20da6bf0a9349e0dd5a28e8. It is suggested to upgrade the affected component.",
+   "references": [
+    {
+     "url": "https://github.com/MayDay-wpf/snow-cli/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/MayDay-wpf/snow-cli/commit/e838351e2c17929fa20da6bf0a9349e0dd5a28e8",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/MayDay-wpf/snow-cli/issues/247",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/MayDay-wpf/snow-cli/releases/tag/v0.9.15",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138298",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1074591",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445121",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445121/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138297",
+   "published": "2026-11-29T19:16:57.743",
+   "modified": "2026-11-29T19:16:57.900",
+   "score": 6.3,
+   "severity": "MEDIUM",
+   "description": "A vulnerability was detected in MayDay-wpf snow-cli up to 0.9.14. This issue affects the function checkAndApproveTools of the file source/utils/execution/subAgentToolApproval.ts of the component Subagent Tool Approval. Performing a manipulation results in improper authorization. It is possible to initiate the attack remotely. The exploit is now public and may be used. Upgrading to version 0.9.15 is capable of addressing this issue. The patch is named dec050facf54365876b4a8779ebb64bc608da1f7. The affected component should be upgraded.",
+   "references": [
+    {
+     "url": "https://github.com/MayDay-wpf/snow-cli/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/MayDay-wpf/snow-cli/commit/dec050facf54365876b4a8779ebb64bc608da1f7",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/MayDay-wpf/snow-cli/issues/246",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/MayDay-wpf/snow-cli/releases/tag/v0.9.15",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138297",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1074589",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445120",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445120/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138408",
+   "published": "2026-11-29T18:17:08.923",
+   "modified": "2026-11-29T18:17:09.047",
+   "score": 7.7,
+   "severity": "HIGH",
+   "description": "In Forgejo before 15.0.12 and 16.x and 17.x before 17.0.2, email_verified can be spoofed, sometimes leading to account takeover in external services that rely on Forgejo for authentication. It allows an authenticated user to set an unverified secondary email address as their primary email address when [service] REGISTER_EMAIL_CONFIRM is enabled. Although the web UI hides the \"Make primary\" button for unverified addresses, the backend POST /user/settings/account/email handler (EmailPost in routers/web/user/setting/account.go) and MakeEmailAddressPrimary in services/user/email.go did not check whether the email address was activated. Because Forgejo's OpenID Connect (OIDC) provider derives the email_verified claim from user.IsActive rather than the primary email address's activation state, an attacker can obtain signed ID tokens asserting email_verified: true for an arbitrary unverified email address, and potentially take over accounts on external relying parties that match users by verified email.",
+   "references": [
+    {
+     "url": "https://codeberg.org/forgejo/forgejo/commit/04834f11abbdc164075aaf2bafaab375c555e832",
+     "tags": []
+    },
+    {
+     "url": "https://codeberg.org/forgejo/forgejo/commit/0c4609133e9ec7da5cb061668f533ba42894c824",
+     "tags": []
+    },
+    {
+     "url": "https://codeberg.org/forgejo/forgejo/commit/b3460f95c5aade136198ed5ca63a625d2134549c",
+     "tags": []
+    },
+    {
+     "url": "https://codeberg.org/forgejo/forgejo/pulls/15298",
+     "tags": []
+    },
+    {
+     "url": "https://codeberg.org/forgejo/forgejo/pulls/15299",
+     "tags": []
+    },
+    {
+     "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/15.0.12.md",
+     "tags": []
+    },
+    {
+     "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.2.md",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138292",
+   "published": "2026-11-29T18:17:08.730",
+   "modified": "2026-11-29T18:17:08.877",
+   "score": 4.2,
+   "severity": "MEDIUM",
+   "description": "A security flaw has been discovered in Droidrun Mobilerun up to 0.7.4. Affected by this issue is the function Load of the file mobilerun/config_manager/loader.py. The manipulation results in insecure default initialization of resource. The attack is only possible with local access. The exploit has been released to the public and may be used for attacks. The pull request to fix this issue awaits acceptance.",
+   "references": [
+    {
+     "url": "https://github.com/droidrun/mobilerun/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/droidrun/mobilerun/issues/532",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/droidrun/mobilerun/pull/537",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138292",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1074587",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445117",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445117/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138291",
+   "published": "2026-11-29T18:17:08.540",
+   "modified": "2026-11-29T18:17:08.683",
+   "score": 3.3,
+   "severity": "LOW",
+   "description": "A vulnerability was identified in Droidrun Mobilerun up to 0.7.4. Affected by this vulnerability is the function handle_llm_input of the file mobilerun/agent/fast_agent/fast_agent.py of the component FastAgent Coordinate-Action Guard. The manipulation leads to not failing securely. The attack can only be performed from a local environment. The exploit is publicly available and might be used. The pull request to fix this issue awaits acceptance.",
+   "references": [
+    {
+     "url": "https://github.com/droidrun/mobilerun/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/droidrun/mobilerun/issues/531",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/droidrun/mobilerun/pull/538",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138291",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1074586",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445116",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445116/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138290",
+   "published": "2026-11-29T18:17:07.420",
+   "modified": "2026-11-29T18:17:08.490",
+   "score": 10.0,
+   "severity": "CRITICAL",
+   "description": "A vulnerability was determined in D-Link DSL-2640B 3.0.6.0.41. Affected is the function scoutflt/scinflt of the component IP Filter. Executing a manipulation of the argument srcAddr can lead to os command injection. The attack may be launched remotely. The exploit has been publicly disclosed and may be utilized.",
+   "references": [
+    {
+     "url": "https://github.com/dujiaode/DSL2640B/tree/main/04-scoutflt-scinflt-filter-cmd-injection",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138290",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1074582",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445115",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445115/cti",
+     "tags": []
+    },
+    {
+     "url": "https://www.dlink.com/",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138289",
+   "published": "2026-11-29T17:17:28.667",
+   "modified": "2026-11-29T17:17:28.810",
+   "score": 9.9,
+   "severity": "CRITICAL",
+   "description": "A vulnerability was found in D-Link DSL-2640B 3.0.6.0.41. This impacts the function SecCfgMngr::setDmzHost of the component DMZ Host Handler. Performing a manipulation of the argument address results in os command injection. The attack may be initiated remotely. The exploit has been made public and could be used.",
+   "references": [
+    {
+     "url": "https://github.com/dujiaode/DSL2640B/tree/main/03-scdmz-dmz-address-cmd-injection",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138289",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1074581",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445114",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445114/cti",
+     "tags": []
+    },
+    {
+     "url": "https://www.dlink.com/",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138288",
+   "published": "2026-11-29T17:17:28.480",
+   "modified": "2026-11-29T17:17:28.623",
+   "score": 10.0,
+   "severity": "CRITICAL",
+   "description": "A vulnerability has been found in D-Link DSL-2640B 3.0.6.0.41. This affects the function cgiWanCfg of the file /wancfg.cmd. Such manipulation of the argument ifname leads to os command injection. The attack can be launched remotely. The exploit has been disclosed to the public and may be used.",
+   "references": [
+    {
+     "url": "https://github.com/dujiaode/DSL2640B/tree/main/02-wancfg-ifname-cmd-injection",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138288",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1074580",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445113",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445113/cti",
+     "tags": []
+    },
+    {
+     "url": "https://www.dlink.com/",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138287",
+   "published": "2026-11-29T17:17:28.297",
+   "modified": "2026-11-29T17:17:28.437",
+   "score": 10.0,
+   "severity": "CRITICAL",
+   "description": "A flaw has been found in D-Link DSL-2640B 3.0.6.0.41. The impacted element is the function cgiPortMapQrySwitch of the file portmapcfg.cmd of the component Endpoint. This manipulation of the argument pmapCfgName causes os command injection. The attack can be initiated remotely. The exploit has been published and may be used.",
+   "references": [
+    {
+     "url": "https://github.com/dujiaode/DSL2640B/tree/main/01-portmapcfg-pmapcfgname-cmd-injection",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138287",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1074577",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445112",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445112/cti",
+     "tags": []
+    },
+    {
+     "url": "https://www.dlink.com/",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138286",
+   "published": "2026-11-29T17:17:27.180",
+   "modified": "2026-11-29T17:17:28.247",
+   "score": 10.0,
+   "severity": "CRITICAL",
+   "description": "A vulnerability was detected in ComputerUseAgent AutoCua up to 0.1.9. The affected element is the function _is_owner_chat of the file AutoCua/mac/remote_connection/telegram/service.py of the component Telegram Remote-Control Service. The manipulation results in improper authentication. It is possible to launch the attack remotely. Upgrading to version 0.2.0 is sufficient to fix this issue. The patch is identified as c3191faadf0922f0a446196a0f4aec6877431a6f. It is advisable to upgrade the affected component.",
+   "references": [
+    {
+     "url": "https://github.com/ComputerUseAgent/AutoCua/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/ComputerUseAgent/AutoCua/commit/c3191faadf0922f0a446196a0f4aec6877431a6f",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/ComputerUseAgent/AutoCua/issues/85",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/ComputerUseAgent/AutoCua/pull/87",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/ComputerUseAgent/AutoCua/releases/tag/v0.2.0",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138286",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1074573",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445111",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445111/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
   {
    "id": "CVE-2026-138383",
    "published": "2026-11-29T16:17:55.357",
@@ -9119,1203 +10335,6 @@
     {
      "url": "https://www.vulncheck.com/advisories/dsniff-through-2-5a2-integer-underflow-out-of-bounds-write-via-decode-sniffer",
      "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134749",
-   "published": "2026-11-22T15:17:12.877",
-   "modified": "2026-11-28T03:17:00.783",
-   "score": 6.5,
-   "severity": "MEDIUM",
-   "description": "MemberPress Members before 3.3.1, with the Block Permissions add-on enabled, contains a denial of service vulnerability that allows authenticated Author-level users to crash pages by saving a non-string blockPermissionsMessage block attribute. Attackers can store a JSON array in the attribute so wpautop() in get_block_replacement_content() throws a PHP 8 TypeError, causing fatal errors on post, home, search, and REST pages for unauthorized viewers.",
-   "references": [
-    {
-     "url": "https://github.com/caseproof/members/blob/3.3.0/addons/members-block-permissions/src/Block.php#L99-L122",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/caseproof/members/commit/a8268a42ffa5c53b32f5ca6d3fa96f2e7214d945",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/caseproof/members/security/advisories/GHSA-3x7x-q94j-c2mq",
-     "tags": []
-    },
-    {
-     "url": "https://wordpress.org/plugins/members/#developers",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/members-wordpress-plugin-before-3.3.1-denial-of-service-via-block-permissions-message-attribute",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134735",
-   "published": "2026-11-23T01:17:09.210",
-   "modified": "2026-11-28T03:17:00.623",
-   "score": 5.3,
-   "severity": "MEDIUM",
-   "description": "A vulnerability was determined in Webkul Bagisto up to 2.4.12. Affected by this vulnerability is the function Success of the file packages/Webkul/PayU/src/Http/Controllers/PayUController.php of the component Payu Payment Gateway. Executing a manipulation of the argument Status can lead to insufficient verification of data authenticity. It is possible to launch the attack remotely. Upgrading to version 2.4.13 addresses this issue. Upgrading the affected component is recommended.",
-   "references": [
-    {
-     "url": "https://github.com/bagisto/bagisto/releases/tag/v2.4.13",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/cve/CVE-2026-134735",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/submit/1053792",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/442091",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/442091/cti",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134731",
-   "published": "2026-11-23T00:17:02.567",
-   "modified": "2026-11-28T03:17:00.320",
-   "score": 6.3,
-   "severity": "MEDIUM",
-   "description": "A vulnerability was detected in itsourcecode Insurance Management System 1.0. The impacted element is an unknown function of the file /insertClient.php. The manipulation of the argument client_id results in sql injection. The attack can be executed remotely. The exploit is now public and may be used.",
-   "references": [
-    {
-     "url": "https://github.com/q251995379/submit/issues/1",
-     "tags": []
-    },
-    {
-     "url": "https://itsourcecode.com/",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/cve/CVE-2026-134731",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/submit/1053713",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/442087",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/442087/cti",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-129975",
-   "published": "2026-11-23T16:17:26.243",
-   "modified": "2026-11-28T03:16:59.970",
-   "score": 8.1,
-   "severity": "HIGH",
-   "description": "A flaw was found in gpgme. When processing crafted input, an early return following memory reallocation can leave internal buffer pointers referencing previously freed memory, resulting in a double-free condition during cleanup. A remote attacker could exploit this vulnerability to corrupt process memory, potentially leading to arbitrary code execution or a Denial of Service (DoS) crash.",
-   "references": [
-    {
-     "url": "https://access.redhat.com/errata/RHSA-2026:102781",
-     "tags": []
-    },
-    {
-     "url": "https://access.redhat.com/security/cve/CVE-2026-129975",
-     "tags": []
-    },
-    {
-     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2574514",
-     "tags": []
-    },
-    {
-     "url": "https://lists.gnu.org/archive/html/info-gnu/2026-11/msg00006.html",
-     "tags": []
-    },
-    {
-     "url": "http://www.openwall.com/lists/oss-security/2026/11/20/13",
-     "tags": []
-    },
-    {
-     "url": "http://www.openwall.com/lists/oss-security/2026/11/21/1",
-     "tags": []
-    },
-    {
-     "url": "http://www.openwall.com/lists/oss-security/2026/11/22/11",
-     "tags": []
-    },
-    {
-     "url": "http://www.openwall.com/lists/oss-security/2026/11/22/6",
-     "tags": []
-    },
-    {
-     "url": "http://www.openwall.com/lists/oss-security/2026/11/23/14",
-     "tags": []
-    },
-    {
-     "url": "https://lists.debian.org/debian-lts-announce/2026/11/msg00050.html",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-129830",
-   "published": "2026-11-23T04:17:58.760",
-   "modified": "2026-11-28T03:16:59.823",
-   "score": 4.7,
-   "severity": "MEDIUM",
-   "description": "When the rsyslog's `imuxsock` is parsing the TAG field from a message with a accepted shorter timestamp, the cursor used to read the message fields and the remaining message length to be read are left in a inconsistent state in relation to the content in the raw message, leading the module to read one byte past the end of the buffer holding the message.",
-   "references": [
-    {
-     "url": "https://access.redhat.com/security/cve/CVE-2026-129830",
-     "tags": []
-    },
-    {
-     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2571856",
-     "tags": []
-    },
-    {
-     "url": "http://www.openwall.com/lists/oss-security/2026/11/17/26",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-127224",
-   "published": "2026-11-23T18:17:10.547",
-   "modified": "2026-11-28T03:16:59.677",
-   "score": 7.2,
-   "severity": "HIGH",
-   "description": "GFI HelpDesk before 4.99.13 contains an SQL injection vulnerability in the archiver export feature that allows authenticated attackers with administrator privileges to execute arbitrary SQL queries by supplying crafted itemid[] array values to /admin/index.php?/archiver/Manager/ExportAll. The Controller_Manager.ExportAll() method joins the itemid values with implode() and GetWhere() concatenates them into an IN() clause without sanitization or parameterization, and DumpTables() executes the resulting query against each ticket-related table, allowing attackers to read or modify database contents.",
-   "references": [
-    {
-     "url": "https://gfi.ai/resource/helpdesk-product-releases/",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/gfi-helpdesk-before-4.99.13-sql-injection-via-archiver-exportall",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-124851",
-   "published": "2026-11-24T00:17:28.767",
-   "modified": "2026-11-28T03:16:59.557",
-   "score": null,
-   "severity": null,
-   "description": "An information disclosure vulnerability in Zstandard versions 1.5.1 through 1.5.7 allows specially crafted compressed data to expose the contents of an internal buffer through decompressed output. The buffer is 64 KiB in the default configuration and may contain uninitialized memory or literals from earlier decompressions performed using the same decompression context. An attacker who can submit compressed data and observe the resulting output can recover the buffer's contents.",
-   "references": [
-    {
-     "url": "https://www.facebook.com/security/advisories/cve-2026-124851",
-     "tags": []
-    },
-    {
-     "url": "http://www.openwall.com/lists/oss-security/2026/11/24/1",
-     "tags": []
-    },
-    {
-     "url": "https://lists.debian.org/debian-lts-announce/2026/11/msg00073.html",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-111127",
-   "published": "2026-10-15T19:17:26.073",
-   "modified": "2026-11-28T03:16:59.263",
-   "score": 6.1,
-   "severity": "MEDIUM",
-   "description": "catdoc through 0.95 contains an out-of-bounds read vulnerability in copy_unicode_string() in src/xlsparse.c that allows attackers to read past buffers via an unchecked string character count. Attackers can supply a crafted .xls file declaring 0xFFFF two-byte characters in LABEL, STRING, or SST records to disclose adjacent memory through xls2csv output or crash the process.",
-   "references": [
-    {
-     "url": "https://github.com/skierpage/catdoc/commit/70d2bd13fcb9f31979ea88d4f107b5f198b18125",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/vbwagner/catdoc",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/vbwagner/catdoc/blob/38a2807d22ce1a08bc39b94e9072a9f8f52cd86f/src/xlsparse.c#L421-L520",
-     "tags": []
-    },
-    {
-     "url": "https://hackmd.io/@haind-pwn/catdoc-xls-mulrk-endcol-and-string-count-oob-read",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/catdoc-through-0.95-out-of-bounds-read-via-xls2csv-copy-unicode-string",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-111126",
-   "published": "2026-10-15T19:17:25.923",
-   "modified": "2026-11-28T03:16:59.103",
-   "score": 6.1,
-   "severity": "MEDIUM",
-   "description": "catdoc through 0.95 contains an out-of-bounds read vulnerability in the MULRK record handler of process_item() in src/xlsparse.c that allows attackers to read past the static rec buffer via a crafted end column. Attackers can supply a crafted .xls workbook or BIFF stream with a large endcol to xls2csv to disclose adjacent process memory as CSV cells or crash the process.",
-   "references": [
-    {
-     "url": "https://github.com/skierpage/catdoc/commit/44daea395a2030180653c9d81c52f8b2f3831275",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/vbwagner/catdoc",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/vbwagner/catdoc/blob/38a2807d22ce1a08bc39b94e9072a9f8f52cd86f/src/xlsparse.c#L314-L328",
-     "tags": []
-    },
-    {
-     "url": "https://hackmd.io/@haind-pwn/catdoc-xls-mulrk-endcol-and-string-count-oob-read",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/catdoc-through-0.95-out-of-bounds-read-in-xls2csv-mulrk-record-handler",
-     "tags": []
-    },
-    {
-     "url": "https://hackmd.io/@haind-pwn/catdoc-xls-mulrk-endcol-and-string-count-oob-read",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2024-9355",
-   "published": "2024-10-01T19:15:09.793",
-   "modified": "2026-11-28T03:16:58.270",
-   "score": 6.5,
-   "severity": "MEDIUM",
-   "description": "A vulnerability was found in Golang FIPS OpenSSL. This flaw allows a malicious user to randomly cause an uninitialized buffer length variable with a zeroed buffer to be returned in FIPS mode. It may also be possible to force a false positive match between non-equal hashes when comparing a trusted computed hmac sum to an untrusted input sum if an attacker can send a zeroed buffer in place of a pre-computed sum.  It is also possible to force a derived key to be all zeros instead of an unpredictable value.  This may have follow-on implications for the Go TLS stack.",
-   "references": [
-    {
-     "url": "https://access.redhat.com/errata/RHSA-2024:10133",
-     "tags": []
-    },
-    {
-     "url": "https://access.redhat.com/errata/RHSA-2024:7502",
-     "tags": []
-    },
-    {
-     "url": "https://access.redhat.com/errata/RHSA-2024:7550",
-     "tags": []
-    },
-    {
-     "url": "https://access.redhat.com/errata/RHSA-2024:8327",
-     "tags": []
-    },
-    {
-     "url": "https://access.redhat.com/errata/RHSA-2024:8678",
-     "tags": []
-    },
-    {
-     "url": "https://access.redhat.com/errata/RHSA-2024:8847",
-     "tags": []
-    },
-    {
-     "url": "https://access.redhat.com/errata/RHSA-2024:9551",
-     "tags": []
-    },
-    {
-     "url": "https://access.redhat.com/errata/RHSA-2025:2416",
-     "tags": []
-    },
-    {
-     "url": "https://access.redhat.com/errata/RHSA-2025:7118",
-     "tags": []
-    },
-    {
-     "url": "https://access.redhat.com/errata/RHSA-2025:7256",
-     "tags": []
-    },
-    {
-     "url": "https://access.redhat.com/errata/RHSA-2025:7624",
-     "tags": []
-    },
-    {
-     "url": "https://access.redhat.com/errata/RHSA-2026:55520",
-     "tags": []
-    },
-    {
-     "url": "https://access.redhat.com/errata/RHSA-2026:55525",
-     "tags": []
-    },
-    {
-     "url": "https://access.redhat.com/errata/RHSA-2026:59439",
-     "tags": []
-    },
-    {
-     "url": "https://access.redhat.com/errata/RHSA-2026:66016",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-138153",
-   "published": "2026-11-28T02:17:35.093",
-   "modified": "2026-11-28T02:17:35.093",
-   "score": 4.3,
-   "severity": "MEDIUM",
-   "description": "Otter – Page Builder Blocks & Extensions for Gutenberg before 3.2.12 contains an incorrect authorization vulnerability in the Posts Grid block and Atomic Wind query loop that allows Contributor-level attackers to read non-public post type entries. Attackers can set the postTypes or queryPostType block attributes to types like flamingo_inbound or shop_coupon to expose titles and text, while the Atomic Wind custom_field path also leaks protected post meta.",
-   "references": [
-    {
-     "url": "https://github.com/Codeinwp/otter-blocks/blob/v3.2.11/inc/plugins/class-atomic-wind-blocks.php#L1082-L1165",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/Codeinwp/otter-blocks/blob/v3.2.11/inc/render/class-posts-grid-block.php#L346-L372",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/Codeinwp/otter-blocks/commit/81bc26179932cc3667f649f5a6cda5d3e0a91c46",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/Codeinwp/otter-blocks/pull/3194",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/Codeinwp/otter-blocks/releases/tag/v3.2.12",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/otter-blocks-before-3.2.12-incorrect-authorization-via-posts-grid-and-atomic-wind",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-138152",
-   "published": "2026-11-28T02:17:34.930",
-   "modified": "2026-11-28T02:17:34.930",
-   "score": 5.0,
-   "severity": "MEDIUM",
-   "description": "Otter – Page Builder Blocks & Extensions for Gutenberg before 3.2.12 contains a server-side request forgery vulnerability that allows Contributor-level attackers to make the server contact arbitrary hosts via crafted Mailchimp API keys. Attackers can POST to the otter/v1/form/editor REST route with an apiKey whose data-center segment embeds a host, following redirects to internal services and reading partial responses.",
-   "references": [
-    {
-     "url": "https://github.com/Codeinwp/otter-blocks/blob/v3.2.11/inc/integrations/providers/class-mailchimp.php#L219-L241",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/Codeinwp/otter-blocks/blob/v3.2.11/inc/integrations/providers/class-mailchimp.php#L73-L112",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/Codeinwp/otter-blocks/blob/v3.2.11/inc/server/class-form-server.php#L226-L238",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/Codeinwp/otter-blocks/blob/v3.2.11/inc/server/class-form-server.php#L846-L875",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/Codeinwp/otter-blocks/commit/4654cc1467ecdfc49290fe24a94b84abaef21580",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/Codeinwp/otter-blocks/pull/3193",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/Codeinwp/otter-blocks/releases/tag/v3.2.12",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/otter-blocks-before-3.2.12-ssrf-via-mailchimp-api-key-validation",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-138151",
-   "published": "2026-11-28T02:17:34.767",
-   "modified": "2026-11-28T02:17:34.767",
-   "score": 5.9,
-   "severity": "MEDIUM",
-   "description": "bgpq4 before 1.17 contains an integer overflow vulnerability in expander.c that allows malicious IRR servers to corrupt heap memory by sending crafted A<len> replies. Attackers controlling the IRR server or tampering with the plaintext TCP connection can announce a ULONG_MAX or -1 length, wrapping the allocation to one byte and crashing bgpq4.",
-   "references": [
-    {
-     "url": "https://github.com/bgp/bgpq4/blob/1.16/expander.c#L722-L771",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/bgp/bgpq4/blob/1.16/expander.c#L918-L958",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/bgp/bgpq4/blob/1.17/CHANGES",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/bgp/bgpq4/commit/37a3adb76f18a800efa6bb02848fbfd6458512e5",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/bgp/bgpq4/commit/a232916868d1422edfc7fd5e0a00edd02c80c79a",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/bgp/bgpq4/pull/141",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/bgp/bgpq4/releases/tag/1.17",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/bgpq4-before-1.17-heap-buffer-overflow-via-irrd-a-len-reply-handling",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-138150",
-   "published": "2026-11-28T02:17:34.610",
-   "modified": "2026-11-28T02:17:34.610",
-   "score": 5.5,
-   "severity": "MEDIUM",
-   "description": "SimGear through 2024.1.7 contains an infinite loop vulnerability in sgSimpleBuffer::resize() where an unsigned 32-bit wraparound in the size-doubling loop leaves the size at zero. Attackers can supply a crafted .btg scenery file with an oversized byte count exceeding 2^31 to hang the loading process in FlightGear.",
-   "references": [
-    {
-     "url": "https://gitlab.com/flightgear/simgear/-/blob/2024.1.7/simgear/io/sg_binobj.cxx#L147-162",
-     "tags": []
-    },
-    {
-     "url": "https://gitlab.com/flightgear/simgear/-/commit/3f5f12d622e308ad12cfd6e4fefaa5faec8a0ca7",
-     "tags": []
-    },
-    {
-     "url": "https://gitlab.com/flightgear/simgear/-/commit/8e6cc3185e8fe7fc298e0678ebfe83f118e461b4",
-     "tags": []
-    },
-    {
-     "url": "https://gitlab.com/flightgear/simgear/-/merge_requests/441",
-     "tags": []
-    },
-    {
-     "url": "https://gitlab.com/flightgear/simgear/-/merge_requests/442",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/simgear-through-2024.1.7-infinite-loop-dos-via-sgsimplebuffer-resize",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-138149",
-   "published": "2026-11-28T02:17:34.423",
-   "modified": "2026-11-28T02:17:34.423",
-   "score": 4.3,
-   "severity": "MEDIUM",
-   "description": "FeatBit before 6.1.3 contains an authorization bypass vulnerability that allows authenticated members of one organization to read other organizations' segments by supplying foreign segment identifiers. Attackers can query the SegmentController segment, by-ids, and flag-references endpoints with their own envId to retrieve end-user keys, targeting rules, and referencing feature flag keys.",
-   "references": [
-    {
-     "url": "https://github.com/featbit/featbit/blob/6.1.2/modules/back-end/src/Api/Authorization/DefaultPermissionChecker.cs#L84-L102",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/featbit/featbit/blob/6.1.2/modules/back-end/src/Api/Controllers/SegmentController.cs#L25-L36",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/featbit/featbit/blob/6.1.2/modules/back-end/src/Application/Segments/GetFlagReferences.cs#L15-L27",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/featbit/featbit/blob/6.1.2/modules/back-end/src/Application/Segments/GetSegment.cs#L19-L22",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/featbit/featbit/blob/6.1.2/modules/back-end/src/Application/Segments/GetSegmentByIds.cs#L19-L22",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/featbit/featbit/commit/34f7141b9be01d829968e67be225e7dac9a55adf",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/featbit/featbit/commit/6c2622e92403e3a34b0556426de397a12046a5ef",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/featbit/featbit/issues/1049",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/featbit/featbit/releases/tag/6.1.3",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/featbit-before-6.1.3-authorization-bypass-via-segmentcontroller-segment-read-endpoints",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-138148",
-   "published": "2026-11-28T02:17:34.257",
-   "modified": "2026-11-28T02:17:34.257",
-   "score": 5.3,
-   "severity": "MEDIUM",
-   "description": "picomatch through 4.0.7 contains a glob filter bypass vulnerability because globstar (**) patterns are compiled without the dotAll flag and fail to match line terminators. Attackers who control file, object key or archive entry names containing newline characters can evade ** deny patterns, causing excluded resources to be included and exposed.",
-   "references": [
-    {
-     "url": "https://github.com/micromatch/picomatch/blob/4.0.7/lib/parse.js#L1373-L1376",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/micromatch/picomatch/blob/4.0.7/lib/parse.js#L395-L397",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/micromatch/picomatch/commit/838c9d791cbd0e7c92e858f71ae38f6597416c09",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/micromatch/picomatch/pull/202",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/picomatch-through-4.0.7-glob-filter-bypass-via-globstar-line-terminators",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-138122",
-   "published": "2026-11-28T02:17:34.067",
-   "modified": "2026-11-28T02:17:34.207",
-   "score": 5.0,
-   "severity": "MEDIUM",
-   "description": "ClassroomIO through 1.0.0 contains an insecure direct object reference vulnerability that allows authenticated course members to access other tenants' newsfeed posts by supplying a foreign feedId under their own courseId. Attackers can read, react to, and comment on cross-organization posts, while team members or org admins can also overwrite content, pin flags, and delete them.",
-   "references": [
-    {
-     "url": "https://github.com/classroomio/classroomio/blob/v1.0.0/apps/api/src/routes/course/newsfeed.ts#L47-L168",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/classroomio/classroomio/blob/v1.0.0/packages/db/src/queries/newsfeed/newsfeed.ts#L132-L199",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/classroomio/classroomio/issues/1551",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/classroomio/classroomio/pull/1611",
-     "tags": []
-    },
-    {
-     "url": "https://hackmd.io/@hieund/classroomio-course-newsfeed-cross-org-idor",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/classroomio-through-1.0.0-idor-via-course-newsfeed-api-routes",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-138121",
-   "published": "2026-11-28T02:17:33.887",
-   "modified": "2026-11-28T02:17:34.020",
-   "score": 6.6,
-   "severity": "MEDIUM",
-   "description": "Kestra 1.3.24 before 1.3.41 contains an insufficient credential expiration vulnerability that allows holders of a revoked administrator password to keep authenticating on peer webserver nodes through BasicAuthService's process-local verified-token cache. Attackers whose token remains cached on a peer node can call POST /api/v1/{tenant}/basicAuth to overwrite the shared administrator credentials and lock out the legitimate administrator.",
-   "references": [
-    {
-     "url": "https://github.com/kestra-io/kestra/blob/v1.3.40/webserver/src/main/java/io/kestra/webserver/services/BasicAuthService.java#L253-L260",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/kestra-io/kestra/commit/16fa03d159270624bf3059f3ea79b1e7d7edfc1a",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/kestra-io/kestra/commit/ec11cfe89464aa8d4321219721d57c5d828b7571",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/kestra-io/kestra/releases/tag/v1.3.41",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/kestra-io/kestra/releases/tag/v2.0.0",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/kestra-io/kestra/security/advisories/GHSA-94pv-f379-3gp3",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/kestra-1.3.24-before-1.3.41-insufficient-credential-expiration-via-basic-auth-token-cache",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-138120",
-   "published": "2026-11-28T02:17:33.690",
-   "modified": "2026-11-28T02:17:33.830",
-   "score": 5.3,
-   "severity": "MEDIUM",
-   "description": "Kestra 1.3.24 before 2.0.0 contains a timing side-channel vulnerability in BasicAuthService.isAuthenticated() that allows unauthenticated attackers to enumerate the administrator username. Attackers can send Basic-auth requests with candidate usernames to protected API endpoints and detect slower bcrypt checks to identify the valid account for password guessing.",
-   "references": [
-    {
-     "url": "https://github.com/kestra-io/kestra/blob/v1.3.49/webserver/src/main/java/io/kestra/webserver/services/BasicAuthService.java#L298-L299",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/kestra-io/kestra/commit/f08b4a08b631cfb244d48c1caed6131fd415797d",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/kestra-io/kestra/releases/tag/v2.0.0",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/kestra-io/kestra/security/advisories/GHSA-38rc-2jxj-2h75",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/kestra-1.3.24-before-2.0.0-username-enumeration-via-basic-auth-timing",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-138119",
-   "published": "2026-11-28T02:17:33.497",
-   "modified": "2026-11-28T02:17:33.640",
-   "score": 8.8,
-   "severity": "HIGH",
-   "description": "Kestra before 1.3.36 contains a reflected cross-site scripting vulnerability that allows unauthenticated attackers to execute JavaScript by injecting HTML into the executions page sort parameter. Attackers can lure logged-in users to a crafted link whose invalid sort value is rendered unsanitized in an error toast, stealing the non-HttpOnly BASIC_AUTH credential cookie to take over the instance.",
-   "references": [
-    {
-     "url": "https://github.com/kestra-io/kestra/blob/v1.3.35/ui/src/components/ErrorToastContainer.vue#L64-L68",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/kestra-io/kestra/blob/v1.3.35/webserver/src/main/java/io/kestra/webserver/utils/PageableUtils.java#L50-L54",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/kestra-io/kestra/commit/6443b7f490b123316e7a57d94e31a16a5227aa4d",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/kestra-io/kestra/commit/d91338290187bf3634fd23ce65282cb3c048a4dd",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/kestra-io/kestra/releases/tag/v1.3.36",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/kestra-io/kestra/security/advisories/GHSA-j26h-55cv-c7pm",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/kestra-before-1.3.36-reflected-xss-via-executions-page-sort-parameter",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-138118",
-   "published": "2026-11-28T02:17:33.327",
-   "modified": "2026-11-28T02:17:33.327",
-   "score": 7.8,
-   "severity": "HIGH",
-   "description": "HyperSpy from 1.4.0 before 2.6.0 contains an insecure deserialization vulnerability that allows attackers to execute arbitrary Python code by supplying crafted stored-model data in .hspy or .zspy files. Attackers can embed a malicious pickle payload in a component's _class_dump or a 'fn'-flagged _whitelist entry, which cloudpickle.loads() (dill in 1.x) runs when the victim restores the model.",
-   "references": [
-    {
-     "url": "https://github.com/hyperspy/hyperspy/blob/v2.5.0/hyperspy/misc/export_dictionary.py#L187-L207",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/hyperspy/hyperspy/blob/v2.5.0/hyperspy/model.py#L106-L146",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/hyperspy/hyperspy/blob/v2.5.0/hyperspy/model.py#L645-L661",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/hyperspy/hyperspy/commit/28fdf2d0320c76c5d57a57e323ac510b2005e13d",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/hyperspy/hyperspy/commit/6382ae0ff5b0000a7aad5dc2f4b997b1d8dccb09",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/hyperspy/hyperspy/issues/3699",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/hyperspy/hyperspy/releases/tag/v2.6.0",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/hyperspy/hyperspy/security/advisories/GHSA-j975-x368-3hrr",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/hyperspy-1.4.0-before-2.6.0-insecure-deserialization-rce-via-stored-model-restoration",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-138117",
-   "published": "2026-11-28T02:17:33.150",
-   "modified": "2026-11-28T02:17:33.150",
-   "score": 7.8,
-   "severity": "HIGH",
-   "description": "HyperSpy from 1.2.0 before 2.6.0 contains a code execution vulnerability that allows attackers to run Python code by embedding malicious expression strings evaluated with sympy.sympify(). Attackers can craft .hspy or .zspy files with malicious axis, Expression component, or twin function expressions that execute when victims call hs.load() or restore models.",
-   "references": [
-    {
-     "url": "https://github.com/hyperspy/hyperspy/blob/v2.5.0/hyperspy/_components/expression.py#L58-L66",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/hyperspy/hyperspy/blob/v2.5.0/hyperspy/axes.py#L1031-L1071",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/hyperspy/hyperspy/blob/v2.5.0/hyperspy/component.py#L205-L217",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/hyperspy/hyperspy/commit/973c9f9ce5937a022afe718f4f63c410eb96539e",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/hyperspy/hyperspy/commit/fe484c936b9a1d425813e145298f9eeb1d83abf6",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/hyperspy/hyperspy/issues/3699",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/hyperspy/hyperspy/releases/tag/v2.6.0",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/hyperspy/hyperspy/security/advisories/GHSA-632c-gw75-99r3",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/hyperspy-before-2.6.0-code-execution-via-sympy-sympify-in-hspy-zspy-files",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-115207",
-   "published": "2026-10-22T11:17:50.537",
-   "modified": "2026-11-28T01:16:40.390",
-   "score": 5.5,
-   "severity": "MEDIUM",
-   "description": "A flaw was found in GNU patch. An attacker can achieve arbitrary file creation outside the intended working directory by enticing a user or automated workflow to apply a specially crafted patch file. Due to missing validation during automatic patch reversal, absolute file paths in patch headers are accepted rather than rejected. Consequently, the utility can create files in arbitrary locations with the permissions of the executing user.",
-   "references": [
-    {
-     "url": "https://access.redhat.com/errata/RHSA-2026:102252",
-     "tags": []
-    },
-    {
-     "url": "https://access.redhat.com/errata/RHSA-2026:102274",
-     "tags": []
-    },
-    {
-     "url": "https://access.redhat.com/errata/RHSA-2026:96215",
-     "tags": []
-    },
-    {
-     "url": "https://access.redhat.com/errata/RHSA-2026:99161",
-     "tags": []
-    },
-    {
-     "url": "https://access.redhat.com/security/cve/CVE-2026-115207",
-     "tags": []
-    },
-    {
-     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2558775",
-     "tags": []
-    },
-    {
-     "url": "http://www.openwall.com/lists/oss-security/2026/10/26/14",
-     "tags": []
-    },
-    {
-     "url": "https://lists.debian.org/debian-lts-announce/2026/11/msg00072.html",
-     "tags": []
-    }
-   ],
-   "poc": [],
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-107951",
-   "published": "2026-11-28T01:16:40.240",
-   "modified": "2026-11-28T01:16:40.240",
-   "score": 3.1,
-   "severity": "LOW",
-   "description": "Improper Content Security Policy (CSP) configuration in the BigFix MCM WebUI allowed the data: URI scheme as a source in the img-src directive of the CSP header. This potentially weakens the application's defense-in-depth security mechanism.",
-   "references": [
-    {
-     "url": "https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0135589",
-     "tags": []
-    }
-   ],
-   "poc": [],
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-138004",
-   "published": "2026-11-27T23:16:36.390",
-   "modified": "2026-11-27T23:16:36.540",
-   "score": 10.0,
-   "severity": "CRITICAL",
-   "description": "A security vulnerability has been detected in TRENDnet TEW-751DR and TEW-733GR 1.03B01. Affected is the function soapcgi_main of the file /soap.cgi of the component UPnP Igd Control Endpoint. Such manipulation of the argument service leads to os command injection. The attack may be performed from remote. The exploit has been disclosed publicly and may be used.",
-   "references": [
-    {
-     "url": "https://gist.github.com/qwq-nm/251e7963d59f41beea2c7ad5ff7ca39f",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/cve/CVE-2026-138004",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/submit/1066849",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/444939",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/444939/cti",
-     "tags": []
-    }
-   ],
-   "poc": [],
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-107967",
-   "published": "2026-11-27T23:16:36.210",
-   "modified": "2026-11-27T23:16:36.210",
-   "score": null,
-   "severity": null,
-   "description": "HCL Verse for Android included a decryption code for compatibility with locally stored values and attachment files created by older application versions (no longer used for data stored by newer versions). HCL Verse for Android version 14.5.16 (November 2026) removed the legacy decryption code.",
-   "references": [
-    {
-     "url": "https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0135324",
-     "tags": []
-    }
-   ],
-   "poc": [],
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-93653",
-   "published": "2026-09-18T15:17:22.043",
-   "modified": "2026-11-27T22:17:55.577",
-   "score": 5.5,
-   "severity": "MEDIUM",
-   "description": "A denial of service flaw was found in Poppler's Splash backend. A crafted PDF with tiling-pattern geometry approaching the int32 boundary can cause SplashOutputDev::tilingPatternFill to compute an attacker-controlled repeat count that drives an excessively long loop in the pattern-fill scanline routine, without a corresponding memory allocation. An attacker could exploit this by supplying a malicious PDF to an application that renders it via Poppler's Splash backend, causing the rendering process to consume 100% CPU for an attacker-controlled, extended duration.",
-   "references": [
-    {
-     "url": "https://access.redhat.com/errata/RHSA-2026:101659",
-     "tags": []
-    },
-    {
-     "url": "https://access.redhat.com/security/cve/CVE-2026-93653",
-     "tags": []
-    },
-    {
-     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2537005",
-     "tags": []
-    }
-   ],
-   "poc": [],
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-138003",
-   "published": "2026-11-27T22:17:54.837",
-   "modified": "2026-11-27T22:17:55.507",
-   "score": 9.0,
-   "severity": "CRITICAL",
-   "description": "A weakness has been identified in TRENDnet TEW-751DR 1.03B01. This impacts the function FUN_0040ed90 of the file wfadev.cgi of the component UPnP/WFA. This manipulation of the argument SOAPAction causes stack-based buffer overflow. The attack is possible to be carried out remotely. A high degree of complexity is needed for the attack. The exploitability is said to be difficult. The exploit has been made available to the public and could be used for attacks.",
-   "references": [
-    {
-     "url": "https://gist.github.com/qwq-nm/4120495fb8a560921da0f102fa90fa0d",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/cve/CVE-2026-138003",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/submit/1066758",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/444938",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/444938/cti",
-     "tags": []
-    }
-   ],
-   "poc": [],
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137974",
-   "published": "2026-11-27T21:17:14.770",
-   "modified": "2026-11-27T21:17:14.887",
-   "score": 7.0,
-   "severity": "HIGH",
-   "description": "A flaw was found in tuned. This vulnerability allows local privilege escalation because the spindown-disk profile script does not properly validate filesystem mount sources before executing remount operations with root privileges. A local user capable of creating user-space filesystems can craft a malicious mount entry to execute arbitrary commands as root.",
-   "references": [
-    {
-     "url": "https://access.redhat.com/security/cve/CVE-2026-137974",
-     "tags": []
-    },
-    {
-     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2585500",
-     "tags": []
-    }
-   ],
-   "poc": [],
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137941",
-   "published": "2026-11-27T21:17:14.603",
-   "modified": "2026-11-27T21:17:14.730",
-   "score": 7.8,
-   "severity": "HIGH",
-   "description": "A flaw was found in GIMP. The Levels configuration setter does not validate the channel enum before using it to index fixed-size per-channel arrays. A crafted XCF file with a non-destructive Levels filter can set an out-of-range channel (LUMINANCE or RGB), causing a heap out-of-bounds read and write when the file is opened. This may lead to a crash or arbitrary code execution.",
-   "references": [
-    {
-     "url": "https://access.redhat.com/security/cve/CVE-2026-137941",
-     "tags": []
-    },
-    {
-     "url": "https://gitlab.gnome.org/GNOME/gimp/-/commit/47f51b5b538cf1b27634b4c6f4f98b553138dbad",
-     "tags": []
-    },
-    {
-     "url": "https://gitlab.gnome.org/GNOME/gimp/-/issues/17004",
-     "tags": []
-    }
-   ],
-   "poc": [],
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-133553",
-   "published": "2026-11-20T04:17:10.250",
-   "modified": "2026-11-27T21:17:12.413",
-   "score": 7.8,
-   "severity": "HIGH",
-   "description": "A flaw was found in crun. When copying files onto a tmpfs mounted with tmpcopyup, crun opens the destination a second time by name. A container that shares a writable volume with the container being created can change that path between the two lookups, so crun copies image files onto host files, including files under /proc/sys.",
-   "references": [
-    {
-     "url": "https://access.redhat.com/security/cve/CVE-2026-133553",
-     "tags": []
-    },
-    {
-     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2577547",
-     "tags": []
-    }
-   ],
-   "poc": [],
-   "remediation": null
-  },
-  {
-   "id": "CVE-2025-67917",
-   "published": "2026-01-08T10:15:50.593",
-   "modified": "2026-11-27T21:17:11.333",
-   "score": 6.5,
-   "severity": "MEDIUM",
-   "description": "Missing Authorization vulnerability in Shinetheme Traveler traveler allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Traveler: from n/a through 3.2.6.",
-   "references": [
-    {
-     "url": "https://patchstack.com/database/wordpress/theme/traveler/vulnerability/wordpress-traveler-theme-3-2-6-broken-access-control-vulnerability-2?_s_id=cve",
-     "tags": []
-    }
-   ],
-   "poc": [],
-   "remediation": null
-  },
-  {
-   "id": "CVE-2025-59011",
-   "published": "2025-09-26T09:15:33.520",
-   "modified": "2026-11-27T21:17:10.250",
-   "score": 7.5,
-   "severity": "HIGH",
-   "description": "Missing Authorization vulnerability in Shinetheme Traveler traveler allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Traveler: from n/a before 3.2.3.",
-   "references": [
-    {
-     "url": "https://patchstack.com/database/wordpress/theme/traveler/vulnerability/wordpress-traveler-theme-3-2-3-arbitrary-content-deletion-vulnerability?_s_id=cve",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2025-26898",
-   "published": "2025-03-27T22:15:17.573",
-   "modified": "2026-11-27T21:17:09.120",
-   "score": 9.3,
-   "severity": "CRITICAL",
-   "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Shinetheme Traveler traveler.This issue affects Traveler: from n/a before 3.2.1.",
-   "references": [
-    {
-     "url": "https://patchstack.com/database/wordpress/theme/traveler/vulnerability/wordpress-traveler-theme-3-1-8-sql-injection-vulnerability?_s_id=cve",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2025-26733",
-   "published": "2025-03-27T22:15:17.003",
-   "modified": "2026-11-27T21:17:08.053",
-   "score": 8.2,
-   "severity": "HIGH",
-   "description": "Missing Authorization vulnerability in Shinetheme Traveler traveler.This issue affects Traveler: from n/a before 3.2.1.",
-   "references": [
-    {
-     "url": "https://patchstack.com/database/wordpress/theme/traveler/vulnerability/wordpress-traveler-theme-3-1-8-broken-access-control-vulnerability?_s_id=cve",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-119960",
-   "published": "2026-11-10T19:20:20.277",
-   "modified": "2026-11-27T20:53:27.543",
-   "score": 7.5,
-   "severity": "HIGH",
-   "description": "Use of uninitialized resource in Windows Hyper-V allows an authorized attacker to elevate privileges locally.",
-   "references": [
-    {
-     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119960",
-     "tags": [
-      "Vendor Advisory",
-      "Patch"
-     ]
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-119959",
-   "published": "2026-11-10T19:20:20.073",
-   "modified": "2026-11-27T20:50:40.003",
-   "score": 5.3,
-   "severity": "MEDIUM",
-   "description": "Improper access control in Windows Hyper-V allows an authorized attacker to perform spoofing locally.",
-   "references": [
-    {
-     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119959",
-     "tags": [
-      "Vendor Advisory",
-      "Patch"
-     ]
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-119961",
-   "published": "2026-11-10T19:20:20.437",
-   "modified": "2026-11-27T20:49:13.097",
-   "score": 8.1,
-   "severity": "HIGH",
-   "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Windows Internet Information Services allows an unauthorized attacker to execute code over a network.",
-   "references": [
-    {
-     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119961",
-     "tags": [
-      "Vendor Advisory",
-      "Patch"
-     ]
     }
    ],
    "poc": null,
