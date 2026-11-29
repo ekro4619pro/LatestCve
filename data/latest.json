@@ -1,8 +1,1358 @@
 {
- "updated": "2026-11-29T00:08:14Z",
- "watermark": "2026-11-29T00:08:14",
+ "updated": "2026-11-29T07:44:55Z",
+ "watermark": "2026-11-29T07:44:55",
  "count": 300,
  "cves": [
+  {
+   "id": "CVE-2026-138346",
+   "published": "2026-11-29T07:18:00.653",
+   "modified": "2026-11-29T07:18:00.653",
+   "score": 8.7,
+   "severity": "HIGH",
+   "description": "In Y Soft SAFEQ Cloud PC Client for Windows and macOS before 2026.09.03.4, under specific conditions, an attacker who already has access to a workstation running the PC Client, and who has specific knowledge of the customer's environment and the targeted workstation, could access files on another workstation running the PC Client within the same organization, including locally stored print jobs (local storage or hybrid mode). Access from outside the customer's organization is not possible.",
+   "references": [
+    {
+     "url": "https://docs.ysoft.cloud/docs/latest/safeq-cloud/security-advisory-safeq-cloud-client-update-for-y-soft-safeq-cloud-october-2026",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138202",
+   "published": "2026-11-29T07:17:59.993",
+   "modified": "2026-11-29T07:18:00.513",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "A security flaw has been discovered in Marmotedu iam up to 1.6.3. Affected by this vulnerability is the function newJWTAuth of the file configs/iam-apiserver.yaml of the component iam-apiserver. Performing a manipulation of the argument jwt.key results in use of hard-coded cryptographic key\r . The attack can be initiated remotely. The exploit has been released to the public and may be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.",
+   "references": [
+    {
+     "url": "https://github.com/marmotedu/iam/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/marmotedu/iam/issues/101",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138202",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1069980",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445072",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445072/cti",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138201",
+   "published": "2026-11-29T07:17:59.133",
+   "modified": "2026-11-29T07:17:59.850",
+   "score": 9.9,
+   "severity": "CRITICAL",
+   "description": "A vulnerability was identified in D-Link DIR-629 1.03.B01_CN. Affected is an unknown function of the file /etc/services/DEVICE.TIME.php of the component NTP Time Service. Such manipulation of the argument server leads to os command injection. It is possible to launch the attack remotely. The exploit is publicly available and might be used.",
+   "references": [
+    {
+     "url": "https://gist.github.com/H3rmesk1t/08e501d86a84b34df5037ad7aa24df0f",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138201",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1069944",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445071",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445071/cti",
+     "tags": []
+    },
+    {
+     "url": "https://www.dlink.com/",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138200",
+   "published": "2026-11-29T07:17:52.177",
+   "modified": "2026-11-29T07:17:58.887",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "A vulnerability was determined in D-Link DIR-629 1.03.B01. This impacts the function hedwigcgi_main of the file hedwig.cgi of the component Router Firmware. This manipulation causes code injection. It is possible to initiate the attack remotely. The exploit has been publicly disclosed and may be utilized.",
+   "references": [
+    {
+     "url": "https://gist.github.com/H3rmesk1t/1cc3599c460ef9dfc794716d2b05731f",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138200",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1069938",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445070",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445070/cti",
+     "tags": []
+    },
+    {
+     "url": "https://www.dlink.com/",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138345",
+   "published": "2026-11-29T06:17:52.567",
+   "modified": "2026-11-29T06:17:52.567",
+   "score": 7.1,
+   "severity": "HIGH",
+   "description": "Y Soft SAFEQ Cloud PC Client for Windows before 2026.09.03.4, when installed or reinstalled with the /USESERVICEACCOUNT or /RESETCONFIG option, assigns overly permissive permissions to its local data folder under C:\\ProgramData, granting all local users read and write access. On multi-user systems such as Remote Desktop Session Host servers or shared workstations, a local low-privileged user can read or modify data stored by the PC Client for other users, including print jobs, client configuration, and downloaded update files.",
+   "references": [
+    {
+     "url": "https://docs.ysoft.cloud/docs/latest/safeq-cloud/security-advisory-safeq-cloud-client-update-for-y-soft-safeq-cloud-october-2026",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138199",
+   "published": "2026-11-29T06:17:52.367",
+   "modified": "2026-11-29T06:17:52.513",
+   "score": 9.9,
+   "severity": "CRITICAL",
+   "description": "A vulnerability was found in D-Link DIR-629 1.03.B01 CN. This affects the function dhcps4start of the file /etc/services/DHCPS/dhcpserver.php of the component DHCP Server. The manipulation of the argument domain results in os command injection. The attack may be performed from remote. The exploit has been made public and could be used.",
+   "references": [
+    {
+     "url": "https://gist.github.com/H3rmesk1t/145154c032b4f057e9b804d3a83492c3",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138199",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1069937",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445069",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445069/cti",
+     "tags": []
+    },
+    {
+     "url": "https://www.dlink.com/",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138170",
+   "published": "2026-11-29T06:17:52.170",
+   "modified": "2026-11-29T06:17:52.320",
+   "score": 6.3,
+   "severity": "MEDIUM",
+   "description": "A security flaw has been discovered in itsourcecode Event Management System 1.0. This issue affects some unknown processing of the file /admin/view_event.php. Performing a manipulation of the argument ID results in sql injection. The attack may be initiated remotely. The exploit has been released to the public and may be used for attacks.",
+   "references": [
+    {
+     "url": "https://github.com/2833844911/submit/issues/3",
+     "tags": []
+    },
+    {
+     "url": "https://itsourcecode.com/",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138170",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1069915",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445054",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445054/cti",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138169",
+   "published": "2026-11-29T06:17:51.967",
+   "modified": "2026-11-29T06:17:52.113",
+   "score": 4.7,
+   "severity": "MEDIUM",
+   "description": "A vulnerability was identified in itsourcecode Insurance Management System 1.0. This vulnerability affects unknown code of the file updateNominee.php. Such manipulation of the argument nominee_id leads to sql injection. The attack can be launched remotely. The exploit is publicly available and might be used.",
+   "references": [
+    {
+     "url": "https://github.com/2833844911/submit/issues/2",
+     "tags": []
+    },
+    {
+     "url": "https://itsourcecode.com/",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138169",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1069914",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445053",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445053/cti",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138168",
+   "published": "2026-11-29T06:17:50.807",
+   "modified": "2026-11-29T06:17:51.900",
+   "score": 6.3,
+   "severity": "MEDIUM",
+   "description": "A vulnerability was determined in itsourcecode Insurance Management System 1.0. This affects an unknown part of the file updateClient.php. This manipulation of the argument client_id causes sql injection. The attack can be initiated remotely. The exploit has been publicly disclosed and may be utilized.",
+   "references": [
+    {
+     "url": "https://github.com/2833844911/submit/issues/1",
+     "tags": []
+    },
+    {
+     "url": "https://itsourcecode.com/",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138168",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1069913",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445052",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445052/cti",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138341",
+   "published": "2026-11-29T05:18:12.593",
+   "modified": "2026-11-29T05:18:12.593",
+   "score": 7.0,
+   "severity": "HIGH",
+   "description": "In KDE Smb4K before 4.0.7, the mount helper allows mounting shares with an SMB protocol version before 2.1 (e.g., version 1). NOTE: this issue exists because of an incomplete fix for CVE-2025-66003.",
+   "references": [
+    {
+     "url": "https://invent.kde.org/network/smb4k/",
+     "tags": []
+    },
+    {
+     "url": "https://invent.kde.org/network/smb4k/-/commit/9cf2419fa44821143783daac846e616d88063864",
+     "tags": []
+    },
+    {
+     "url": "https://wiki.samba.org/index.php/UNIX_Extensions",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138340",
+   "published": "2026-11-29T05:18:12.067",
+   "modified": "2026-11-29T05:18:12.067",
+   "score": 6.5,
+   "severity": "MEDIUM",
+   "description": "KDE Smb4K before 4.0.8 mishandles '.' as the name of a share, a different vulnerability than CVE-2025-66003.",
+   "references": [
+    {
+     "url": "https://invent.kde.org/network/smb4k/",
+     "tags": []
+    },
+    {
+     "url": "https://invent.kde.org/network/smb4k/-/commit/ed15d7cd7664bf83a4c8f4f56ecf77b392843552",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138167",
+   "published": "2026-11-29T05:18:10.460",
+   "modified": "2026-11-29T05:18:11.453",
+   "score": 5.3,
+   "severity": "MEDIUM",
+   "description": "A vulnerability was found in OpenHands software-agent-sdk up to 1.64.1. Affected by this issue is the function FileSettingsStore.load of the file openhands/agent_server/persistence/store.py of the component agent_server. The manipulation results in incorrect authorization. Attacking locally is a requirement. The exploit has been made public and could be used.",
+   "references": [
+    {
+     "url": "https://github.com/OpenHands/software-agent-sdk/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/OpenHands/software-agent-sdk/issues/6370",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/OpenHands/software-agent-sdk/pull/6435",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138167",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1069877",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445051",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445051/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138166",
+   "published": "2026-11-29T05:18:09.797",
+   "modified": "2026-11-29T05:18:10.407",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "A vulnerability has been found in wxiaoqi Spring-Cloud-Platform up to 3.0. Affected by this vulnerability is the function RsaKeyHelper.generateKey of the file ace-modules/ace-admin/src/main/resources/application.yml of the component JWT Authentication. The manipulation of the argument rsa-secret leads to use of hard-coded cryptographic key\r . It is possible to initiate the attack remotely. The exploit has been disclosed to the public and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
+   "references": [
+    {
+     "url": "https://github.com/wxiaoqi/Spring-Cloud-Platform/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/wxiaoqi/Spring-Cloud-Platform/issues/63",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138166",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1069787",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445050",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445050/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138165",
+   "published": "2026-11-29T05:18:07.430",
+   "modified": "2026-11-29T05:18:09.737",
+   "score": 10.0,
+   "severity": "CRITICAL",
+   "description": "A flaw has been found in D-Link R15 up to 1.22. Affected is an unknown function of the file /flupl/nodered of the component Upload Handler. Executing a manipulation of the argument filename can lead to os command injection. The attack may be performed from remote. The exploit has been published and may be used.",
+   "references": [
+    {
+     "url": "https://github.com/nenghun/Hacker/tree/main/R15_nb_rce",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138165",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1062797",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445049",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445049/cti",
+     "tags": []
+    },
+    {
+     "url": "https://www.dlink.com/",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138113",
+   "published": "2026-11-29T05:18:02.397",
+   "modified": "2026-11-29T05:18:07.280",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "A flaw has been found in metadist synaplan up to 5.6.6. This vulnerability affects the function getUserIdFromRequest of the file backend/src/Controller/LegacyApiController.php of the component Legacy Api PHP WordPress-compatibility Endpoint. Executing a manipulation of the argument user_id can lead to missing authentication. It is possible to launch the attack remotely. The exploit has been published and may be used. Upgrading to version 5.6.7 is able to resolve this issue. This patch is called 644267a350db537327acb719bb1e21de28d8e179. Upgrading the affected component is recommended.",
+   "references": [
+    {
+     "url": "https://github.com/metadist/synaplan/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/metadist/synaplan/commit/644267a350db537327acb719bb1e21de28d8e179",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/metadist/synaplan/releases/tag/v5.6.7",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/metadist/synaplan/security/advisories/GHSA-phrw-3wm4-3xcx",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138113",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1074297",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445031",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445031/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138112",
+   "published": "2026-11-29T04:17:10.573",
+   "modified": "2026-11-29T04:17:10.703",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "A vulnerability was detected in metadist synaplan up to 5.6.6. This affects the function createApiKey of the file backend/src/Controller/LegacyApiController.php of the component Legacy API Endpoint. Performing a manipulation results in missing authorization. It is possible to initiate the attack remotely. The exploit is now public and may be used. Upgrading to version 5.6.7 is able to mitigate this issue. The patch is named 644267a350db537327acb719bb1e21de28d8e179. It is suggested to upgrade the affected component.",
+   "references": [
+    {
+     "url": "https://github.com/metadist/synaplan/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/metadist/synaplan/commit/644267a350db537327acb719bb1e21de28d8e179",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/metadist/synaplan/pull/2966",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/metadist/synaplan/releases/tag/v5.6.7",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/metadist/synaplan/security/advisories/GHSA-phrw-3wm4-3xcx",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138112",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1074293",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445030",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445030/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138111",
+   "published": "2026-11-29T04:17:10.397",
+   "modified": "2026-11-29T04:17:10.530",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "A security vulnerability has been detected in Armur-Ai Pentest-Swarm-AI up to 0.3.7. Affected by this issue is the function executeWithVars of the file internal/agent/exploit/executor.go of the component Exploit Executor. Such manipulation leads to improper authorization. The attack may be performed from remote. The exploit has been disclosed publicly and may be used. The name of the patch is d978838df081ad1747561723c2da910c9478e3a3. It is advisable to implement a patch to correct this issue.",
+   "references": [
+    {
+     "url": "https://github.com/Armur-Ai/Pentest-Swarm-AI/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/Armur-Ai/Pentest-Swarm-AI/commit/d978838df081ad1747561723c2da910c9478e3a3",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/Armur-Ai/Pentest-Swarm-AI/issues/93",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/Armur-Ai/Pentest-Swarm-AI/pull/94",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138111",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1074270",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445029",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445029/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138110",
+   "published": "2026-11-29T04:17:10.217",
+   "modified": "2026-11-29T04:17:10.350",
+   "score": 6.3,
+   "severity": "MEDIUM",
+   "description": "A weakness has been identified in VXControl PentAGI up to 2.2.0. Affected by this vulnerability is the function parseSandboxReport of the file backend/pkg/docker/sandbox.go of the component Docker API. This manipulation causes not failing securely. The attack is restricted to local execution. The exploit has been made available to the public and could be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.",
+   "references": [
+    {
+     "url": "https://github.com/vxcontrol/pentagi/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/vxcontrol/pentagi/issues/486",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138110",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1074253",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445028",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445028/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138109",
+   "published": "2026-11-29T04:17:09.113",
+   "modified": "2026-11-29T04:17:10.167",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "A security flaw has been discovered in davenardella snap7 up to 1.4.3. Affected is the function TS7Worker::PerformFunctionWrite of the file src/core/s7_server.cpp of the component S7 Server WriteVar Request Handler. The manipulation of the argument ItemsCount results in stack-based buffer overflow. The attack can be executed remotely. The exploit has been released to the public and may be used for attacks.",
+   "references": [
+    {
+     "url": "https://github.com/davenardella/snap7/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/davenardella/snap7/issues/42",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/davenardella/snap7/pull/44",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138109",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1074225",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445027",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445027/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138108",
+   "published": "2026-11-29T03:17:10.217",
+   "modified": "2026-11-29T03:17:10.723",
+   "score": 5.3,
+   "severity": "MEDIUM",
+   "description": "A vulnerability was identified in plexand-ai plandex up to 2.2.1. This impacts the function GetPlanSettings of the file app/server/db/settings_helpers.go of the component Server. The manipulation leads to not failing securely. Remote exploitation of the attack is possible. The exploit is publicly available and might be used. The project was informed of the problem early through an issue report but has not responded yet.",
+   "references": [
+    {
+     "url": "https://github.com/plandex-ai/plandex/issues/377",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138108",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1074156",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445026",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445026/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138107",
+   "published": "2026-11-29T03:17:07.440",
+   "modified": "2026-11-29T03:17:09.610",
+   "score": 6.3,
+   "severity": "MEDIUM",
+   "description": "A vulnerability was determined in nextlevelbuilder GoClaw up to 3.15.0-beta.233. This affects the function setupToolRegistry of the file cmd/gateway_setup.go of the component Gateway Sandbox. Executing a manipulation can lead to not failing securely. The attack may be launched remotely. The exploit has been publicly disclosed and may be utilized. Upgrading to version 3.15.0-beta.234 mitigates this issue. This patch is called d898d7ccf1d95707e64882169f5c6636a11a2987. It is recommended to upgrade the affected component.",
+   "references": [
+    {
+     "url": "https://github.com/nextlevelbuilder/goclaw/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/nextlevelbuilder/goclaw/commit/d898d7ccf1d95707e64882169f5c6636a11a2987",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/nextlevelbuilder/goclaw/issues/1651",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/nextlevelbuilder/goclaw/pull/1663",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/nextlevelbuilder/goclaw/releases/tag/v3.15.0-beta.234",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138107",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1073920",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445025",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445025/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138106",
+   "published": "2026-11-29T03:17:06.870",
+   "modified": "2026-11-29T03:17:07.290",
+   "score": 6.3,
+   "severity": "MEDIUM",
+   "description": "A vulnerability was found in Sipeed PicoClaw up to 0.5.3. The impacted element is the function ReloadProviderAndConfig of the file pkg/agent/agent.go of the component Process Approval Hook. Performing a manipulation results in improper authorization. The attack may be initiated remotely. The exploit has been made public and could be used. Upgrading to version 0.5.4 is sufficient to resolve this issue. The patch is named 63bb557329c048f6669c874a1233e5347c7d0607. Upgrading the affected component is recommended.",
+   "references": [
+    {
+     "url": "https://github.com/afjcjsbx/picoclaw/commit/63bb557329c048f6669c874a1233e5347c7d0607",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/afjcjsbx/picoclaw/pull/484",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/afjcjsbx/picoclaw/releases/tag/v0.5.4",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/sipeed/picoclaw/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/sipeed/picoclaw/issues/3456",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138106",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1073871",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445024",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445024/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138105",
+   "published": "2026-11-29T03:17:05.210",
+   "modified": "2026-11-29T03:17:06.453",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "A vulnerability has been found in ssssssss-team magic-api 2.2.2. The affected element is an unknown function of the file /magic/web/datasource/jdbc/test of the component Datasource JDBC Test Endpoint. Such manipulation of the argument driverClassName leads to code injection. The attack can be launched remotely. The exploit has been disclosed to the public and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
+   "references": [
+    {
+     "url": "https://github.com/ssssssss-team/magic-api/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/ssssssss-team/magic-api/issues/140",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138105",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1073822",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445023",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445023/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2023-5349",
+   "published": "2023-10-30T21:15:07.643",
+   "modified": "2026-11-29T03:17:00.777",
+   "score": 5.3,
+   "severity": "MEDIUM",
+   "description": "A memory leak flaw was found in ruby-magick, an interface between Ruby and ImageMagick. This issue can lead to a denial of service (DOS) by memory exhaustion.",
+   "references": [
+    {
+     "url": "https://access.redhat.com/security/cve/CVE-2023-5349",
+     "tags": [
+      "Third Party Advisory"
+     ]
+    },
+    {
+     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2247064",
+     "tags": [
+      "Issue Tracking",
+      "Third Party Advisory"
+     ]
+    },
+    {
+     "url": "https://github.com/rmagick/rmagick/issues/1401",
+     "tags": [
+      "Exploit",
+      "Issue Tracking",
+      "Third Party Advisory"
+     ]
+    },
+    {
+     "url": "https://github.com/rmagick/rmagick/pull/1406",
+     "tags": [
+      "Patch"
+     ]
+    },
+    {
+     "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/S3XMQ2KWPYGT447EKPENGXXHKAQ5NUWF/",
+     "tags": []
+    },
+    {
+     "url": "https://access.redhat.com/security/cve/CVE-2023-5349",
+     "tags": [
+      "Third Party Advisory"
+     ]
+    },
+    {
+     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2247064",
+     "tags": [
+      "Issue Tracking",
+      "Third Party Advisory"
+     ]
+    },
+    {
+     "url": "https://github.com/rmagick/rmagick/issues/1401",
+     "tags": [
+      "Exploit",
+      "Issue Tracking",
+      "Third Party Advisory"
+     ]
+    },
+    {
+     "url": "https://github.com/rmagick/rmagick/pull/1406",
+     "tags": [
+      "Patch"
+     ]
+    },
+    {
+     "url": "https://lists.debian.org/debian-lts-announce/2023/10/msg00030.html",
+     "tags": []
+    },
+    {
+     "url": "https://lists.debian.org/debian-lts-announce/2026/01/msg00003.html",
+     "tags": []
+    },
+    {
+     "url": "https://lists.debian.org/debian-lts-announce/2026/11/msg00076.html",
+     "tags": []
+    },
+    {
+     "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/S3XMQ2KWPYGT447EKPENGXXHKAQ5NUWF/",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138104",
+   "published": "2026-11-29T02:18:08.653",
+   "modified": "2026-11-29T02:18:08.797",
+   "score": 5.3,
+   "severity": "MEDIUM",
+   "description": "A flaw has been found in ssssssss-team magic-api up to 2.2.2. Impacted is the function push of the file magic-api/src/main/java/org/ssssssss/magicapi/core/web/MagicWorkbenchController.java of the component Workbench Push Interface. This manipulation of the argument magic-push-target causes server-side request forgery. The attack can be initiated remotely. The exploit has been published and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
+   "references": [
+    {
+     "url": "https://github.com/ssssssss-team/magic-api/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/ssssssss-team/magic-api/issues/139",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138104",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1073821",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445022",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445022/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138103",
+   "published": "2026-11-29T02:18:08.467",
+   "modified": "2026-11-29T02:18:08.607",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "A vulnerability was detected in ssssssss-team magic-api up to 2.2.2. This issue affects the function saveFile of the file MagicResourceController.java of the component magic-api-core resource save API. The manipulation results in code injection. It is possible to launch the attack remotely. The exploit is now public and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
+   "references": [
+    {
+     "url": "https://github.com/ssssssss-team/magic-api/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/ssssssss-team/magic-api/issues/138",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138103",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1073820",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445021",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445021/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138102",
+   "published": "2026-11-29T02:18:08.273",
+   "modified": "2026-11-29T02:18:08.417",
+   "score": 9.9,
+   "severity": "CRITICAL",
+   "description": "A security vulnerability has been detected in D-Link DIR-620S 4.0.2. This vulnerability affects unknown code of the file /usr/sbin/anweb of the component Diagnostic Handler. The manipulation of the argument I leads to os command injection. It is possible to initiate the attack remotely. The exploit has been disclosed publicly and may be used.",
+   "references": [
+    {
+     "url": "https://github.com/MadLies/dlink-dir620s-anweb-cmdinjection",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138102",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1073265",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445020",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445020/cti",
+     "tags": []
+    },
+    {
+     "url": "https://www.dlink.com/",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138101",
+   "published": "2026-11-29T02:18:08.020",
+   "modified": "2026-11-29T02:18:08.200",
+   "score": 6.3,
+   "severity": "MEDIUM",
+   "description": "A weakness has been identified in MassGen up to 0.1.97. This affects the function _generate_subagent_yaml_config of the file massgen/subagent/manager.py of the component Subagent Delegation System. Executing a manipulation can lead to improper authorization. The attack may be performed from remote. The exploit has been made available to the public and could be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.",
+   "references": [
+    {
+     "url": "https://github.com/massgen/MassGen/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/massgen/MassGen/issues/1136",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138101",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1072181",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445019",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445019/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138100",
+   "published": "2026-11-29T01:16:58.240",
+   "modified": "2026-11-29T01:16:58.393",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "A security flaw has been discovered in MassGen up to 0.1.97. Affected by this issue is the function __init__ of the file massgen/filesystem_manager/_filesystem_manager.py. Performing a manipulation results in protection mechanism failure. The attack is possible to be carried out remotely. The exploit has been released to the public and may be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.",
+   "references": [
+    {
+     "url": "https://github.com/massgen/MassGen/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/massgen/MassGen/issues/1135",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138100",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1071946",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445018",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445018/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138099",
+   "published": "2026-11-29T01:16:58.043",
+   "modified": "2026-11-29T01:16:58.187",
+   "score": 7.5,
+   "severity": "HIGH",
+   "description": "A vulnerability was identified in Tenda AC10U 1.18.6. Affected by this vulnerability is the function readUsb of the component ATE Service. Such manipulation leads to out-of-bounds write. The attack can be executed remotely. The exploit is publicly available and might be used.",
+   "references": [
+    {
+     "url": "https://gist.github.com/12041002/83d48217c60032d27360451620a64703",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138099",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1071708",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445017",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445017/cti",
+     "tags": []
+    },
+    {
+     "url": "https://www.tenda.com.cn/",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138098",
+   "published": "2026-11-29T01:16:57.850",
+   "modified": "2026-11-29T01:16:57.993",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "A vulnerability was determined in weison-tech yii2-cms up to 1.0.2. Affected is an unknown function of the file protected/core/config/common.php of the component RBAC Authorization. This manipulation causes improper authorization. Remote exploitation of the attack is possible.",
+   "references": [
+    {
+     "url": "https://github.com/weison-tech/yii2-cms/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/weison-tech/yii2-cms/issues/9",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138098",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1071609",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445016",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445016/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138097",
+   "published": "2026-11-29T01:16:57.650",
+   "modified": "2026-11-29T01:16:57.803",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "A vulnerability was found in weison-tech yii2-cms up to 1.0.2. This impacts the function isActive of the file AccessControl.php of the component RBAC Admin Module. The manipulation results in missing authorization. The attack may be launched remotely.",
+   "references": [
+    {
+     "url": "https://github.com/weison-tech/yii2-cms/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/weison-tech/yii2-cms/issues/8",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138097",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1071581",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445015",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445015/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138096",
+   "published": "2026-11-29T00:16:58.660",
+   "modified": "2026-11-29T00:16:58.800",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "A vulnerability has been found in weison-tech yii2-cms up to 1.0.2. This affects an unknown function of the file protected/core/config/web.php of the component Admin Auto-Login Identity Cookie. The manipulation leads to improper authentication. The attack may be initiated remotely.",
+   "references": [
+    {
+     "url": "https://github.com/weison-tech/yii2-cms/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/weison-tech/yii2-cms/issues/7",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138096",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1071580",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445014",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445014/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138094",
+   "published": "2026-11-29T00:16:58.470",
+   "modified": "2026-11-29T00:16:58.617",
+   "score": 4.4,
+   "severity": "MEDIUM",
+   "description": "A security vulnerability has been detected in ggml-org llama.cpp up to 0.6.0. Impacted is the function ggml_acc_impl of the file ggml/src/ggml.c of the component ggml Handler. Such manipulation leads to numeric truncation error. The attack can only be performed from a local environment. Upgrading to version 0.7.0 is recommended to address this issue. The name of the patch is 8ae386707bed05f02354dbfc6fa5ee0cf58e5f0f. It is recommended to upgrade the affected component.",
+   "references": [
+    {
+     "url": "https://github.com/ggml-org/llama.cpp/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/ggml-org/llama.cpp/commit/8ae386707bed05f02354dbfc6fa5ee0cf58e5f0f",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/ggml-org/llama.cpp/pull/30135",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v0.7.0",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138094",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1071576",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445011",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445011/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138093",
+   "published": "2026-11-29T00:16:58.283",
+   "modified": "2026-11-29T00:16:58.427",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "A weakness has been identified in alexander-torosh yona-cms up to 0.5.0. This issue affects the function loginAction of the file app/modules/Admin/Controller/IndexController.php of the component Admin Login Endpoint. This manipulation causes sql injection. It is possible to initiate the attack remotely.",
+   "references": [
+    {
+     "url": "https://github.com/alexander-torosh/yona-cms/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/alexander-torosh/yona-cms/issues/108",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138093",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1071566",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445010",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445010/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138092",
+   "published": "2026-11-29T00:16:57.940",
+   "modified": "2026-11-29T00:16:58.197",
+   "score": 5.3,
+   "severity": "MEDIUM",
+   "description": "A security flaw has been discovered in ggml-org llama.cpp up to 0.8.0. This vulnerability affects the function ggml_roll of the file ggml/src/ggml.c of the component Ggml Tensor Library Roll Operation. The manipulation results in integer overflow. The attack needs to be approached locally. Upgrading to version 0.9.0 is able to resolve this issue. The patch is identified as 0978a6e9022fb9bd6874b86154ee304e81929b9f. It is suggested to upgrade the affected component.",
+   "references": [
+    {
+     "url": "https://github.com/ggml-org/llama.cpp/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/ggml-org/llama.cpp/commit/0978a6e9022fb9bd6874b86154ee304e81929b9f",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/ggml-org/llama.cpp/pull/30375",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v0.9.0",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138092",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1071565",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445009",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445009/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
   {
    "id": "CVE-2026-84040",
    "published": "2026-11-28T23:16:58.103",
@@ -8314,978 +9664,6 @@
    "references": [
     {
      "url": "https://www.dell.com/support/kbdoc/en-cv/000534756/dsa-2026-507-security-update-for-dell-secure-connect-gateway-virtual-edition-multiple-vulnerabilities-version-2",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-80471",
-   "published": "2026-11-27T10:17:29.280",
-   "modified": "2026-11-27T17:18:00.950",
-   "score": 6.6,
-   "severity": "MEDIUM",
-   "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection') vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Script injection.",
-   "references": [
-    {
-     "url": "https://www.dell.com/support/kbdoc/en-cv/000534756/dsa-2026-507-security-update-for-dell-secure-connect-gateway-virtual-edition-multiple-vulnerabilities-version-2",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-80457",
-   "published": "2026-11-27T10:17:28.610",
-   "modified": "2026-11-27T17:18:00.837",
-   "score": 7.8,
-   "severity": "HIGH",
-   "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Incorrect Permission Assignment for Critical Resource vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Denial of service.",
-   "references": [
-    {
-     "url": "https://www.dell.com/support/kbdoc/en-cv/000534756/dsa-2026-507-security-update-for-dell-secure-connect-gateway-virtual-edition-multiple-vulnerabilities-version-2",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-80452",
-   "published": "2026-11-27T09:17:03.940",
-   "modified": "2026-11-27T17:18:00.723",
-   "score": 5.5,
-   "severity": "MEDIUM",
-   "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Insertion of Sensitive Information into Log File vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Information exposure.",
-   "references": [
-    {
-     "url": "https://www.dell.com/support/kbdoc/en-cv/000534756/dsa-2026-507-security-update-for-dell-secure-connect-gateway-virtual-edition-multiple-vulnerabilities-version-2",
-     "tags": []
-    }
-   ],
-   "poc": [],
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-80447",
-   "published": "2026-11-27T09:17:03.273",
-   "modified": "2026-11-27T17:18:00.610",
-   "score": 3.3,
-   "severity": "LOW",
-   "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Use of Validation Framework vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Script injection.",
-   "references": [
-    {
-     "url": "https://www.dell.com/support/kbdoc/en-cv/000534756/dsa-2026-507-security-update-for-dell-secure-connect-gateway-virtual-edition-multiple-vulnerabilities-version-2",
-     "tags": []
-    }
-   ],
-   "poc": [],
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-80244",
-   "published": "2026-11-27T09:17:02.623",
-   "modified": "2026-11-27T17:18:00.493",
-   "score": 5.5,
-   "severity": "MEDIUM",
-   "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Insertion of Sensitive Information into Log File vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Information exposure.",
-   "references": [
-    {
-     "url": "https://www.dell.com/support/kbdoc/en-cv/000534756/dsa-2026-507-security-update-for-dell-secure-connect-gateway-virtual-edition-multiple-vulnerabilities-version-2",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-77230",
-   "published": "2026-11-25T19:17:39.077",
-   "modified": "2026-11-27T17:18:00.340",
-   "score": 8.1,
-   "severity": "HIGH",
-   "description": "Camunda 8.8.0 before 8.8.47, 8.9.0 before 8.9.29, 8.10.0 before 8.10.10, and 8.11.0-alpha1 contain an insecure deserialization vulnerability in the persistent web session feature, which stores session attributes as Java-serialized data in secondary storage and deserializes them via an ObjectInputStream without an ObjectInputFilter. Attackers with write access to the web session index, such as an unauthenticated Elasticsearch cluster deployed via Camunda's docker-compose files, can plant a crafted serialized object and trigger deserialization by presenting a matching session cookie, which combined with a gadget chain like the bundled Commons Collections 3.1-RC1 library can lead to code execution as the Camunda service account.",
-   "references": [
-    {
-     "url": "https://github.com/camunda/camunda/commit/5870c91d4ec8c2dae96db60f3261daed2273baf2",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/camunda/camunda/commit/82b490cd41a685118b63a378d8963334711b7d8d",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/camunda/camunda/commit/aaf0498ec37dc9b43dbbab2616f3bf5303f911ce",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/camunda/camunda/commit/fc363d6d0fc7999463f23d98700b292af1737916",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/camunda/camunda/releases/tag/8.10.10",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/camunda/camunda/releases/tag/8.8.47",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/camunda/camunda/releases/tag/8.9.29",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/camunda-8-insecure-deserialization-via-web-session-storage",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-71296",
-   "published": "2026-11-25T22:17:22.347",
-   "modified": "2026-11-27T17:18:00.200",
-   "score": 6.8,
-   "severity": "MEDIUM",
-   "description": "A flaw was found in maestro. A remote attacker could exploit a misconfiguration in the gRPC server where authentication defaults to a 'mock' mode. This default setting bypasses all authentication and authorization, allowing an unauthorized attacker to write resource bundles. Consequently, this could lead to arbitrary code execution on managed clusters.",
-   "references": [
-    {
-     "url": "https://access.redhat.com/security/cve/CVE-2026-71296",
-     "tags": []
-    },
-    {
-     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2511517",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-69697",
-   "published": "2026-11-25T22:17:22.117",
-   "modified": "2026-11-27T17:18:00.050",
-   "score": 5.8,
-   "severity": "MEDIUM",
-   "description": "Faveo Helpdesk (Community) through 2.0.3 and 2.0.4.RC.1 contains a server-side request forgery vulnerability in ApiExceptAuthController::checkUrl(), reachable through the unauthenticated and unthrottled GET /api/v1/helpdesk/url route, which validates the url parameter only as a well-formed URL, appends the fixed path api/v1/helpdesk/check-url and fetches it with curl with TLS certificate verification disabled and no restriction on the target host, port or address range. Unauthenticated attackers can choose the scheme, host and port of the request to make the server connect to internal hosts and services, including loopback and private addresses, and read the response body, which is returned in the JSON result field.",
-   "references": [
-    {
-     "url": "https://github.com/faveosuite/faveo-helpdesk/blob/v2.0.3/app/Api/v1/ApiExceptAuthController.php",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/faveosuite/faveo-helpdesk/commit/2aa2c249a50cb321795b5dc727bb6a612c484815",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/faveosuite/faveo-helpdesk/releases/tag/v2.0.4.B.1",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/faveo-helpdesk-through-2.0.3-unauthenticated-ssrf-via-checkurl-api-endpoint",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-67209",
-   "published": "2026-11-25T21:17:20.063",
-   "modified": "2026-11-27T17:17:59.907",
-   "score": 7.1,
-   "severity": "HIGH",
-   "description": "metasfresh through 5.175 contains a SQL injection vulnerability in the stressTest_massCacheInvalidation handler of DebugRestController, which concatenates the caller-supplied tableName request parameter into SELECT statements without parameterization or validation and only checks that the caller is authenticated. Authenticated WebUI users with any role can send GET requests to /rest/api/debug/stressTest/massCacheInvalidation with SQL in the tableName parameter to run time-based and error-based blind queries against the PostgreSQL database, extracting sensitive ERP data such as user credentials and financial records while also degrading availability through sleep payloads.",
-   "references": [
-    {
-     "url": "https://github.com/metasfresh/metasfresh/issues/27725",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/metasfresh-through-5.175-sql-injection-via-tablename-parameter-in-debugrestcontroller",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-52803",
-   "published": "2026-11-26T01:17:11.693",
-   "modified": "2026-11-27T17:17:59.747",
-   "score": null,
-   "severity": null,
-   "description": "Gogs is an open source self-hosted Git service. Prior to 0.15.0, Gogs does not regenerate the session ID after successful authentication. An attacker who forces a victim to use a known session ID can hijack the session after the victim logs in and take over the account. This issue is fixed in version 0.15.0.",
-   "references": [
-    {
-     "url": "https://github.com/gogs/gogs/commit/766ef97028cd76150aa406f9827d0d3a35400e84",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/gogs/gogs/security/advisories/GHSA-h48f-pxp7-c4mj",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-4981",
-   "published": "2026-11-26T22:17:58.977",
-   "modified": "2026-11-27T17:17:59.610",
-   "score": 5.4,
-   "severity": "MEDIUM",
-   "description": "A flaw was found in Red Hat Advanced Cluster Security (ACS). An unauthenticated remote attacker can exploit a vulnerability in the login interface's OAuth callback endpoint by crafting a malicious URL. This URL, containing unvalidated `error` and `error_uri` parameters, allows the attacker to display arbitrary error messages, leading to content spoofing. Furthermore, the attacker can redirect victims to malicious domains, effectively performing an open redirect under the guise of the trusted application's user interface.",
-   "references": [
-    {
-     "url": "https://access.redhat.com/security/cve/CVE-2026-4981",
-     "tags": []
-    },
-    {
-     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2452218",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-19443",
-   "published": "2026-11-27T04:16:40.810",
-   "modified": "2026-11-27T17:17:59.467",
-   "score": 6.1,
-   "severity": "MEDIUM",
-   "description": "A flaw was found in CRI-O. An attacker with access to the kubelet or CRI-O socket can exploit a path traversal vulnerability in the checkpoint restore functionality. This allows the attacker to delete arbitrary files and directories on the host filesystem during a checkpoint restore operation. The vulnerability arises because the system processes entries from checkpoint archive metadata without validating that the files are confined to the container's root directory.",
-   "references": [
-    {
-     "url": "https://access.redhat.com/security/cve/CVE-2026-19443",
-     "tags": []
-    },
-    {
-     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2513488",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137999",
-   "published": "2026-11-27T17:17:59.310",
-   "modified": "2026-11-27T17:17:59.310",
-   "score": 7.8,
-   "severity": "HIGH",
-   "description": "JSONSchema2PoPo2 through 3.0.3 contains a code injection vulnerability that allows attackers to inject Python code by supplying JSON Schema default or format values that are written unescaped. Attackers can place a single quote in a string property default to break out of the literal in the generated __init__ signature, executing injected code when the generated module is imported.",
-   "references": [
-    {
-     "url": "https://github.com/MikeDombo/JSONSchema2PoPo2/blob/54c3f5f43729c5d98a537a6441f8eda5e3b4e119/jsonschema2popo/python/python_class.tmpl#L70",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/MikeDombo/JSONSchema2PoPo2/commit/cdb00f607a149f75b79a0f342b5881fd49ab4667",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/MikeDombo/JSONSchema2PoPo2/issues/24",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/MikeDombo/JSONSchema2PoPo2/pull/25",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/jsonschema2popo2-through-3.0.3-code-injection-via-python-class-tmpl-template",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137998",
-   "published": "2026-11-27T17:17:59.160",
-   "modified": "2026-11-27T17:17:59.160",
-   "score": 7.8,
-   "severity": "HIGH",
-   "description": "Detoxify 0.5.3 through 0.5.4 contains an insecure deserialization vulnerability in load_checkpoint that allows attackers to execute code by supplying a crafted checkpoint file. Attackers can embed a pickle __reduce__ gadget in a .ckpt file loaded via torch.load with weights_only=False to run code with the user's privileges.",
-   "references": [
-    {
-     "url": "https://github.com/unitaryai/detoxify/blob/v0.5.4/detoxify/detoxify.py#L38-L43",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/unitaryai/detoxify/commit/4eb4af915fc47c945a9fcd776c7e8412e5b05a76",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/unitaryai/detoxify/issues/145",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/unitaryai/detoxify/pull/146",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/detoxify-0.5.3-through-0.5.4-insecure-deserialization-rce-via-load-checkpoint",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137997",
-   "published": "2026-11-27T17:17:59.007",
-   "modified": "2026-11-27T17:17:59.007",
-   "score": 7.8,
-   "severity": "HIGH",
-   "description": "HCIPy through 0.7.1 contains an insecure deserialization vulnerability that allows attackers to execute code by supplying crafted .pkl files to read_field, read_grid or read_mode_basis. Because hcipy/util/io.py selects pickle by file extension and calls pickle.load, a __reduce__ gadget in a pupil, apodizer, PSF or mode-basis file runs code with the user's privileges.",
-   "references": [
-    {
-     "url": "https://github.com/ehpor/hcipy/blob/v0.7.1/hcipy/util/io.py#L262-L264",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/ehpor/hcipy/commit/ce3e08a85af8d3f43dae02e01c30b3231495e763",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/ehpor/hcipy/issues/423",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/ehpor/hcipy/pull/424",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/hcipy-through-0.7.1-insecure-deserialization-via-pickle-files-in-io-py",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137996",
-   "published": "2026-11-27T17:17:58.850",
-   "modified": "2026-11-27T17:17:58.850",
-   "score": 5.5,
-   "severity": "MEDIUM",
-   "description": "Zettlr before 4.11.0 fails to validate URI schemes in Markdown link targets, allowing attackers to launch arbitrary registered protocol handlers via Electron shell.openExternal without confirmation. Attackers can craft documents whose Ctrl/Cmd-clicked links use smb:// to leak NTLM credential hashes on Windows or invoke custom protocol handlers with attacker-controlled parameters.",
-   "references": [
-    {
-     "url": "https://github.com/Zettlr/Zettlr/commit/77d8015ea437a355027a403532ebdad4bf1e4238",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/Zettlr/Zettlr/releases/tag/v4.11.0",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/Zettlr/Zettlr/security/advisories/GHSA-4c93-g77j-cx8w",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/zettlr-before-4.11.0-unvalidated-uri-scheme-handling-via-markdown-links",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137995",
-   "published": "2026-11-27T17:17:58.680",
-   "modified": "2026-11-27T17:17:58.680",
-   "score": 6.1,
-   "severity": "MEDIUM",
-   "description": "FOG Project before 1.6.0.119 contains an information disclosure vulnerability that allows unauthenticated attackers to obtain host tokens from status/hostgetkey.php by supplying a host MAC address. Attackers can present the token to service/hostinfo.php to retrieve decrypted Active Directory join credentials and Windows product keys during deployment windows.",
-   "references": [
-    {
-     "url": "https://github.com/FOGProject/fogproject/commit/156db0fcc6d1384ece28ed515bbf954c808ab49f",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/FOGProject/fogproject/releases/tag/1.6.0.158",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/FOGProject/fogproject/security/advisories/GHSA-666x-5fjv-v8j9",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/fog-project-before-1.6.0.119-credential-disclosure-via-status-hostgetkey-php-token-endpoint",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137994",
-   "published": "2026-11-27T17:17:58.530",
-   "modified": "2026-11-27T17:17:58.530",
-   "score": 7.8,
-   "severity": "HIGH",
-   "description": "Leo through 6.8.10 contains an insecure deserialization vulnerability that allows attackers to execute code by embedding pickled data in unknown XML attributes of .leo outlines. Attackers can place a pickle __reduce__ gadget in a <t> or <v> element attribute that resolveUa passes to pickle.loads, executing code with user privileges when the outline is opened.",
-   "references": [
-    {
-     "url": "https://github.com/leo-editor/leo-editor/blob/v6.8.10/leo/core/leoFileCommands.py#L220-L260",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/leo-editor/leo-editor/commit/2cdc3b1f6933c293c0f50343cadfc39b4417a613",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/leo-editor/leo-editor/issues/5078",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/leo-editor/leo-editor/pull/5079",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/leo-through-6.8.10-insecure-deserialization-rce-via-leo-outline-attributes",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137993",
-   "published": "2026-11-27T17:17:58.370",
-   "modified": "2026-11-27T17:17:58.370",
-   "score": 3.7,
-   "severity": "LOW",
-   "description": "django-allauth 65.17.0 before 65.23.0 contains a denial of service vulnerability in truncate_ip() that collapses all IPv4-mapped IPv6 clients into one shared rate-limit key. Unauthenticated attackers on dual-stack deployments can exhaust per-IP limits for login, signup or password reset, blocking legitimate IPv4 users.",
-   "references": [
-    {
-     "url": "https://codeberg.org/allauth/django-allauth/commit/2fbbaecfabf7a34af96edea399e2e4e800a68810",
-     "tags": []
-    },
-    {
-     "url": "https://codeberg.org/allauth/django-allauth/src/tag/65.22.1/allauth/core/internal/ratelimit.py#L135-L147",
-     "tags": []
-    },
-    {
-     "url": "https://codeberg.org/allauth/django-allauth/src/tag/65.23.0/ChangeLog.rst",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/django-allauth-65.17.0-before-65.23.0-denial-of-service-via-truncate-ip-rate-limit-key",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137992",
-   "published": "2026-11-27T17:17:58.203",
-   "modified": "2026-11-27T17:17:58.323",
-   "score": 7.5,
-   "severity": "HIGH",
-   "description": "libexpat through 2.11.0 contains a denial of service vulnerability in defineAttribute() of lib/xmlparse.c that fails to detect duplicate non-ID #IMPLIED or #REQUIRED attribute declarations. Attackers can supply a crafted XML document with repeated ATTLIST declarations in an internal DTD subset to cause quadratic CPU consumption in storeAtts() during parsing.",
-   "references": [
-    {
-     "url": "https://github.com/libexpat/libexpat/blob/R_2_11_0/expat/lib/xmlparse.c#L8218-L8280",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/libexpat/libexpat/pull/1537",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/libexpat-through-2.11.0-denial-of-service-via-defineattribute-duplicate-declarations",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137972",
-   "published": "2026-11-27T16:18:10.337",
-   "modified": "2026-11-27T17:17:58.070",
-   "score": 6.3,
-   "severity": "MEDIUM",
-   "description": "Heym before 0.0.154 contains a cross-site request forgery vulnerability in the workflow execute endpoint: anonymous workflows run as any signed-in caller, without an access check, using that caller's credentials and global variables. Authenticated attackers can lure signed-in users to a GET execute link for an attacker-owned anonymous workflow, which the SameSite=Lax session cookie authenticates. The attacker then reads the victim's decrypted credentials from the workflow's run history.",
-   "references": [
-    {
-     "url": "https://github.com/heymrun/heym/security/advisories/GHSA-m2cg-mg73-qc82",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/heym-before-0.0.154-credential-theft-via-anonymous-workflow-execute-endpoint",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137967",
-   "published": "2026-11-27T16:18:09.523",
-   "modified": "2026-11-27T17:17:57.927",
-   "score": 4.3,
-   "severity": "MEDIUM",
-   "description": "ToolJet before 3.21.96-LTS contains a server-side request forgery vulnerability that allows authenticated users to make the server fetch internal URLs via the gRPC v2 proto_file_url option. Attackers can target loopback, private, cloud metadata, or redirect-controlled addresses, or serve oversized responses that are buffered and parsed synchronously, causing denial of service.",
-   "references": [
-    {
-     "url": "https://github.com/ToolJet/ToolJet/security/advisories/GHSA-qmm2-755w-926f",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/tooljet-before-3.21.96-lts-ssrf-via-grpc-v2-proto-file-url-import",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137963",
-   "published": "2026-11-27T16:18:08.890",
-   "modified": "2026-11-27T17:17:57.773",
-   "score": 7.5,
-   "severity": "HIGH",
-   "description": "ToolJet before 3.21.96-LTS contains a hard-coded credentials vulnerability where the Helm chart values.yaml sets secret_key_base and lockbox_key to a static published constant. Unauthenticated attackers can sign session tokens with the known key to impersonate any user and decrypt all stored datasource credentials.",
-   "references": [
-    {
-     "url": "https://github.com/ToolJet/ToolJet/security/advisories/GHSA-7j2r-jrx9-gqwx",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/tooljet-before-3.21.96-lts-hard-coded-jwt-and-encryption-keys-in-helm-chart",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137958",
-   "published": "2026-11-27T16:18:08.107",
-   "modified": "2026-11-27T17:17:57.617",
-   "score": 6.4,
-   "severity": "MEDIUM",
-   "description": "n8n before 2.47.6, 2.48.x before 2.48.3, and 3.x before 3.2.2 contains a server-side request forgery vulnerability in the AWS Bedrock Chat Model and Embeddings AWS Bedrock nodes, where requests to a custom Bedrock runtime endpoint set in an AWS credential bypass n8n's SSRF protection. An authenticated user who can create AWS credentials can point the endpoint at internal or blocked addresses, causing n8n to send requests there and exposing the start of responses in node errors.",
-   "references": [
-    {
-     "url": "https://github.com/n8n-io/n8n/security/advisories/GHSA-g333-hr44-g82p",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/n8n-before-2.47.6-2.48.3-and-3.2.2-ssrf-via-aws-bedrock-custom-runtime-endpoint",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137954",
-   "published": "2026-11-27T16:18:07.473",
-   "modified": "2026-11-27T17:17:57.473",
-   "score": 7.5,
-   "severity": "HIGH",
-   "description": "Pydantic Deep 0.2.18 before 0.4.0 contains a server-side request forgery and local file read vulnerability in the DeepResearch export_report handler for /export/pdf. Attackers can inject raw HTML into reports via the unauthenticated /upload endpoint, causing WeasyPrint to fetch internal URLs and embed local server files into exported PDFs.",
-   "references": [
-    {
-     "url": "https://github.com/vstorm-co/pydantic-deepagents/blob/650b592b6accd7dc994226abbaa0cf717527e457/apps/deepresearch/src/deepresearch/app.py#L1787-L1843",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/vstorm-co/pydantic-deepagents/commit/25947c1f86cb9b2362165712711b28809dfc6202",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/vstorm-co/pydantic-deepagents/releases/tag/0.4.0",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/vstorm-co/pydantic-deepagents/security/advisories/GHSA-f4p6-c493-769c",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/pydantic-deep-0.2.18-before-0.4.0-ssrf-and-file-read-via-export-pdf",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137746",
-   "published": "2026-11-27T13:17:24.907",
-   "modified": "2026-11-27T17:17:57.343",
-   "score": 7.5,
-   "severity": "HIGH",
-   "description": "A flaw has been found in Free5GC 4.3.0. This vulnerability affects unknown code of the component SMF. This manipulation causes resource consumption. The attack may be initiated remotely. The exploit has been published and may be used. The pull request to fix this issue awaits acceptance.",
-   "references": [
-    {
-     "url": "https://github.com/free5gc/free5gc/",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/free5gc/free5gc/issues/1197",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/free5gc/smf/pull/273",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/cve/CVE-2026-137746",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/submit/1068088",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/444734",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/444734/cti",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137742",
-   "published": "2026-11-27T11:17:06.163",
-   "modified": "2026-11-27T17:17:57.193",
-   "score": 5.3,
-   "severity": "MEDIUM",
-   "description": "A security flaw has been discovered in Free5GC up to 4.2.3. Affected is the function handleAssociationSetupRequest of the file internal/pfcp/association.go of the component UPF. Performing a manipulation results in missing authentication. It is possible to initiate the attack remotely. The exploit has been released to the public and may be used for attacks. The vendor was contacted early about this disclosure.",
-   "references": [
-    {
-     "url": "https://github.com/free5gc/free5gc/",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/free5gc/free5gc/issues/1172",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/cve/CVE-2026-137742",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/submit/1068080",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/444730",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/444730/cti",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137684",
-   "published": "2026-11-27T17:17:56.900",
-   "modified": "2026-11-27T17:17:57.057",
-   "score": 7.3,
-   "severity": "HIGH",
-   "description": "A security flaw has been discovered in eosphoros-ai DB-GPT up to 0.8.3. This affects the function editor_sql_run of the file packages/dbgpt-app/src/dbgpt_app/openapi/api_v1/editor/api_editor_v1.py of the component Editor SQL Run API. Performing a manipulation of the argument db_name results in authorization bypass. It is possible to initiate the attack remotely. The exploit has been released to the public and may be used for attacks. The pull request to fix this issue awaits acceptance.",
-   "references": [
-    {
-     "url": "https://github.com/eosphoros-ai/DB-GPT/",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/eosphoros-ai/DB-GPT/issues/3338",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/eosphoros-ai/DB-GPT/pull/3362",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/cve/CVE-2026-137684",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/submit/1064604",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/444640",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/444640/cti",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137683",
-   "published": "2026-11-27T05:19:02.557",
-   "modified": "2026-11-27T17:17:56.747",
-   "score": 5.3,
-   "severity": "MEDIUM",
-   "description": "A vulnerability was identified in eosphoros-ai DB-GPT up to 0.8.3. The impacted element is the function get_editor_tables of the file packages/dbgpt-app/src/dbgpt_app/openapi/api_v1/editor/api_editor_v1.py of the component Editor API. Such manipulation of the argument db_name leads to improper access controls. The attack may be performed from remote. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure.",
-   "references": [
-    {
-     "url": "https://github.com/eosphoros-ai/DB-GPT/",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/eosphoros-ai/DB-GPT/issues/3337",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/cve/CVE-2026-137683",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/submit/1064603",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/444639",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/444639/cti",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137679",
-   "published": "2026-11-27T04:16:40.427",
-   "modified": "2026-11-27T17:17:56.310",
-   "score": 7.3,
-   "severity": "HIGH",
-   "description": "A vulnerability was detected in code-projects Online Job Portal 1.0. This affects the function GetSQLValueString of the file JobSeeker/SearchJob.php of the component JobSeeker. Performing a manipulation of the argument cmbQual results in sql injection. The attack may be initiated remotely. The exploit is now public and may be used.",
-   "references": [
-    {
-     "url": "https://code-projects.org/",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/zzzxc643/CVE1/blob/main/simple/vul16.md",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/cve/CVE-2026-137679",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/submit/1066377",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/444634",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/444634/cti",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137667",
-   "published": "2026-11-27T00:16:44.927",
-   "modified": "2026-11-27T17:17:56.157",
-   "score": 4.3,
-   "severity": "MEDIUM",
-   "description": "A vulnerability was detected in ONNX ONNXMLTools up to 1.16.0. This affects the function get_set_node of the file onnxmltools/utils/visualize.py of the component Model Visualization. The manipulation results in cross site scripting. The attack can be executed remotely. The exploit is now public and may be used. The pull request to fix this issue awaits acceptance.",
-   "references": [
-    {
-     "url": "https://github.com/onnx/onnxmltools/",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/onnx/onnxmltools/issues/815",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/onnx/onnxmltools/pull/817",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/user-attachments/files/34132353/poc.zip",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/cve/CVE-2026-137667",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/submit/1064376",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/444607",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/444607/cti",
-     "tags": []
-    }
-   ],
-   "poc": [],
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137657",
-   "published": "2026-11-26T20:17:24.893",
-   "modified": "2026-11-27T17:17:55.943",
-   "score": 7.5,
-   "severity": "HIGH",
-   "description": "InternLM LMDeploy 0.9.0 through 0.18.0 contains an unbounded resource allocation vulnerability in the DistServe proxy /distserve/connection_warmup endpoint that allows unauthenticated attackers to exhaust memory. While a prefill/decode connection is pending, for example after registering a slow node via /nodes/add, repeated warmup requests spawn unbounded wait_for_conn() tasks and sockets until the proxy process is killed.",
-   "references": [
-    {
-     "url": "https://github.com/InternLM/lmdeploy/blob/v0.18.0/lmdeploy/pytorch/disagg/conn/proxy_conn.py#L210-L259",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/InternLM/lmdeploy/blob/v0.18.0/lmdeploy/serve/proxy/proxy.py#L553-L564",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/InternLM/lmdeploy/issues/4972",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/internlm-lmdeploy-0.9.0-through-0.18.0-memory-exhaustion-via-distserve-connection-warmup",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137618",
-   "published": "2026-11-26T21:17:15.873",
-   "modified": "2026-11-27T17:17:55.783",
-   "score": 6.3,
-   "severity": "MEDIUM",
-   "description": "A vulnerability was identified in RT-Thread up to 5.3.0. This impacts the function hpm_adc_enabled of the file bsp/hpmicro/libraries/drivers/drv_adc.c of the component HPM ADC Driver. The manipulation of the argument channel leads to improper validation of array index. The attack needs to be performed locally. The exploit is publicly available and might be used. The identifier of the patch is fc64f78669b42b35981f97c23c7e952832f3b48b. It is recommended to apply a patch to fix this issue.",
-   "references": [
-    {
-     "url": "https://github.com/RT-Thread/rt-thread/",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/RT-Thread/rt-thread/commit/fc64f78669b42b35981f97c23c7e952832f3b48b",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/RT-Thread/rt-thread/issues/11951",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/RT-Thread/rt-thread/pull/11871",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/cve/CVE-2026-137618",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/submit/1064277",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/444432",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/444432/cti",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137596",
-   "published": "2026-11-26T23:17:01.490",
-   "modified": "2026-11-27T17:17:55.647",
-   "score": 5.0,
-   "severity": "MEDIUM",
-   "description": "A server-side request forgery (SSRF) flaw was found in KubeVirt's decentralized live migration. The connectURL field of a VirtualMachineInstanceMigration object is not validated at admission, and the privileged synchronization-controller dials the attacker-specified URL. Connection and DNS errors from the dial are exposed in a condition readable in the tenant's namespace. A user with the kubevirt.io:migrate role (a role designed for tenant delegation) can use this behavior as a blind network-reconnaissance oracle to determine the existence and connectivity of internal hosts and ports from the controller's network vantage, including services isolated from the tenant by network policy. TLS certificate pinning prevents session completion with non-KubeVirt hosts, limiting the impact to information disclosure of internal network topology; no data content, integrity, or availability impact is possible.",
-   "references": [
-    {
-     "url": "https://access.redhat.com/security/cve/CVE-2026-137596",
-     "tags": []
-    },
-    {
-     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2584985",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137584",
-   "published": "2026-11-26T14:17:27.067",
-   "modified": "2026-11-27T17:17:55.510",
-   "score": 7.4,
-   "severity": "HIGH",
-   "description": "Twenty through 2.63.0 in multi-workspace mode contains an authentication bypass vulnerability that allows unauthenticated attackers to obtain pending invitation tokens by registering an invitee's email via the signUp GraphQL mutation. Attackers can submit the leaked personalInviteToken to signUpInWorkspace to join the workspace with the invitation's role, including Admin, and obtain a verified email.",
-   "references": [
-    {
-     "url": "https://github.com/twentyhq/twenty/blob/5d39928bbfdca0f14b369c6a1db33118151b1074/packages/twenty-server/src/engine/core-modules/auth/auth.resolver.ts#L511-L575",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/twentyhq/twenty/blob/5d39928bbfdca0f14b369c6a1db33118151b1074/packages/twenty-server/src/engine/core-modules/user-workspace/user-workspace.service.ts#L437-L463",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/twentyhq/twenty/security/advisories/GHSA-m4vm-35cw-44rq",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/twenty-through-2.63.0-invitation-takeover-via-unauthenticated-signup-mutation",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-137582",
-   "published": "2026-11-26T16:18:11.653",
-   "modified": "2026-11-27T17:17:55.357",
-   "score": 5.9,
-   "severity": "MEDIUM",
-   "description": "web-token jwt-framework before 3.4.13, 4.0.x before 4.0.9, 4.1.x before 4.1.11, and 4.2.x before 4.2.6 allows denial of service because JWELoader and JWSLoader try every recipient or signature of a JSON General serialized token without limiting their number. Unauthenticated attackers can send a small JWE with many empty recipients inheriting a maximal PBES2 p2c value, forcing repeated key derivations that exhaust worker CPU.",
-   "references": [
-    {
-     "url": "https://github.com/web-token/jwt-framework/security/advisories/GHSA-3vqw-452c-g726",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/web-token-jwt-framework-before-3.4.13-dos-via-jwe-jws-multiple-recipients",
      "tags": []
     }
    ],
