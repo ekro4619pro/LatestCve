@@ -4,290 +4,439 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LatestCve</title>
-<meta name="description" content="NVD'deki son CVE zafiyetleri, savunma talimatları, GitHub referansları, haberler ve makaleler.">
+<meta name="description" content="NVD'deki son ve eski CVE zafiyetleri, CISA KEV listesi, EPSS skorları, savunma talimatları.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0e1116;--fg:#e6e8eb;--muted:#8b949e;--line:#262c36;--card:#161b22;--accent:#58a6ff}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--fg);line-height:1.5}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  header{padding:1rem 2rem;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-  h1{margin:0;font-size:1.5rem;letter-spacing:-.02em}
-  h1 span{color:var(--accent)}
-  .right{display:flex;align-items:center;gap:.75rem}
-  .lang button{background:none;border:1px solid var(--line);color:var(--muted);padding:.3rem .6rem;border-radius:6px;cursor:pointer}
-  .lang button.on{color:var(--fg);border-color:var(--accent)}
-  nav{display:flex;gap:.25rem;padding:0 2rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
-  nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:.75rem .9rem;cursor:pointer;font-size:.95rem}
-  nav button.on{color:var(--fg);border-bottom-color:var(--accent)}
-  section{display:none;padding:1rem 2rem 2rem}
-  section.on{display:block}
-  #status{color:var(--muted);font-size:.85rem;margin:.25rem 0 .75rem}
-  .tools{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1rem}
-  input,select{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:.5rem .7rem;font-size:.95rem}
-  input{flex:1;min-width:240px}
-  .wrap{overflow-x:auto}
-  table{width:100%;border-collapse:collapse;font-size:.92rem}
-  th,td{padding:.55rem .5rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-  th{color:var(--muted);font-weight:600}
-  tr.row{cursor:pointer}
-  tr.row:hover td{background:var(--card)}
-  td.desc{max-width:560px}
-  .sev{font-weight:700;padding:.12rem .45rem;border-radius:4px;font-size:.78rem;white-space:nowrap}
-  .CRITICAL{background:#5a1d1d;color:#ff7b72}
-  .HIGH{background:#5a3a1d;color:#ffa657}
-  .MEDIUM{background:#4d4a1d;color:#e3b341}
-  .LOW{background:#1d3a25;color:#7ee787}
-  .none{color:var(--muted)}
-  .detail td{background:var(--card);padding:1rem}
-  .detail h3{margin:.8rem 0 .3rem;font-size:.95rem;color:var(--muted);font-weight:600}
-  .detail ul{margin:0;padding-left:1.1rem}
-  .detail p{margin:.3rem 0}
-  .note{color:var(--muted);font-size:.85rem}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem;margin-bottom:.9rem}
-  .card h2{margin:0 0 .3rem;font-size:1.08rem}
-  .card .meta{color:var(--muted);font-size:.83rem;margin-bottom:.4rem}
-  .card p{margin:.3rem 0}
-  pre{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.8rem;overflow-x:auto;font-size:.85rem}
-  .empty{padding:1.5rem 0;color:var(--muted)}
-  footer{padding:1rem 2rem 2rem;color:var(--muted);font-size:.82rem;border-top:1px solid var(--line)}
-  footer a{color:var(--muted);text-decoration:underline}
+:root{
+  --bg:#f2f4f7;--panel:#fff;--ink:#14213a;--muted:#5d6b82;--line:#dde2ea;--accent:#2450d6;--accent-ink:#fff;
+  --crit:#b3261e;--high:#c2570c;--med:#a47a00;--low:#2f7d4f;--kev:#6a2fb0;
+  --shadow:0 1px 2px rgba(20,33,58,.06);
+}
+:root[data-theme="dark"]{
+  --bg:#0c1424;--panel:#121c31;--ink:#e6ebf5;--muted:#8d9bb5;--line:#22304d;--accent:#7aa2ff;--accent-ink:#0c1424;
+  --crit:#ff8a80;--high:#ffab6b;--med:#e6c25a;--low:#7fd6a0;--kev:#c4a0ff;--shadow:none;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1424;--panel:#121c31;--ink:#e6ebf5;--muted:#8d9bb5;--line:#22304d;--accent:#7aa2ff;--accent-ink:#0c1424;
+    --crit:#ff8a80;--high:#ffab6b;--med:#e6c25a;--low:#7fd6a0;--kev:#c4a0ff;--shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+header{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top{display:flex;align-items:center;gap:1rem;height:3.4rem}
+.brand{font-weight:600;font-size:1.15rem;letter-spacing:-.01em;margin-right:auto}
+.brand b{color:var(--accent);font-weight:600}
+.ctl{display:flex;gap:.4rem}
+.ctl button{background:none;border:1px solid var(--line);border-radius:6px;padding:.25rem .6rem;cursor:pointer;color:var(--muted)}
+.ctl button.on{color:var(--ink);border-color:var(--accent)}
+nav{display:flex;gap:.1rem;overflow-x:auto;scrollbar-width:none}
+nav button{background:none;border:0;border-bottom:2px solid transparent;padding:.65rem .85rem;color:var(--muted);cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:500}
+main{padding:1.25rem 0 3rem}
+section{display:none}section.on{display:block}
+.meta{color:var(--muted);font-size:.85rem}
+/* severity strip */
+.strip{display:flex;height:.7rem;border-radius:999px;overflow:hidden;background:var(--line);margin:.5rem 0 .4rem}
+.strip button{border:0;padding:0;cursor:pointer;min-width:0}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.85rem;margin-bottom:1rem}
+.legend button{background:none;border:0;padding:0;cursor:pointer;display:flex;align-items:center;gap:.35rem}
+.dot{width:.6rem;height:.6rem;border-radius:50%;display:inline-block}
+.s-CRITICAL{--c:var(--crit)}.s-HIGH{--c:var(--high)}.s-MEDIUM{--c:var(--med)}.s-LOW{--c:var(--low)}.s-NONE{--c:var(--line)}
+.bg-CRITICAL{background:var(--crit)}.bg-HIGH{background:var(--high)}.bg-MEDIUM{background:var(--med)}.bg-LOW{background:var(--low)}
+/* tools */
+.tools{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.tools input[type=search],.tools input[type=text]{flex:1 1 220px}
+input,select{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.5rem .65rem}
+.chk{display:flex;align-items:center;gap:.4rem;padding:0 .4rem;color:var(--muted)}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:6px;padding:.5rem 1rem;cursor:pointer;font-weight:500}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+/* list */
+.list{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)}
+.item{display:grid;color:inherit;text-decoration:none;grid-template-columns:4px 1fr;border-bottom:1px solid var(--line);cursor:pointer;text-align:left;width:100%;background:none;border-left:0;border-right:0;border-top:0;padding:0}
+.item:last-child{border-bottom:0}
+.item:hover{text-decoration:none;background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.rail{background:var(--c,var(--line))}
+.body{padding:.7rem 1rem}
+.line1{display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}
+.id{font:500 .95rem "IBM Plex Mono",monospace}
+.tag{font-size:.75rem;font-weight:600;padding:.05rem .4rem;border-radius:4px;border:1px solid currentColor}
+.tag.sev{color:var(--c)}
+.tag.kev{color:var(--kev)}
+.score{font-weight:600;color:var(--c,var(--muted))}
+.line1 .meta{margin-left:auto}
+.desc{margin:.25rem 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink)}
+.more{display:block;margin:1rem auto 0}
+.empty{padding:2rem 1rem;text-align:center;color:var(--muted)}
+/* modal */
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:0;width:min(760px,94vw);max-height:90vh}
+dialog::backdrop{background:rgba(10,16,30,.55)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.25rem;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel)}
+.dh h2{margin:0;font:500 1.1rem "IBM Plex Mono",monospace}
+.db{padding:1rem 1.25rem 1.5rem}
+.db h3{margin:1.2rem 0 .3rem;font-size:.9rem;color:var(--muted);font-weight:600}
+.db ul{margin:0;padding-left:1.1rem}.db li{margin:.2rem 0;overflow-wrap:anywhere}
+.facts{display:flex;gap:1.5rem;flex-wrap:wrap;margin:.6rem 0}
+.facts div span{display:block;color:var(--muted);font-size:.8rem}
+.facts div strong{font-weight:600}
+.box{border:1px solid var(--line);border-radius:6px;padding:.7rem .9rem;background:color-mix(in srgb,var(--kev) 8%,transparent)}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.8rem;overflow-x:auto;font-size:.85rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem;margin-bottom:.8rem}
+.card h2{margin:0 0 .2rem;font-size:1.05rem}
+footer{border-top:1px solid var(--line);padding:1.2rem 0 2rem;color:var(--muted);font-size:.85rem}
+footer a{color:var(--muted);text-decoration:underline}
+@media (max-width:600px){.line1 .meta{margin-left:0;width:100%}}
+@media (prefers-reduced-motion:no-preference){.item{transition:background .12s}}
 </style>
 </head>
 <body>
-
 <header>
-  <h1><span>Latest</span>Cve</h1>
-  <div class="right">
-    <div class="lang">
-      <button data-lang="tr" class="on">TR</button>
-      <button data-lang="en">EN</button>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><b>Latest</b>Cve</div>
+      <div class="ctl">
+        <button id="theme" aria-label="Tema"></button>
+        <span class="ctl" id="lang"><button data-lang="tr">TR</button><button data-lang="en">EN</button></span>
+      </div>
     </div>
+    <nav id="tabs"></nav>
   </div>
 </header>
 
-<nav>
-  <button data-tab="cves" class="on"></button>
-  <button data-tab="news"></button>
-  <button data-tab="articles"></button>
-  <button data-tab="devs"></button>
-</nav>
+<main class="wrap">
+  <!-- Son CVE'ler -->
+  <section id="cves" class="on">
+    <div class="meta" id="status"></div>
+    <div class="strip" id="strip"></div>
+    <div class="legend" id="legend"></div>
+    <div class="tools">
+      <input id="q" type="search">
+      <select id="sev"></select>
+      <select id="range"></select>
+      <select id="sort"></select>
+      <label class="chk"><input type="checkbox" id="onlyKev"><span id="lblKev"></span></label>
+      <label class="chk"><input type="checkbox" id="onlyPoc"><span id="lblPoc"></span></label>
+    </div>
+    <div id="cvesList"></div>
+  </section>
 
-<!-- CVE -->
-<section id="cves" class="on">
-  <div id="status"></div>
-  <div class="tools">
-    <input id="q" type="search">
-    <select id="sev"></select>
-  </div>
-  <div class="wrap">
-    <table>
-      <thead><tr><th data-i="cve"></th><th data-i="cvss"></th><th data-i="sev"></th><th data-i="mod"></th><th data-i="desc"></th></tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
-  </div>
-  <div id="empty" class="empty" hidden></div>
-</section>
+  <!-- Arşiv -->
+  <section id="archive">
+    <p class="meta" id="archiveNote"></p>
+    <div class="tools">
+      <select id="month"></select>
+      <input id="aq" type="search">
+      <select id="asev"></select>
+    </div>
+    <div id="archiveList"></div>
+  </section>
 
-<!-- NEWS -->
-<section id="news"><div id="newsList"></div></section>
+  <!-- KEV -->
+  <section id="kev">
+    <p class="meta" id="kevNote"></p>
+    <div class="tools"><input id="kq" type="search"></div>
+    <div id="kevList"></div>
+  </section>
 
-<!-- ARTICLES -->
-<section id="articles"><div id="articlesList"></div></section>
+  <!-- Canlı arama -->
+  <section id="search">
+    <p class="meta" id="searchNote"></p>
+    <div class="tools">
+      <input id="sq" type="text">
+      <select id="ssev"></select>
+      <button class="btn" id="sgo"></button>
+    </div>
+    <div id="searchStatus" class="meta"></div>
+    <div id="searchList"></div>
+  </section>
 
-<!-- DEVELOPERS -->
-<section id="devs">
-  <div class="card">
-    <h2 data-i="devApiTitle"></h2>
-    <p class="note" data-i="devApiNote"></p>
-    <pre id="apiExample"></pre>
-  </div>
-  <div class="card">
-    <h2 data-i="devForumTitle"></h2>
-    <p class="note" data-i="devForumNote"></p>
-  </div>
-</section>
+  <section id="news"><div id="newsList"></div></section>
+  <section id="articles"><div id="articlesList"></div></section>
 
-<footer>
-  <span data-i="footer"></span>
-  <a href="https://nvd.nist.gov/" target="_blank" rel="noopener">NIST NVD</a>
-</footer>
+  <section id="devs">
+    <div class="card"><h2 id="devApiTitle"></h2><p class="meta" id="devApiNote"></p><pre id="apiExample"></pre></div>
+    <div class="card"><h2 id="devForumTitle"></h2><p class="meta" id="devForumNote"></p></div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span id="footer"></span>
+  <a href="https://nvd.nist.gov/" target="_blank" rel="noopener">NIST NVD</a>,
+  <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA KEV</a>,
+  <a href="https://www.first.org/epss/" target="_blank" rel="noopener">FIRST EPSS</a>
+</div></footer>
+
 
 <script>
 const I18N = {
-  tr: {
-    title: "Son CVE'ler", search: "CVE ID veya açıklamada ara (ör. CVE-2026, apache, rce)",
-    allSev: "Tüm önemler", cve: "CVE", cvss: "CVSS", sev: "Önem", mod: "Son güncelleme (UTC)", desc: "Açıklama",
-    tabs: {cves: "Zafiyetler", news: "Haberler", articles: "Makaleler", devs: "Geliştiriciler"},
-    loading: "Yükleniyor...", count: "kayıt", dataUpdated: "veri güncelleme", fetchFail: "Veri alınamadı, tekrar denenecek.",
-    empty: "Eşleşen kayıt yok.", refs: "Referanslar", githubRefs: "GitHub referansları (topluluk tarafından paylaşılmış, doğrulanmamış)",
-    noGh: "GitHub'da ilgili depo bulunamadı veya henüz aranmadı.", remed: "Savunma / yama talimatı (yapay zeka tarafından üretildi)",
-    noRemed: "Bu kayıt için talimat henüz üretilmedi.", readMore: "Kaynak", stars: "yıldız",
-    devApiTitle: "Herkese açık veri API'si", devApiNote: "Veri, statik bir JSON dosyası olarak yayınlanır. Kimlik doğrulama gerekmez. Alanlar: id, published, modified, score, severity, description, references, poc, remediation.",
-    devForumTitle: "Geliştirici forumu", devForumNote: "Forum, kullanıcı hesapları ve veritabanı gerektirdiği için ikinci aşamada Cloudflare Workers + D1 üzerinde kurulacak.",
-    footer: "Veri kaynağı:", newsTitle: "Haberler", articlesTitle: "Makaleler"
-  },
-  en: {
-    title: "Latest CVEs", search: "Search CVE ID or description (e.g. CVE-2026, apache, rce)",
-    allSev: "All severities", cve: "CVE", cvss: "CVSS", sev: "Severity", mod: "Last modified (UTC)", desc: "Description",
-    tabs: {cves: "Vulnerabilities", news: "News", articles: "Articles", devs: "Developers"},
-    loading: "Loading...", count: "records", dataUpdated: "data updated", fetchFail: "Could not load data, retrying.",
-    empty: "No matching records.", refs: "References", githubRefs: "GitHub references (community-shared, unverified)",
-    noGh: "No related repository found or not searched yet.", remed: "Remediation / patch guidance (AI-generated)",
-    noRemed: "No guidance has been generated for this record yet.", readMore: "Source", stars: "stars",
-    devApiTitle: "Public data API", devApiNote: "Data is published as a static JSON file. No authentication required. Fields: id, published, modified, score, severity, description, references, poc, remediation.",
-    devForumTitle: "Developer forum", devForumNote: "The forum needs user accounts and a database, so it will be built in phase two on Cloudflare Workers + D1.",
-    footer: "Data source:", newsTitle: "News", articlesTitle: "Articles"
-  }
+ tr:{
+  title:"Son CVE'ler", tabs:{cves:"Son zafiyetler",archive:"Arşiv",kev:"Aktif sömürülenler",search:"CVE ara",news:"Haberler",articles:"Makaleler",devs:"Geliştiriciler"},
+  search:"CVE ID veya açıklamada ara", allSev:"Tüm önemler", r24:"Son 24 saat", r7:"Son 7 gün", r30:"Son 30 gün", rAll:"Tümü",
+  sortMod:"Son güncellenen", sortPub:"Yayın tarihi", sortScore:"CVSS skoru", sortEpss:"Sömürülme olasılığı (EPSS)",
+  onlyKev:"Sadece KEV", onlyPoc:"GitHub referansı olanlar", count:"kayıt", updated:"veri güncelleme",
+  fetchFail:"Veri alınamadı. Birkaç dakika sonra yeniden denenecek.", empty:"Eşleşen kayıt yok. Filtreleri gevşetin veya Arşiv / CVE ara sekmesini deneyin.",
+  more:"Daha fazla göster", close:"Kapat", published:"Yayın", modified:"Güncelleme", cvss:"CVSS", epss:"Sömürülme olasılığı (EPSS)",
+  refs:"Referanslar", gh:"GitHub referansları (topluluk paylaşımı, doğrulanmamış)", noGh:"İlgili depo bulunamadı veya henüz aranmadı.",
+  remed:"Savunma / yama talimatı (yapay zeka üretimi, doğrulayın)", noRemed:"Bu kayıt için talimat henüz üretilmedi.",
+  kevTitle:"CISA aktif sömürü kaydı", kevNote:"CISA'nın, gerçek saldırılarda kullanıldığını doğruladığı zafiyetler. 2021'e kadar uzanan eski kayıtlar dahildir.",
+  kevSearch:"Üretici, ürün veya CVE ara", due:"Yama son tarihi", action:"Gerekli aksiyon", ransom:"Fidye yazılımı kullanımı",
+  archiveNote:"Ay ay arşiv. Her ay, o ay yayınlanan CVE'lerin özetini içerir.", pickMonth:"Ay seçin", noArchive:"Arşiv henüz oluşturulmadı. Backfill iş akışını çalıştırın.",
+  searchNote:"NVD'nin tüm veritabanında canlı arama (1999'dan beri). Tam CVE ID (CVE-2021-44228) veya anahtar kelime girin.",
+  searchPh:"CVE-2021-44228 veya log4j", searchGo:"Ara", searching:"Aranıyor...", found:"sonuç",
+  searchFail:"NVD'ye ulaşılamadı (oran sınırı olabilir, 30 sn bekleyin).", openNvd:"NVD'de aç",
+  devApiTitle:"Herkese açık veri API'si", devApiNote:"Statik JSON, kimlik doğrulama yok. Dosyalar: latest.json (son kayıtlar), kev.json (CISA KEV), archive/YYYY-MM.json (aylık arşiv).",
+  devForumTitle:"Geliştirici forumu", devForumNote:"Forum ve API anahtarları worker/ klasöründeki Cloudflare Workers + D1 arka ucuna bağlanacak.",
+  footer:"Veri kaynakları:", newsTitle:"Haberler", articlesTitle:"Makaleler", readMore:"Kaynak", stars:"yıldız"
+ },
+ en:{
+  title:"Latest CVEs", tabs:{cves:"Latest",archive:"Archive",kev:"Exploited in the wild",search:"Search CVE",news:"News",articles:"Articles",devs:"Developers"},
+  search:"Search CVE ID or description", allSev:"All severities", r24:"Last 24 hours", r7:"Last 7 days", r30:"Last 30 days", rAll:"All",
+  sortMod:"Recently modified", sortPub:"Published date", sortScore:"CVSS score", sortEpss:"Exploit likelihood (EPSS)",
+  onlyKev:"KEV only", onlyPoc:"Has GitHub references", count:"records", updated:"data updated",
+  fetchFail:"Could not load data. Retrying in a few minutes.", empty:"No matching records. Loosen the filters or try Archive / Search CVE.",
+  more:"Show more", close:"Close", published:"Published", modified:"Modified", cvss:"CVSS", epss:"Exploit likelihood (EPSS)",
+  refs:"References", gh:"GitHub references (community-shared, unverified)", noGh:"No related repository found or not searched yet.",
+  remed:"Remediation guidance (AI-generated, verify)", noRemed:"No guidance has been generated for this record yet.",
+  kevTitle:"CISA known-exploited entry", kevNote:"Vulnerabilities CISA has confirmed are used in real attacks. Includes older entries going back to 2021.",
+  kevSearch:"Search vendor, product or CVE", due:"Patch due date", action:"Required action", ransom:"Used in ransomware",
+  archiveNote:"Month-by-month archive. Each month holds a summary of CVEs published that month.", pickMonth:"Pick a month", noArchive:"Archive not built yet. Run the backfill workflow.",
+  searchNote:"Live search across the full NVD database (since 1999). Enter a full CVE ID (CVE-2021-44228) or a keyword.",
+  searchPh:"CVE-2021-44228 or log4j", searchGo:"Search", searching:"Searching...", found:"results",
+  searchFail:"Could not reach NVD (possibly rate-limited, wait 30 s).", openNvd:"Open on NVD",
+  devApiTitle:"Public data API", devApiNote:"Static JSON, no authentication. Files: latest.json (recent), kev.json (CISA KEV), archive/YYYY-MM.json (monthly archive).",
+  devForumTitle:"Developer forum", devForumNote:"The forum and API keys will connect to the Cloudflare Workers + D1 backend in worker/.",
+  footer:"Data sources:", newsTitle:"News", articlesTitle:"Articles", readMore:"Source", stars:"stars"
+ }
+};
+const PAGE = 30, SEVS = ['CRITICAL','HIGH','MEDIUM','LOW'];
+const $ = s => document.querySelector(s);
+let lang = 'tr', theme = null;
+try { theme = localStorage.getItem('theme'); lang = localStorage.getItem('lang') || lang; } catch(e){}
+const T = () => I18N[lang];
+const pick = o => o ? (o[lang] || o.en || '') : '';
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const safeUrl = u => /^https?:\/\//i.test(u||'') ? u : '#';
+const fmtDate = s => (s||'').replace('T',' ').slice(0,16);
+
+const S = { latest:[], kevItems:[], kevMap:new Map(), news:[], articles:[], months:[], updated:null, sevFilter:'' };
+const lists = {
+  cves:{el:'#cvesList',items:[],shown:PAGE}, archive:{el:'#archiveList',items:[],shown:PAGE},
+  kev:{el:'#kevList',items:[],shown:PAGE}, search:{el:'#searchList',items:[],shown:PAGE}
 };
 
-const DATA = 'data/latest.json';
-let lang = 'tr';
-try { lang = localStorage.getItem('lang') || 'tr'; } catch (e) {}
-let all = [];
-let openId = null;
-let json = {};
+/* ---------- veri yükleme ---------- */
+async function getJson(path){
+  const r = await fetch(path + (path.includes('?')?'&':'?') + 't=' + Math.floor(Date.now()/60000), {cache:'no-store'});
+  if(!r.ok) throw new Error(path + ' ' + r.status);
+  return r.json();
+}
+async function load(){
+  try{
+    const [c,n,a] = await Promise.all([getJson('data/latest.json'), getJson('data/news.json').catch(()=>({items:[]})), getJson('data/articles.json').catch(()=>({items:[]}))]);
+    S.latest = c.cves || []; S.updated = c.updated; S.news = n.items||[]; S.articles = a.items||[];
+    $('#status').textContent = `${S.latest.length} ${T().count} · ${T().updated}: ${c.updated ? new Date(c.updated).toLocaleString(lang==='tr'?'tr-TR':'en-US') : '-'}`;
+  }catch(e){ $('#status').textContent = T().fetchFail; }
+  try{
+    const k = await getJson('data/kev.json');
+    S.kevItems = k.items || []; S.kevMap = new Map(S.kevItems.map(i=>[i.id,i]));
+  }catch(e){}
+  try{ S.months = (await getJson('data/archive/index.json')).months || []; }catch(e){ S.months = []; }
+  renderAll();
+  openFromHash();
+}
 
-const esc = s => String(s ?? '')
-  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-  .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-const T = () => I18N[lang];
-const pick = obj => obj ? (obj[lang] || obj.en || '') : '';
-
+/* ---------- görünüm ---------- */
 function applyStatic(){
   document.documentElement.lang = lang;
   document.title = T().title + ' · LatestCve';
-  document.getElementById('q').placeholder = T().search;
-  document.querySelectorAll('[data-i]').forEach(el => {
-    const k = el.dataset.i;
-    if (k in T()) el.textContent = T()[k];
-  });
-  document.querySelector('[data-i="cve"]').textContent = T().cve;
-  document.querySelector('[data-i="cvss"]').textContent = T().cvss;
-  document.querySelector('[data-i="sev"]').textContent = T().sev;
-  document.querySelector('[data-i="mod"]').textContent = T().mod;
-  document.querySelector('[data-i="desc"]').textContent = T().desc;
-  document.querySelectorAll('nav button').forEach(b => b.textContent = T().tabs[b.dataset.tab]);
-  const sev = document.getElementById('sev');
-  const cur = sev.value;
-  sev.innerHTML = `<option value="">${esc(T().allSev)}</option>` +
-    ['CRITICAL','HIGH','MEDIUM','LOW'].map(s => `<option value="${s}">${s}</option>`).join('');
-  sev.value = cur;
-  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
-  document.getElementById('apiExample').textContent =
-`curl -s https://<kullanici>.github.io/LatestCve/data/latest.json | jq '.cves[0]'`;
-  renderNews(); renderArticles(); renderCves();
+  const eff = theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark':'light');
+  if(theme) document.documentElement.dataset.theme = theme;
+  $('#theme').textContent = eff === 'dark' ? '☀' : '☾';
+  document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on', b.dataset.lang===lang));
+  const cur = document.querySelector('#tabs .on')?.dataset.tab || 'cves';
+  $('#tabs').innerHTML = Object.entries(T().tabs).map(([k,v])=>`<button data-tab="${k}" class="${k===cur?'on':''}">${esc(v)}</button>`).join('');
+  const sevOpts = `<option value="">${esc(T().allSev)}</option>` + SEVS.map(s=>`<option>${s}</option>`).join('');
+  for(const id of ['#sev','#asev','#ssev']){ const v=$(id).value; $(id).innerHTML = sevOpts; $(id).value = v; }
+  const set = (id,opts) => { const v=$(id).value; $(id).innerHTML = opts.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join(''); if(v) $(id).value=v; };
+  set('#range',[['all',T().rAll],['24',T().r24],['168',T().r7],['720',T().r30]]);
+  set('#sort',[['mod',T().sortMod],['pub',T().sortPub],['score',T().sortScore],['epss',T().sortEpss]]);
+  $('#q').placeholder = $('#aq').placeholder = T().search;
+  $('#kq').placeholder = T().kevSearch; $('#sq').placeholder = T().searchPh;
+  $('#lblKev').textContent = T().onlyKev; $('#lblPoc').textContent = T().onlyPoc;
+  $('#archiveNote').textContent = T().archiveNote; $('#kevNote').textContent = T().kevNote; $('#searchNote').textContent = T().searchNote;
+  $('#sgo').textContent = T().searchGo;
+  for(const k of ['devApiTitle','devApiNote','devForumTitle','devForumNote','footer']) $('#'+k).textContent = T()[k];
+  const base = location.origin + location.pathname.replace(/[^/]*$/,'');
+  $('#apiExample').textContent = `curl -s ${base}data/latest.json | jq '.cves[0]'\ncurl -s ${base}data/kev.json | jq '.items[0]'\ncurl -s ${base}data/archive/2024-12.json | jq '.count'`;
+  renderMonths();
 }
 
-function renderCves(){
-  const q = document.getElementById('q').value.trim().toLowerCase();
-  const sev = document.getElementById('sev').value;
-  const rows = all.filter(c =>
-    (!sev || c.severity === sev) &&
-    (!q || c.id.toLowerCase().includes(q) || (c.description || '').toLowerCase().includes(q)));
-
-  document.getElementById('rows').innerHTML = rows.map(c => {
-    const main = `<tr class="row" data-id="${esc(c.id)}">
-      <td><strong>${esc(c.id)}</strong></td>
-      <td>${c.score ?? '<span class="none">-</span>'}</td>
-      <td>${c.severity ? `<span class="sev ${esc(c.severity)}">${esc(c.severity)}</span>` : '<span class="none">-</span>'}</td>
-      <td>${esc((c.modified || '').replace('T',' ').slice(0,16))}</td>
-      <td class="desc">${esc(c.description)}</td></tr>`;
-    if (c.id !== openId) return main;
-    return main + `<tr class="detail"><td colspan="5">${detailHtml(c)}</td></tr>`;
-  }).join('');
-
-  document.getElementById('empty').hidden = rows.length > 0;
-  document.getElementById('empty').textContent = T().empty;
+function renderAll(){
+  applyStatic(); renderStrip(); filterCves(); filterArchive(); filterKev(); renderNews(); renderArticles();
 }
 
-function detailHtml(c){
-  const refs = (c.references || []).map(r =>
-    `<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(r.url)}</a></li>`).join('');
-  const gh = (c.poc || []).map(p =>
-    `<li><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(p.name)}</a> · ${p.stars} ${T().stars}<br><span class="note">${esc(p.description)}</span></li>`).join('');
-  const remed = c.remediation ? esc(pick(c.remediation)) : `<span class="note">${T().noRemed}</span>`;
-  return `
-    <h3>${T().refs}</h3>
-    <ul>${refs || '<li class="note">-</li>'}</ul>
-    <h3>${T().githubRefs}</h3>
-    <ul>${gh || `<li class="note">${T().noGh}</li>`}</ul>
-    <h3>${T().remed}</h3>
-    <p>${remed}</p>`;
+function renderStrip(){
+  const n = Object.fromEntries(SEVS.map(s=>[s, S.latest.filter(c=>c.severity===s).length]));
+  const total = SEVS.reduce((a,s)=>a+n[s],0) || 1;
+  $('#strip').innerHTML = SEVS.map(s=>`<button class="bg-${s}" style="width:${n[s]/total*100}%" data-sev="${s}" aria-label="${s} ${n[s]}" title="${s}: ${n[s]}"></button>`).join('');
+  $('#legend').innerHTML = SEVS.map(s=>`<button data-sev="${s}"><span class="dot bg-${s}"></span>${s} <strong>${n[s]}</strong></button>`).join('');
 }
 
-function renderNews(){
-  const items = (json.news || []).map(n => `
-    <div class="card">
-      <h2>${esc(pick(n.title))}</h2>
-      <div class="meta">${esc(n.date)}</div>
-      <p>${esc(pick(n.body))}</p>
-      ${n.url ? `<p><a href="${esc(n.url)}" target="_blank" rel="noopener">${T().readMore}</a></p>` : ''}
-    </div>`).join('');
-  document.getElementById('newsList').innerHTML = `<h2>${T().newsTitle}</h2>` + items;
+function sevClass(c){ return 's-' + (c.severity || 'NONE'); }
+
+function card(name, c, i){
+  const kev = S.kevMap.has(c.id);
+  const epss = typeof c.epss === 'number' ? `<span class="meta">EPSS ${(c.epss*100).toFixed(1)}%</span>` : '';
+  return `<a class="item ${sevClass(c)}" href="cve.html?id=${encodeURIComponent(c.id)}">
+    <span class="rail"></span>
+    <span class="body">
+      <span class="line1">
+        <span class="id">${esc(c.id)}</span>
+        ${c.severity ? `<span class="tag sev">${esc(c.severity)}</span>`:''}
+        ${c.score!=null ? `<span class="score">${c.score}</span>`:''}
+        ${kev ? `<span class="tag kev">KEV</span>`:''}
+        ${epss}
+        <span class="meta">${esc(fmtDate(c.modified || c.published))}</span>
+      </span>
+      <span class="desc">${esc(c.description)}</span>
+    </span></a>`;
 }
 
-function renderArticles(){
-  const items = (json.articles || []).map(a => `
-    <div class="card">
-      <h2>${esc(pick(a.title))}</h2>
-      <div class="meta">${esc(a.author || '')} · ${esc(a.date)}</div>
-      <p>${esc(pick(a.body))}</p>
-      ${a.url ? `<p><a href="${esc(a.url)}" target="_blank" rel="noopener">${T().readMore}</a></p>` : ''}
-    </div>`).join('');
-  document.getElementById('articlesList').innerHTML = `<h2>${T().articlesTitle}</h2>` + items;
+function draw(name){
+  const L = lists[name], el = $(L.el);
+  if(!L.items.length){ el.innerHTML = `<div class="list"><div class="empty">${esc(L.emptyMsg || T().empty)}</div></div>`; return; }
+  const shown = L.items.slice(0, L.shown);
+  el.innerHTML = `<div class="list">${shown.map((c,i)=>card(name,c,i)).join('')}</div>` +
+    (L.items.length > L.shown ? `<button class="btn ghost more" data-more="${name}">${esc(T().more)} (${L.items.length - L.shown})</button>` : '');
+}
+function setList(name, items, emptyMsg){ lists[name].items = items; lists[name].shown = PAGE; lists[name].emptyMsg = emptyMsg; draw(name); }
+
+/* ---------- filtreler ---------- */
+function filterCves(){
+  const q = $('#q').value.trim().toLowerCase(), sev = $('#sev').value, rng = $('#range').value, sort = $('#sort').value;
+  const kevOnly = $('#onlyKev').checked, pocOnly = $('#onlyPoc').checked;
+  const since = rng === 'all' ? 0 : Date.now() - Number(rng)*3600e3;
+  let r = S.latest.filter(c =>
+    (!sev || c.severity===sev) && (!kevOnly || S.kevMap.has(c.id)) && (!pocOnly || (c.poc && c.poc.length)) &&
+    (!since || new Date((c.modified||'')+'Z').getTime() >= since) &&
+    (!q || c.id.toLowerCase().includes(q) || (c.description||'').toLowerCase().includes(q)));
+  const key = {mod:c=>c.modified||'', pub:c=>c.published||'', score:c=>c.score||0, epss:c=>c.epss||0}[sort];
+  r.sort((a,b)=> key(a) < key(b) ? 1 : key(a) > key(b) ? -1 : 0);
+  setList('cves', r);
+}
+async function renderMonths(){
+  const sel = $('#month'), cur = sel.value;
+  sel.innerHTML = `<option value="">${esc(T().pickMonth)}</option>` + S.months.map(m=>`<option value="${m.month}">${m.month} (${m.count})</option>`).join('');
+  sel.value = cur;
+}
+let archiveRows = [];
+async function loadMonth(){
+  const m = $('#month').value;
+  if(!m){ archiveRows = []; return setList('archive', [], S.months.length ? T().pickMonth : T().noArchive); }
+  try{ archiveRows = (await getJson(`data/archive/${m}.json`)).cves || []; }catch(e){ archiveRows = []; }
+  filterArchive();
+}
+function filterArchive(){
+  const q = $('#aq').value.trim().toLowerCase(), sev = $('#asev').value;
+  const r = archiveRows.filter(c => (!sev || c.severity===sev) && (!q || c.id.toLowerCase().includes(q) || (c.description||'').toLowerCase().includes(q)))
+    .sort((a,b)=>(b.score||0)-(a.score||0));
+  setList('archive', r, $('#month').value ? T().empty : (S.months.length ? T().pickMonth : T().noArchive));
+}
+function filterKev(){
+  const q = $('#kq').value.trim().toLowerCase();
+  const r = S.kevItems.filter(k => !q || `${k.id} ${k.vendor} ${k.product} ${k.name}`.toLowerCase().includes(q))
+    .map(k => ({id:k.id, published:k.added, modified:k.added, score:null, severity:null,
+      description:`${k.vendor||''} ${k.product||''}: ${k.name||''}. ${k.desc||''}`, references:[], kevOnly:true}));
+  setList('kev', r);
 }
 
-async function load(){
-  const status = document.getElementById('status');
-  try {
-    const cache = {cache: 'no-store'};
-    const [cveRes, newsRes, artRes] = await Promise.all([
-      fetch(DATA + '?t=' + Date.now(), cache),
-      fetch('data/news.json', cache),
-      fetch('data/articles.json', cache),
-    ]);
-    if (!cveRes.ok) throw new Error(cveRes.status);
-    const cveJson = await cveRes.json();
-    all = cveJson.cves || [];
-    json.news = (await newsRes.json()).items || [];
-    json.articles = (await artRes.json()).items || [];
-    const updated = cveJson.updated ? new Date(cveJson.updated).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US') : '-';
-    status.textContent = `${all.length} ${T().count} · ${T().dataUpdated}: ${updated}`;
-    renderNews(); renderArticles(); renderCves();
-  } catch (e) {
-    status.textContent = T().fetchFail;
+/* ---------- canlı NVD araması ---------- */
+function nvdToRec(cve){
+  const desc = (cve.descriptions||[]).find(d=>d.lang==='en')?.value || '';
+  let score=null, severity=null;
+  for(const k of ['cvssMetricV40','cvssMetricV31','cvssMetricV30','cvssMetricV2']){
+    const m = cve.metrics?.[k]?.[0]?.cvssData; if(m){ score=m.baseScore; severity=m.baseSeverity || cve.metrics[k][0].baseSeverity; break; }
+  }
+  return {id:cve.id, published:cve.published, modified:cve.lastModified, score, severity, description:desc,
+          references:(cve.references||[]).slice(0,20).map(r=>({url:r.url})), poc:null, remediation:null, live:true};
+}
+async function cveFromList(id){ // NVD erişilemezse: CVEProject/cvelistV5 (GitHub raw)
+  const [, y, n] = id.match(/^CVE-(\d{4})-(\d+)$/i);
+  const folder = Math.floor(parseInt(n,10)/1000) + 'xxx';
+  const r = await fetch(`https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/${y}/${folder}/${id.toUpperCase()}.json`);
+  if(!r.ok) throw new Error('nf');
+  const j = await r.json(), cna = j.containers?.cna || {};
+  const m = (cna.metrics||[]).map(x=>x.cvssV3_1||x.cvssV3_0||x.cvssV4_0||x.cvssV2_0).find(Boolean);
+  return {id:id.toUpperCase(), published:j.cveMetadata?.datePublished, modified:j.cveMetadata?.dateUpdated,
+          score:m?.baseScore ?? null, severity:m?.baseSeverity || null,
+          description:(cna.descriptions||[]).find(d=>d.lang?.startsWith('en'))?.value || '',
+          references:(cna.references||[]).slice(0,20).map(x=>({url:x.url})), poc:null, remediation:null, live:true};
+}
+async function liveSearch(){
+  const raw = $('#sq').value.trim(); if(!raw) return;
+  const st = $('#searchStatus'); st.textContent = T().searching;
+  const isId = /^CVE-\d{4}-\d{4,}$/i.test(raw);
+  const p = new URLSearchParams({resultsPerPage:'40'});
+  if(isId) p.set('cveId', raw.toUpperCase()); else p.set('keywordSearch', raw);
+  if($('#ssev').value) p.set('cvssV3Severity', $('#ssev').value);
+  try{
+    const r = await fetch('https://services.nvd.nist.gov/rest/json/cves/2.0?' + p);
+    if(!r.ok) throw new Error(r.status);
+    const j = await r.json();
+    const recs = (j.vulnerabilities||[]).map(v=>nvdToRec(v.cve)).sort((a,b)=>(b.published||'')<(a.published||'')?-1:1);
+    st.textContent = `${j.totalResults} ${T().found}`;
+    setList('search', recs);
+  }catch(e){
+    if(isId){ try{ setList('search',[await cveFromList(raw)]); st.textContent = '1 ' + T().found; return; }catch(_){} }
+    st.innerHTML = `${esc(T().searchFail)} <a target="_blank" rel="noopener" href="https://nvd.nist.gov/vuln/search#/nvd/home?keyword=${encodeURIComponent(raw)}&resultType=records">${esc(T().openNvd)}</a>`;
+    setList('search', []);
   }
 }
 
-// Sekmeler
-document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
-  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === b.dataset.tab));
-}));
+/* eski #CVE-... bağlantılarını ayrıntı sayfasına yönlendir */
+function openFromHash(){
+  const id = location.hash.slice(1).toUpperCase();
+  if(/^CVE-\d{4}-\d{4,}$/.test(id)) location.replace('cve.html?id=' + id);
+}
 
-// Dil
-document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
-  lang = b.dataset.lang;
-  try { localStorage.setItem('lang', lang); } catch (e) {}
-  applyStatic();
-  if (document.getElementById('status').textContent) load();
-}));
+/* ---------- haber / makale ---------- */
+const post = (x, by) => `<div class="card"><h2>${esc(pick(x.title))}</h2><div class="meta">${esc(by ? x.author+' · ' : '')}${esc(x.date)}</div><p>${esc(pick(x.body))}</p>${x.url?`<p><a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${T().readMore}</a></p>`:''}</div>`;
+function renderNews(){ $('#newsList').innerHTML = `<h2>${T().newsTitle}</h2>` + S.news.map(n=>post(n,false)).join(''); }
+function renderArticles(){ $('#articlesList').innerHTML = `<h2>${T().articlesTitle}</h2>` + S.articles.map(a=>post(a,true)).join(''); }
 
-// Zafiyet satırı aç/kapa
-document.getElementById('rows').addEventListener('click', e => {
-  const tr = e.target.closest('tr.row');
-  if (!tr) return;
-  openId = openId === tr.dataset.id ? null : tr.dataset.id;
-  renderCves();
+/* ---------- olaylar ---------- */
+$('#tabs').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on', x===b));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on', s.id===b.dataset.tab));
+  if(b.dataset.tab==='archive' && !archiveRows.length && $('#month').value) loadMonth();
 });
-
-document.getElementById('q').addEventListener('input', renderCves);
-document.getElementById('sev').addEventListener('change', renderCves);
+$('#lang').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; lang=b.dataset.lang; try{localStorage.setItem('lang',lang)}catch(_){} renderAll(); });
+$('#theme').addEventListener('click', ()=>{
+  const eff = theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark':'light');
+  theme = eff==='dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = theme;
+  try{localStorage.setItem('theme',theme)}catch(_){} applyStatic();
+});
+document.addEventListener('click', e=>{
+  const mr = e.target.closest('[data-more]'); if(mr){ lists[mr.dataset.more].shown += PAGE; draw(mr.dataset.more); return; }
+  const sv = e.target.closest('[data-sev]'); if(sv){ $('#sev').value = $('#sev').value===sv.dataset.sev ? '' : sv.dataset.sev; filterCves(); return; }
+});
+for(const id of ['#q','#sev','#range','#sort','#onlyKev','#onlyPoc']) $(id).addEventListener('input', filterCves);
+$('#month').addEventListener('change', loadMonth);
+for(const id of ['#aq','#asev']) $(id).addEventListener('input', filterArchive);
+$('#kq').addEventListener('input', filterKev);
+$('#sgo').addEventListener('click', liveSearch);
+$('#sq').addEventListener('keydown', e=>{ if(e.key==='Enter') liveSearch(); });
 
 applyStatic();
 load();
-setInterval(load, 5 * 60 * 1000);
+setInterval(load, 5*60*1000);
 </script>
 </body>
 </html>
