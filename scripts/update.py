@@ -174,18 +174,22 @@ def main():
              if state.get("watermark") else now - timedelta(hours=FIRST_RUN_HOURS))
 
     old = {c["id"]: c for c in state.get("cves", [])}
+    update_kev()  # NVD başarısız olsa bile KEV dosyası üretilsin
     by_id, new = dict(old), 0
-    for cve in nvd_fetch(start, now):
-        rec = summarize(cve)
-        prev = old.get(rec["id"])
-        if prev:
-            rec["poc"], rec["remediation"] = prev.get("poc"), prev.get("remediation")
-        by_id[rec["id"]] = rec
-        new += 1
+    try:
+        for cve in nvd_fetch(start, now):
+            rec = summarize(cve)
+            prev = old.get(rec["id"])
+            if prev:
+                rec["poc"], rec["remediation"] = prev.get("poc"), prev.get("remediation")
+            by_id[rec["id"]] = rec
+            new += 1
+    except Exception as e:
+        print(f"[NVD] hata, mevcut veriyle devam: {e}")
+        now = start + timedelta(minutes=5)  # watermark ilerlemesin, bir sonraki çalışmada tekrar denensin
 
     cves = sorted(by_id.values(), key=lambda c: c.get("modified") or "", reverse=True)[:KEEP]
     add_epss(cves)
-    update_kev()
 
     ai_todo = sorted((c for c in cves if c.get("remediation") is None),
                      key=lambda c: c.get("score") or 0, reverse=True)[:AI_PER_RUN] if OPENROUTER_API_KEY else []
