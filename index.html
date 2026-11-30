@@ -321,11 +321,14 @@ function filterCves(){
   const q = $('#q').value.trim().toLowerCase(), sev = $('#sev').value, rng = $('#range').value, sort = $('#sort').value;
   const kevOnly = $('#onlyKev').checked, pocOnly = $('#onlyPoc').checked;
   const since = rng === 'all' ? 0 : Date.now() - Number(rng)*3600e3;
+  const sc = c => (c.score != null ? c.score : (c.cvss != null ? c.cvss : 0));
+  const ep = c => (typeof c.epss === 'number' ? c.epss : 0);
   let r = S.latest.filter(c =>
-    (!sev || c.severity===sev) && (!kevOnly || S.kevMap.has(c.id)) && (!pocOnly || (c.poc && c.poc.length)) &&
-    (!since || new Date((c.modified||'')+'Z').getTime() >= since) &&
+    (!sev || c.severity===sev) && (!kevOnly || S.kevMap.has(c.id)) &&
+    (!pocOnly || (c.poc && c.poc.length)) &&
+    (!since || new Date((c.modified||c.published||'')+'Z').getTime() >= since) &&
     (!q || c.id.toLowerCase().includes(q) || (c.description||'').toLowerCase().includes(q)));
-  const key = {mod:c=>c.modified||'', pub:c=>c.published||'', score:c=>c.score||0, epss:c=>c.epss||0}[sort];
+  const key = {mod:c=>c.modified||c.published||'', pub:c=>c.published||'', score:sc, epss:ep}[sort];
   r.sort((a,b)=> key(a) < key(b) ? 1 : key(a) > key(b) ? -1 : 0);
   setList('cves', r);
 }
