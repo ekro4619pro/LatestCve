@@ -288,6 +288,9 @@ function renderStrip(){
   $('#legend').innerHTML = SEVS.map(s=>`<button data-sev="${s}"><span class="dot bg-${s}"></span>${s} <strong>${n[s]}</strong></button>`).join('');
 }
 
+function sevClass(c){ return 's-' + (c.severity || 'NONE'); }
+
+/* DEĞİŞTİ: score/cvss uyumu + UNKNOWN gizleme */
 function card(name, c, i){
   const kev = S.kevMap.has(c.id);
   const score = c.score != null ? c.score : (c.cvss != null ? c.cvss : null);
@@ -317,6 +320,7 @@ function draw(name){
 function setList(name, items, emptyMsg){ lists[name].items = items; lists[name].shown = PAGE; lists[name].emptyMsg = emptyMsg; draw(name); }
 
 /* ---------- filtreler ---------- */
+/* DEĞİŞTİ: score/cvss uyumu */
 function filterCves(){
   const q = $('#q').value.trim().toLowerCase(), sev = $('#sev').value, rng = $('#range').value, sort = $('#sort').value;
   const kevOnly = $('#onlyKev').checked, pocOnly = $('#onlyPoc').checked;
@@ -337,17 +341,23 @@ async function renderMonths(){
   sel.innerHTML = `<option value="">${esc(T().pickMonth)}</option>` + S.months.map(m=>`<option value="${m.month}">${m.month} (${m.count})</option>`).join('');
   sel.value = cur;
 }
+/* DEĞİŞTİ: cves || items uyumu */
 let archiveRows = [];
 async function loadMonth(){
   const m = $('#month').value;
   if(!m){ archiveRows = []; return setList('archive', [], S.months.length ? T().pickMonth : T().noArchive); }
-  try{ archiveRows = (await getJson(`data/archive/${m}.json`)).cves || []; }catch(e){ archiveRows = []; }
+  try{
+    const j = await getJson(`data/archive/${m}.json`);
+    archiveRows = j.cves || j.items || [];
+  }catch(e){ archiveRows = []; }
   filterArchive();
 }
+/* DEĞİŞTİ: score/cvss uyumu */
 function filterArchive(){
   const q = $('#aq').value.trim().toLowerCase(), sev = $('#asev').value;
+  const sc = c => (c.score != null ? c.score : (c.cvss != null ? c.cvss : 0));
   const r = archiveRows.filter(c => (!sev || c.severity===sev) && (!q || c.id.toLowerCase().includes(q) || (c.description||'').toLowerCase().includes(q)))
-    .sort((a,b)=>(b.score||0)-(a.score||0));
+    .sort((a,b)=> sc(b) - sc(a));
   setList('archive', r, $('#month').value ? T().empty : (S.months.length ? T().pickMonth : T().noArchive));
 }
 function filterKev(){
@@ -368,7 +378,7 @@ function nvdToRec(cve){
   return {id:cve.id, published:cve.published, modified:cve.lastModified, score, severity, description:desc,
           references:(cve.references||[]).slice(0,20).map(r=>({url:r.url})), poc:null, remediation:null, live:true};
 }
-async function cveFromList(id){ // NVD erişilemezse: CVEProject/cvelistV5 (GitHub raw)
+async function cveFromList(id){
   const [, y, n] = id.match(/^CVE-(\d{4})-(\d+)$/i);
   const folder = Math.floor(parseInt(n,10)/1000) + 'xxx';
   const r = await fetch(`https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/${y}/${folder}/${id.toUpperCase()}.json`);
@@ -380,6 +390,7 @@ async function cveFromList(id){ // NVD erişilemezse: CVEProject/cvelistV5 (GitH
           description:(cna.descriptions||[]).find(d=>d.lang?.startsWith('en'))?.value || '',
           references:(cna.references||[]).slice(0,20).map(x=>({url:x.url})), poc:null, remediation:null, live:true};
 }
+/* DEĞİŞTİ: 36 ay sınırı kaldırıldı, tüm arşiv taranır (200 sonuç limiti) */
 async function localSearch(raw){
   const q = raw.toLowerCase(), sev = $('#ssev').value, seen = new Set(), out = [];
   const kev = S.kevItems.map(k=>({id:k.id, published:k.added, modified:k.added, score:null, severity:null,
@@ -387,7 +398,7 @@ async function localSearch(raw){
   const test = c => (!sev || c.severity===sev) && (c.id.toLowerCase().includes(q) || (c.description||'').toLowerCase().includes(q));
   const scan = rows => { for(const c of rows) if(!seen.has(c.id) && test(c)){ seen.add(c.id); out.push(c); } };
   scan(S.latest); scan(kev);
-  for(const m of S.months.slice(0,36)){ if(out.length >= 200) break;
+  for(const m of S.months){ if(out.length >= 200) break;
     try{ scan((await getJson(`data/archive/${m.month}.json`)).cves || []); }catch(e){} }
   return out;
 }
@@ -395,7 +406,7 @@ async function liveSearch(){
   const raw = $('#sq').value.trim(); if(!raw) return;
   const st = $('#searchStatus'); st.textContent = T().searching;
   const isId = /^CVE-\d{4}-\d{4,}$/i.test(raw);
-  if(isId){ // CVE.org kaydı (GitHub raw) tarayıcıdan sorunsuz okunur: önce o
+  if(isId){
     try{ setList('search',[await cveFromList(raw)]); st.textContent = '1 ' + T().found; return; }catch(_){}
   }
   const p = new URLSearchParams({resultsPerPage:'40'});
@@ -408,7 +419,7 @@ async function liveSearch(){
     const recs = (j.vulnerabilities||[]).map(v=>nvdToRec(v.cve)).sort((a,b)=>(b.published||'')<(a.published||'')?-1:1);
     st.textContent = `${j.totalResults} ${T().found}`;
     setList('search', recs, T().searchNone);
-  }catch(e){ // NVD tarayıcıdan engelli olabilir: sitedeki verilerde ara
+  }catch(e){
     const recs = await localSearch(raw);
     st.innerHTML = `${esc(T().searchLocal)} (${recs.length} ${T().found}) <a target="_blank" rel="noopener" href="https://nvd.nist.gov/vuln/search#/nvd/home?keyword=${encodeURIComponent(raw)}&resultType=records">${esc(T().openNvd)}</a>`;
     setList('search', recs, T().searchNone);
