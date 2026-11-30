@@ -1,0 +1,48 @@
+name: LatestCve arşiv (backfill)
+
+on:
+  workflow_dispatch:
+    inputs:
+      from_month:
+        description: "Başlangıç ayı (YYYY-MM)"
+        required: true
+        default: "2025-01"
+      to_month:
+        description: "Bitiş ayı (YYYY-MM)"
+        required: true
+        default: "2025-12"
+      min_score:
+        description: "Minimum CVSS (0 = hepsi, 7 = HIGH ve üstü)"
+        required: false
+        default: "0"
+  schedule:
+    - cron: "0 3 * * 1"   # her pazartesi: önceki ve içinde bulunulan ay
+
+permissions:
+  contents: write
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Arşivi üret
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+        run: |
+          if [ -n "${{ inputs.from_month }}" ]; then
+            python3 scripts/backfill.py --from "${{ inputs.from_month }}" --to "${{ inputs.to_month }}" --min-score "${{ inputs.min_score }}"
+          else
+            python3 scripts/backfill.py
+          fi
+      - name: Commit
+        run: |
+          git config user.name "latestcve-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/archive
+          git diff --staged --quiet || git commit -m "arşiv güncellendi"
+          git pull --rebase
+          git push
