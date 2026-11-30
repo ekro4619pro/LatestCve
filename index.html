@@ -247,10 +247,20 @@ async function load(){
     S.kevItems = k.items || []; S.kevMap = new Map(S.kevItems.map(i=>[i.id,i]));
   }catch(e){}
   try{ S.months = (await getJson('data/archive/index.json')).months || []; }catch(e){ S.months = []; }
+  await loadAllArchive();
   renderAll();
   openFromHash();
 }
 
+
+/* Tüm arşiv aylarını birleştirip en yeniden eskiye sıralar (Son zafiyetler için) */
+async function loadAllArchive(){
+  if(!S.months.length) return;
+  const seen = new Map(S.latest.map(c=>[c.id,c]));
+  const parts = await Promise.all(S.months.map(m=>getJson(`data/archive/${m.month}.json`).then(j=>j.cves||j.items||[]).catch(()=>[])));
+  for(const rows of parts) for(const c of rows) if(c && c.id && !seen.has(c.id)) seen.set(c.id, c);
+  S.latest = [...seen.values()];
+}
 /* ---------- görünüm ---------- */
 function applyStatic(){
   document.documentElement.lang = lang;
