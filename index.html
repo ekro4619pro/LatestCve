@@ -187,9 +187,9 @@ const I18N = {
   kevTitle:"CISA aktif sömürü kaydı", kevNote:"CISA'nın, gerçek saldırılarda kullanıldığını doğruladığı zafiyetler. 2021'e kadar uzanan eski kayıtlar dahildir.",
   kevSearch:"Üretici, ürün veya CVE ara", due:"Yama son tarihi", action:"Gerekli aksiyon", ransom:"Fidye yazılımı kullanımı",
   archiveNote:"Ay ay arşiv. Her ay, o ay yayınlanan CVE'lerin özetini içerir.", pickMonth:"Ay seçin", noArchive:"Arşiv henüz oluşturulmadı. Backfill iş akışını çalıştırın.",
-  searchNote:"NVD'nin tüm veritabanında canlı arama (1999'dan beri). Tam CVE ID (CVE-2021-44228) veya anahtar kelime girin.",
+  searchNote:"Tam CVE numarası (CVE-2021-44228) 1999'dan beri her kayıt için çalışır. Anahtar kelime aramasında sitedeki son kayıtlar, KEV ve arşiv taranır.",
   searchPh:"CVE-2021-44228 veya log4j", searchGo:"Ara", searching:"Aranıyor...", found:"sonuç",
-  searchFail:"NVD'ye ulaşılamadı (oran sınırı olabilir, 30 sn bekleyin).", openNvd:"NVD'de aç",
+  searchFail:"NVD'ye ulaşılamadı.", searchLocal:"NVD tarayıcıdan ulaşılamadı; son kayıtlar, KEV ve arşivde arandı.", searchNone:"Sonuç yok. Tam CVE numarası (CVE-2021-44228) en güvenilir aramadır.", openNvd:"NVD'de aç",
   devApiTitle:"Herkese açık veri API'si", devApiNote:"Statik JSON, kimlik doğrulama yok. Dosyalar: latest.json (son kayıtlar), kev.json (CISA KEV), archive/YYYY-MM.json (aylık arşiv).",
   devForumTitle:"Geliştirici forumu", devForumNote:"Forum ve API anahtarları worker/ klasöründeki Cloudflare Workers + D1 arka ucuna bağlanacak.",
   footer:"Veri kaynakları:", newsTitle:"Haberler", articlesTitle:"Makaleler", readMore:"Kaynak", stars:"yıldız"
@@ -206,9 +206,9 @@ const I18N = {
   kevTitle:"CISA known-exploited entry", kevNote:"Vulnerabilities CISA has confirmed are used in real attacks. Includes older entries going back to 2021.",
   kevSearch:"Search vendor, product or CVE", due:"Patch due date", action:"Required action", ransom:"Used in ransomware",
   archiveNote:"Month-by-month archive. Each month holds a summary of CVEs published that month.", pickMonth:"Pick a month", noArchive:"Archive not built yet. Run the backfill workflow.",
-  searchNote:"Live search across the full NVD database (since 1999). Enter a full CVE ID (CVE-2021-44228) or a keyword.",
+  searchNote:"A full CVE ID (CVE-2021-44228) works for any record since 1999. Keyword search scans recent records, KEV and the archive.",
   searchPh:"CVE-2021-44228 or log4j", searchGo:"Search", searching:"Searching...", found:"results",
-  searchFail:"Could not reach NVD (possibly rate-limited, wait 30 s).", openNvd:"Open on NVD",
+  searchFail:"Could not reach NVD.", searchLocal:"NVD is not reachable from the browser; searched recent records, KEV and archive instead.", searchNone:"No results. A full CVE ID (CVE-2021-44228) is the most reliable search.", openNvd:"Open on NVD",
   devApiTitle:"Public data API", devApiNote:"Static JSON, no authentication. Files: latest.json (recent), kev.json (CISA KEV), archive/YYYY-MM.json (monthly archive).",
   devForumTitle:"Developer forum", devForumNote:"The forum and API keys will connect to the Cloudflare Workers + D1 backend in worker/.",
   footer:"Data sources:", newsTitle:"News", articlesTitle:"Articles", readMore:"Source", stars:"stars"
@@ -378,10 +378,24 @@ async function cveFromList(id){ // NVD erişilemezse: CVEProject/cvelistV5 (GitH
           description:(cna.descriptions||[]).find(d=>d.lang?.startsWith('en'))?.value || '',
           references:(cna.references||[]).slice(0,20).map(x=>({url:x.url})), poc:null, remediation:null, live:true};
 }
+async function localSearch(raw){
+  const q = raw.toLowerCase(), sev = $('#ssev').value, seen = new Set(), out = [];
+  const kev = S.kevItems.map(k=>({id:k.id, published:k.added, modified:k.added, score:null, severity:null,
+    description:`${k.vendor||''} ${k.product||''}: ${k.name||''}. ${k.desc||''}`}));
+  const test = c => (!sev || c.severity===sev) && (c.id.toLowerCase().includes(q) || (c.description||'').toLowerCase().includes(q));
+  const scan = rows => { for(const c of rows) if(!seen.has(c.id) && test(c)){ seen.add(c.id); out.push(c); } };
+  scan(S.latest); scan(kev);
+  for(const m of S.months.slice(0,36)){ if(out.length >= 200) break;
+    try{ scan((await getJson(`data/archive/${m.month}.json`)).cves || []); }catch(e){} }
+  return out;
+}
 async function liveSearch(){
   const raw = $('#sq').value.trim(); if(!raw) return;
   const st = $('#searchStatus'); st.textContent = T().searching;
   const isId = /^CVE-\d{4}-\d{4,}$/i.test(raw);
+  if(isId){ // CVE.org kaydı (GitHub raw) tarayıcıdan sorunsuz okunur: önce o
+    try{ setList('search',[await cveFromList(raw)]); st.textContent = '1 ' + T().found; return; }catch(_){}
+  }
   const p = new URLSearchParams({resultsPerPage:'40'});
   if(isId) p.set('cveId', raw.toUpperCase()); else p.set('keywordSearch', raw);
   if($('#ssev').value) p.set('cvssV3Severity', $('#ssev').value);
@@ -391,11 +405,11 @@ async function liveSearch(){
     const j = await r.json();
     const recs = (j.vulnerabilities||[]).map(v=>nvdToRec(v.cve)).sort((a,b)=>(b.published||'')<(a.published||'')?-1:1);
     st.textContent = `${j.totalResults} ${T().found}`;
-    setList('search', recs);
-  }catch(e){
-    if(isId){ try{ setList('search',[await cveFromList(raw)]); st.textContent = '1 ' + T().found; return; }catch(_){} }
-    st.innerHTML = `${esc(T().searchFail)} <a target="_blank" rel="noopener" href="https://nvd.nist.gov/vuln/search#/nvd/home?keyword=${encodeURIComponent(raw)}&resultType=records">${esc(T().openNvd)}</a>`;
-    setList('search', []);
+    setList('search', recs, T().searchNone);
+  }catch(e){ // NVD tarayıcıdan engelli olabilir: sitedeki verilerde ara
+    const recs = await localSearch(raw);
+    st.innerHTML = `${esc(T().searchLocal)} (${recs.length} ${T().found}) <a target="_blank" rel="noopener" href="https://nvd.nist.gov/vuln/search#/nvd/home?keyword=${encodeURIComponent(raw)}&resultType=records">${esc(T().openNvd)}</a>`;
+    setList('search', recs, T().searchNone);
   }
 }
 
