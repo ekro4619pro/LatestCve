@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CVE · LatestCve</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4f7;--panel:#fff;--ink:#14213a;--muted:#5d6b82;--line:#dde2ea;--accent:#2450d6;--accent-ink:#fff;
+ --crit:#b3261e;--high:#c2570c;--med:#a47a00;--low:#2f7d4f;--kev:#6a2fb0}
+:root[data-theme="dark"]{--bg:#0c1424;--panel:#121c31;--ink:#e6ebf5;--muted:#8d9bb5;--line:#22304d;--accent:#7aa2ff;--accent-ink:#0c1424;
+ --crit:#ff8a80;--high:#ffab6b;--med:#e6c25a;--low:#7fd6a0;--kev:#c4a0ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1424;--panel:#121c31;--ink:#e6ebf5;--muted:#8d9bb5;--line:#22304d;--accent:#7aa2ff;--accent-ink:#0c1424;
+ --crit:#ff8a80;--high:#ffab6b;--med:#e6c25a;--low:#7fd6a0;--kev:#c4a0ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+button{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+header{background:var(--panel);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:1rem;height:3.4rem}
+.brand{font-weight:600;font-size:1.15rem;margin-right:auto;color:var(--ink)}.brand b{color:var(--accent);font-weight:600}
+.brand:hover{text-decoration:none}
+.ctl{display:flex;gap:.4rem}
+.ctl button{background:none;border:1px solid var(--line);border-radius:6px;padding:.25rem .6rem;cursor:pointer;color:var(--muted)}
+.ctl button.on{color:var(--ink);border-color:var(--accent)}
+main{padding:1.25rem 0 3rem}
+.back{display:inline-block;margin-bottom:.8rem}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:8px;border-left:6px solid var(--c,var(--line));padding:1.1rem 1.4rem;margin-bottom:1rem}
+.hero h1{margin:0;font:500 1.7rem "IBM Plex Mono",monospace;overflow-wrap:anywhere}
+.hero .title{margin:.3rem 0 .6rem;font-size:1.05rem}
+.badges{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.tag{font-size:.75rem;font-weight:600;padding:.05rem .45rem;border-radius:4px;border:1px solid currentColor;white-space:nowrap}
+.tag.sev{color:var(--c)}.tag.kev{color:var(--kev)}.tag.warn{color:var(--crit)}.tag.ok{color:var(--low)}.tag.n{color:var(--muted)}
+.s-CRITICAL{--c:var(--crit)}.s-HIGH{--c:var(--high)}.s-MEDIUM{--c:var(--med)}.s-LOW{--c:var(--low)}
+.grid{display:grid;grid-template-columns:1fr 280px;gap:1rem;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1rem 1.3rem;margin-bottom:1rem}
+.panel h2{margin:0 0 .6rem;font-size:1.05rem}
+.panel h3{margin:1rem 0 .3rem;font-size:.9rem;color:var(--muted);font-weight:600}
+.meta{color:var(--muted);font-size:.85rem}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere;margin:.2rem 0}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:700px){.cmp{grid-template-columns:1fr}}
+.cmp>div{border:1px solid var(--line);border-radius:6px;padding:.7rem .9rem}
+.cmp h3{margin:0 0 .3rem}
+.big{font-size:2.6rem;font-weight:600;line-height:1;color:var(--c,var(--ink))}
+.facts div{padding:.45rem 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border-bottom:0}
+.facts span{display:block;color:var(--muted);font-size:.8rem}
+.metric{border:1px solid var(--line);border-left:4px solid var(--c,var(--line));border-radius:6px;padding:.7rem .9rem;margin-bottom:.7rem}
+.mh{display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}
+.mh .sc{font-weight:600;font-size:1.2rem;color:var(--c)}
+.vec{display:block;font:500 .8rem "IBM Plex Mono",monospace;margin:.3rem 0;overflow-wrap:anywhere;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chip{border:1px solid var(--line);border-radius:4px;padding:.05rem .5rem;font-size:.82rem}
+.chip i{font-style:normal;color:var(--muted);margin-right:.3rem}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:.4rem .5rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+ul{margin:0;padding-left:1.1rem}li{margin:.25rem 0;overflow-wrap:anywhere}
+.tl{list-style:none;padding:0;border-left:2px solid var(--line);margin-left:.4rem}
+.tl li{padding-left:1rem;position:relative}
+.tl li::before{content:"";position:absolute;left:-.38rem;top:.55rem;width:.55rem;height:.55rem;border-radius:50%;background:var(--accent)}
+.box{border:1px solid var(--line);border-radius:6px;padding:.7rem .9rem;background:color-mix(in srgb,var(--kev) 8%,transparent)}
+.src{display:flex;flex-wrap:wrap;gap:.4rem}
+.alert{border:1px solid var(--crit);color:var(--crit);border-radius:6px;padding:.6rem .9rem;margin-bottom:1rem}
+.btn{background:none;border:1px solid var(--line);border-radius:6px;padding:.4rem .9rem;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:1.2rem 0 2rem;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="top">
+  <a class="brand" href="./"><b>Latest</b>Cve</a>
+  <div class="ctl"><button id="theme" aria-label="Tema"></button>
+  <span class="ctl" id="lang"><button data-lang="tr">TR</button><button data-lang="en">EN</button></span></div>
+</div></div></header>
+<main class="wrap">
+  <a class="back" id="back" href="./"></a>
+  <div id="app"></div>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+const I = {
+tr:{back:"← Tüm zafiyetler",loading:"Kayıtlar NVD ve CVE.org'dan alınıyor...",invalid:"Geçersiz CVE numarası.",notFound:"Bu CVE için kayıt bulunamadı. Numara henüz yayımlanmamış veya ayrılmış olabilir.",
+ desc:"Açıklama",descNvd:"NVD açıklaması",descCve:"CVE.org / MITRE (CNA) açıklaması",same:"NVD ve CVE.org açıklamaları aynı",diff:"Açıklamalar farklı: her iki kaynak ayrı gösteriliyor",
+ only:"Yalnızca bir kaynaktan alındı",score:"Puanlama (CVSS)",noScore:"Bu CVE için henüz CVSS puanı yok.",primary:"Birincil",secondary:"İkincil",
+ cwe:"Zayıflık türü (CWE)",aff:"Etkilenen ürünler ve sürümler",affCna:"Üretici beyanı (CVE.org)",affCpe:"NVD yapılandırması (CPE)",vendor:"Üretici",product:"Ürün",version:"Sürüm",
+ platforms:"Platform",refs:"Referanslar",timeline:"Zaman çizelgesi",credits:"Teşekkür / bulan kişiler",sol:"Üreticinin çözüm önerisi",work:"Geçici çözüm (workaround)",
+ gh:"GitHub referansları (topluluk paylaşımı, doğrulanmamış)",noGh:"İlgili depo bulunamadı veya henüz aranmadı.",rem:"Savunma / yama talimatı (yapay zeka üretimi, doğrulayın)",noRem:"Bu kayıt için talimat henüz üretilmedi.",
+ kev:"CISA aktif sömürü kaydı",due:"Yama son tarihi",action:"Gerekli aksiyon",ransom:"Fidye yazılımı kullanımı",
+ summary:"Özet",status:"NVD durumu",assigner:"Atayan kuruluş",epss:"Sömürülme olasılığı (EPSS)",pct:"yüzdelik",state:"CVE durumu",
+ reserved:"Rezerve edildi",pub:"Kamuya açıklandı",published:"Yayımlandı",modified:"Son güncelleme",kevAdded:"KEV'e eklendi",
+ sources:"Veri kaynakları",ok:"alındı",fail:"alınamadı",rejected:"Bu CVE REDDEDİLMİŞ (rejected). Geçerli bir zafiyet olarak değerlendirmeyin.",
+ more:"Tümünü göster",vulnerable:"yalnızca etkilenen (vulnerable) girdiler",total:"girdi",exact:"tam sürüm",any:"tüm sürümler",
+ foot:"Veriler NVD, CVE.org (cvelistV5), CISA KEV ve FIRST EPSS kaynaklarından tarayıcınızda canlı alınır. Resmî karar için kaynaklara bakın.",
+ AV:"Saldırı vektörü",AC:"Karmaşıklık",AT:"Saldırı ön koşulları",PR:"Gereken yetki",UI:"Kullanıcı etkileşimi",S:"Kapsam",C:"Gizlilik",I:"Bütünlük",A:"Erişilebilirlik",
+ VC:"Gizlilik (etkilenen)",VI:"Bütünlük (etkilenen)",VA:"Erişilebilirlik (etkilenen)",SC:"Gizlilik (sonraki)",SI:"Bütünlük (sonraki)",SA:"Erişilebilirlik (sonraki)",Au:"Kimlik doğrulama",
+ v:{N:"Yok/Ağ",L:"Düşük/Yerel",H:"Yüksek",A:"Bitişik",P:"Fiziksel/Kısmi",R:"Gerekli",U:"Değişmez",C:"Değişir/Tam",M:"Orta/Çoklu",S:"Tek"}},
+en:{back:"← All vulnerabilities",loading:"Fetching records from NVD and CVE.org...",invalid:"Invalid CVE ID.",notFound:"No record found for this CVE. It may be unpublished or only reserved.",
+ desc:"Description",descNvd:"NVD description",descCve:"CVE.org / MITRE (CNA) description",same:"NVD and CVE.org descriptions match",diff:"Descriptions differ: both shown separately",
+ only:"Available from one source only",score:"Scoring (CVSS)",noScore:"No CVSS score for this CVE yet.",primary:"Primary",secondary:"Secondary",
+ cwe:"Weakness type (CWE)",aff:"Affected products and versions",affCna:"Vendor statement (CVE.org)",affCpe:"NVD configuration (CPE)",vendor:"Vendor",product:"Product",version:"Version",
+ platforms:"Platforms",refs:"References",timeline:"Timeline",credits:"Credits",sol:"Vendor solution",work:"Workaround",
+ gh:"GitHub references (community-shared, unverified)",noGh:"No related repository found or not searched yet.",rem:"Remediation guidance (AI-generated, verify)",noRem:"No guidance generated for this record yet.",
+ kev:"CISA known-exploited entry",due:"Patch due date",action:"Required action",ransom:"Used in ransomware",
+ summary:"Summary",status:"NVD status",assigner:"Assigner",epss:"Exploit likelihood (EPSS)",pct:"percentile",state:"CVE state",
+ reserved:"Reserved",pub:"Publicly disclosed",published:"Published",modified:"Last modified",kevAdded:"Added to KEV",
+ sources:"Data sources",ok:"loaded",fail:"unavailable",rejected:"This CVE is REJECTED. Do not treat it as a valid vulnerability.",
+ more:"Show all",vulnerable:"vulnerable entries only",total:"entries",exact:"exact version",any:"all versions",
+ foot:"Data is fetched live in your browser from NVD, CVE.org (cvelistV5), CISA KEV and FIRST EPSS. Check the sources for authoritative answers.",
+ AV:"Attack vector",AC:"Complexity",AT:"Attack requirements",PR:"Privileges required",UI:"User interaction",S:"Scope",C:"Confidentiality",I:"Integrity",A:"Availability",
+ VC:"Confidentiality (vulnerable)",VI:"Integrity (vulnerable)",VA:"Availability (vulnerable)",SC:"Confidentiality (subsequent)",SI:"Integrity (subsequent)",SA:"Availability (subsequent)",Au:"Authentication",
+ v:{N:"None/Network",L:"Low/Local",H:"High",A:"Adjacent",P:"Physical/Partial",R:"Required",U:"Unchanged",C:"Changed/Complete",M:"Medium/Multiple",S:"Single"}}
+};
+/* Değer etiketleri metrik bazında */
+const VAL = {
+ AV:{N:["Ağ","Network"],A:["Bitişik ağ","Adjacent"],L:["Yerel","Local"],P:["Fiziksel","Physical"]},
+ AC:{L:["Düşük","Low"],M:["Orta","Medium"],H:["Yüksek","High"]},
+ AT:{N:["Yok","None"],P:["Mevcut","Present"]},
+ PR:{N:["Yok","None"],L:["Düşük","Low"],H:["Yüksek","High"]},
+ UI:{N:["Yok","None"],R:["Gerekli","Required"],P:["Pasif","Passive"],A:["Aktif","Active"]},
+ S:{U:["Değişmez","Unchanged"],C:["Değişir","Changed"]},
+ Au:{N:["Yok","None"],S:["Tek","Single"],M:["Çoklu","Multiple"]}
+};
+const IMP = {N:["Yok","None"],L:["Düşük","Low"],H:["Yüksek","High"],P:["Kısmi","Partial"],C:["Tam","Complete"]};
+for(const k of ['C','I','A','VC','VI','VA','SC','SI','SA']) VAL[k] = IMP;
+const ORDER = ['AV','AC','AT','PR','UI','Au','S','C','I','A','VC','VI','VA','SC','SI','SA'];
+
+const $ = s => document.querySelector(s);
+let lang='tr', theme=null;
+try{ theme=localStorage.getItem('theme'); lang=localStorage.getItem('lang') || ((navigator.language||'').startsWith('tr')?'tr':'en'); }catch(e){}
+const T = () => I[lang]; const li = i => lang==='tr'?0:1;
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const safeUrl = u => /^https?:\/\//i.test(u||'') ? u : '#';
+const fd = s => { if(!s) return '-'; const d=new Date(s.length===10? s+'T00:00:00Z' : (/[zZ]|[+-]\d\d:?\d\d$/.test(s)? s : s+'Z')); return isNaN(d)? esc(s) : d.toLocaleString(lang==='tr'?'tr-TR':'en-US',{dateStyle:'medium',timeStyle: s.length===10?undefined:'short'}); };
+const norm = s => (s||'').replace(/\s+/g,' ').trim();
+const jget = (u,ms=20000)=>{ const c=new AbortController(); const t=setTimeout(()=>c.abort(),ms);
+  return fetch(u,{signal:c.signal}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).finally(()=>clearTimeout(t)); };
+
+const ID = (new URLSearchParams(location.search).get('id') || location.hash.slice(1) || '').trim().toUpperCase();
+let DATA = null;
+
+function sevOf(score){ return score==null?null: score>=9?'CRITICAL': score>=7?'HIGH': score>=4?'MEDIUM': score>0?'LOW':null; }
+
+/* ---------- veri toplama ---------- */
+async function collect(){
+  const m = ID.match(/^CVE-(\d{4})-(\d+)$/);
+  const folder = Math.floor(parseInt(m[2],10)/1000)+'xxx';
+  const [nvd, cl, epss, kev, latest] = await Promise.allSettled([
+    jget('https://services.nvd.nist.gov/rest/json/cves/2.0?cveId='+ID),
+    jget(`https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/${m[1]}/${folder}/${ID}.json`),
+    jget('https://api.first.org/data/v1/epss?cve='+ID),
+    jget('data/kev.json'), jget('data/latest.json')
+  ]);
+  const D = {id:ID, src:{}};
+  D.nvd = nvd.status==='fulfilled' ? (nvd.value.vulnerabilities?.[0]?.cve || null) : null;
+  D.cl  = cl.status==='fulfilled' ? cl.value : null;
+  D.epss = epss.status==='fulfilled' ? (epss.value.data?.[0] || null) : null;
+  D.kev = kev.status==='fulfilled' ? (kev.value.items||[]).find(i=>i.id===ID) : null;
+  D.local = latest.status==='fulfilled' ? (latest.value.cves||[]).find(i=>i.id===ID) : null;
+  D.src = {NVD: nvd.status==='fulfilled', 'CVE.org': cl.status==='fulfilled', EPSS: epss.status==='fulfilled', KEV: kev.status==='fulfilled'};
+  D.cna = D.cl?.containers?.cna || {};
+  return D;
+}
+
+function descs(D){
+  const en = a => (a||[]).find(d=>(d.lang||'').toLowerCase().startsWith('en'))?.value || '';
+  return {nvd: en(D.nvd?.descriptions) || D.local?.description || '', cve: en(D.cna.descriptions)};
+}
+
+function allMetrics(D){
+  const out = [], seen = new Set();
+  const add = m => { const k = m.version+'|'+m.vector+'|'+m.score; if(seen.has(k)) return; seen.add(k); out.push(m); };
+  const nm = D.nvd?.metrics || {};
+  for(const key of ['cvssMetricV40','cvssMetricV31','cvssMetricV30','cvssMetricV2'])
+    for(const x of nm[key]||[]){ const c=x.cvssData;
+      add({version:c.version, vector:c.vectorString, score:c.baseScore, severity:(c.baseSeverity||x.baseSeverity||sevOf(c.baseScore)||'').toUpperCase(),
+           origin:`NVD · ${x.source||''}`, type:x.type}); }
+  const cm = [...(D.cna.metrics||[]).map(m=>({m,o:'CNA'})), ...(D.cl?.containers?.adp||[]).flatMap(a=>(a.metrics||[]).map(m=>({m,o:'ADP '+(a.providerMetadata?.shortName||'')})))];
+  for(const {m,o} of cm) for(const k of ['cvssV4_0','cvssV3_1','cvssV3_0','cvssV2_0']) if(m[k]){ const c=m[k];
+    add({version:c.version, vector:c.vectorString, score:c.baseScore, severity:(c.baseSeverity||sevOf(c.baseScore)||'').toUpperCase(), origin:`CVE.org · ${o}`, type:o==='CNA'?'Secondary':'Secondary'}); }
+  const vn = v => parseFloat(v)||0;
+  out.sort((a,b)=> vn(b.version)-vn(a.version) || (a.type==='Primary'?-1:1));
+  return out;
+}
+
+/* ---------- görünüm parçaları ---------- */
+const sec = (title, body, id) => `<div class="panel" ${id?`id="${id}"`:''}><h2>${esc(title)}</h2>${body}</div>`;
+
+function metricHtml(m){
+  const parts = (m.vector||'').split('/').slice(1).map(p=>p.split(':'));
+  const chips = parts.filter(([k])=>VAL[k]).sort((a,b)=>ORDER.indexOf(a[0])-ORDER.indexOf(b[0]))
+    .map(([k,v])=>`<span class="chip"><i>${esc(T()[k]||k)}</i>${esc((VAL[k][v]||[v,v])[li()])}</span>`).join('');
+  const calc = /^(4\.0|3\.1|3\.0)$/.test(m.version) ? `<a target="_blank" rel="noopener" href="https://www.first.org/cvss/calculator/${m.version}#${encodeURIComponent(m.vector||'')}">${lang==='tr'?'Hesaplayıcı':'Calculator'}</a>` : '';
+  return `<div class="metric s-${esc(m.severity)}"><div class="mh"><strong>CVSS v${esc(m.version)}</strong><span class="sc">${m.score ?? '-'}</span>
+    ${m.severity?`<span class="tag sev">${esc(m.severity)}</span>`:''}
+    <span class="tag n">${esc(m.type==='Primary'?T().primary:T().secondary)}</span><span class="meta">${esc(m.origin)}</span> ${calc}</div>
+    <code class="vec">${esc(m.vector||'')}</code><div class="chips">${chips}</div></div>`;
+}
+
+function cweList(D){
+  const map = new Map();
+  for(const w of D.nvd?.weaknesses||[]) for(const d of w.description||[]) if(!map.has(d.value)) map.set(d.value,'');
+  for(const pt of [...(D.cna.problemTypes||[]), ...(D.cl?.containers?.adp||[]).flatMap(a=>a.problemTypes||[])])
+    for(const d of pt.descriptions||[]){ const id = d.cweId || (d.description.match(/CWE-\d+/)||[])[0]; if(id) map.set(id, d.description||map.get(id)||''); }
+  return [...map].map(([id,desc])=>{
+    const n = id.match(/^CWE-(\d+)$/);
+    return `<li>${n?`<a target="_blank" rel="noopener" href="https://cwe.mitre.org/data/definitions/${n[1]}.html">${esc(id)}</a>`:esc(id)}${desc && desc!==id ? ` · ${esc(desc)}`:''}</li>`;
+  }).join('');
+}
+
+function cnaAffected(D){
+  const rows = [];
+  for(const a of D.cna.affected||[]){
+    const vs = (a.versions||[]).map(v=>{
+      let x = `${v.status||''} ${v.version||''}`.trim();
+      if(v.lessThan) x += ` < ${v.lessThan}`;
+      if(v.lessThanOrEqual) x += ` ≤ ${v.lessThanOrEqual}`;
+      return esc(x);
+    });
+    rows.push(`<tr><td>${esc(a.vendor||'-')}</td><td>${esc(a.product||a.packageName||'-')}</td>
+      <td>${vs.slice(0,8).map(x=>`<div>${x}</div>`).join('') || esc(a.defaultStatus||'-')}${vs.length>8?`<div class="meta">+${vs.length-8}</div>`:''}
+      ${a.platforms?`<div class="meta">${esc(T().platforms)}: ${esc(a.platforms.join(', '))}</div>`:''}</td></tr>`);
+  }
+  return rows.length ? `<h3>${T().affCna}</h3><div class="scroll"><table><tr><th>${T().vendor}</th><th>${T().product}</th><th>${T().version}</th></tr>${rows.join('')}</table></div>` : '';
+}
+
+function cpeRows(D){
+  const rows = [];
+  const walk = n => { for(const c of n.cpeMatch||[]) if(c.vulnerable) rows.push(c); (n.children||[]).forEach(walk); };
+  for(const cfg of D.nvd?.configurations||[]) (cfg.nodes||[]).forEach(walk);
+  return rows;
+}
+function cpeRow(c){
+  const p = c.criteria.split(':'), ver = p[5], r = [];
+  if(c.versionStartIncluding) r.push('≥ '+c.versionStartIncluding);
+  if(c.versionStartExcluding) r.push('> '+c.versionStartExcluding);
+  if(c.versionEndIncluding) r.push('≤ '+c.versionEndIncluding);
+  if(c.versionEndExcluding) r.push('< '+c.versionEndExcluding);
+  const v = r.length ? r.join(' , ') : (ver && ver!=='*' && ver!=='-' ? `${ver}${p[6]&&p[6]!=='*'?' '+p[6]:''} (${T().exact})` : T().any);
+  return `<tr><td>${esc(p[3])}</td><td>${esc(p[4])}</td><td>${esc(v)}</td></tr>`;
+}
+function cpeTable(D){
+  const rows = cpeRows(D); if(!rows.length) return '';
+  const LIM = 40;
+  return `<h3>${T().affCpe} · ${rows.length} ${T().total}</h3><div class="scroll"><table id="cpeT"><tr><th>${T().vendor}</th><th>${T().product}</th><th>${T().version}</th></tr>
+    ${rows.slice(0,LIM).map(cpeRow).join('')}</table></div>
+    ${rows.length>LIM?`<p><button class="btn" id="cpeMore">${T().more} (${rows.length})</button></p>`:''}<p class="meta">${T().vulnerable}</p>`;
+}
+
+function refsHtml(D){
+  const m = new Map();
+  const put = (url, tags, name) => { if(!url) return; const e = m.get(url) || {url, tags:new Set(), name:''}; (tags||[]).forEach(t=>e.tags.add(t)); if(name && !e.name) e.name=name; m.set(url,e); };
+  for(const r of D.nvd?.references||[]) put(r.url, r.tags, '');
+  for(const r of D.cna.references||[]) put(r.url, r.tags, r.name);
+  for(const r of D.local?.references||[]) put(r.url, r.tags, '');
+  const pr = ['Patch','Vendor Advisory','Mitigation','Release Notes','Third Party Advisory','Exploit','Issue Tracking'];
+  const rank = e => { const i = Math.min(...[...e.tags].map(t=>pr.indexOf(t)).filter(i=>i>=0), 99); return i; };
+  const list = [...m.values()].sort((a,b)=>rank(a)-rank(b));
+  if(!list.length) return '<p class="meta">-</p>';
+  return `<ul>${list.map(e=>`<li><a href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener noreferrer nofollow">${esc(e.name||e.url)}</a>
+    ${[...e.tags].map(t=>`<span class="tag ${t==='Exploit'?'warn':t==='Patch'||t==='Vendor Advisory'?'ok':'n'}">${esc(t)}</span>`).join(' ')}
+    ${e.name?`<div class="meta">${esc(e.url)}</div>`:''}</li>`).join('')}</ul>`;
+}
+
+function timeline(D){
+  const ev = [];
+  const meta = D.cl?.cveMetadata || {};
+  if(meta.dateReserved) ev.push([meta.dateReserved, T().reserved]);
+  if(D.cna.datePublic) ev.push([D.cna.datePublic, T().pub]);
+  const pub = D.nvd?.published || meta.datePublished; if(pub) ev.push([pub, T().published]);
+  if(D.kev?.added) ev.push([D.kev.added, T().kevAdded]);
+  for(const t of D.cna.timeline||[]) ev.push([t.time, t.value]);
+  const mod = D.nvd?.lastModified || meta.dateUpdated; if(mod) ev.push([mod, T().modified]);
+  ev.sort((a,b)=>new Date(a[0])-new Date(b[0]));
+  return `<ul class="tl">${ev.map(([d,l])=>`<li><strong>${fd(d)}</strong> · ${esc(l)}</li>`).join('')}</ul>`;
+}
+
+function render(D){
+  const t = T(), ds = descs(D), metrics = allMetrics(D);
+  const prim = metrics.find(m=>m.type==='Primary') || metrics[0];
+  const sev = prim?.severity || null;
+  const status = D.nvd?.vulnStatus, state = D.cl?.cveMetadata?.state;
+  const rejected = /reject/i.test(status||'') || state==='REJECTED';
+  document.title = `${ID} · LatestCve`;
+  const title = D.cna.title || D.kev?.name || '';
+
+  const sameDesc = ds.nvd && ds.cve && norm(ds.nvd)===norm(ds.cve);
+  const descBody = !ds.nvd && !ds.cve ? '<p class="meta">-</p>'
+    : sameDesc ? `<p class="txt">${esc(ds.cve)}</p><span class="tag ok">${t.same}</span>`
+    : (ds.nvd && ds.cve) ? `<div class="cmp"><div><h3>${t.descNvd}</h3><p class="txt">${esc(ds.nvd)}</p></div><div><h3>${t.descCve}</h3><p class="txt">${esc(ds.cve)}</p></div></div><p><span class="tag warn">${t.diff}</span></p>`
+    : `<p class="txt">${esc(ds.nvd||ds.cve)}</p><span class="tag n">${t.only}: ${ds.nvd?'NVD':'CVE.org'}</span>`;
+
+  const sols = (D.cna.solutions||[]).filter(s=>s.value).map(s=>`<li class="txt">${esc(s.value)}</li>`).join('');
+  const works = (D.cna.workarounds||[]).filter(s=>s.value).map(s=>`<li class="txt">${esc(s.value)}</li>`).join('');
+  const evalSol = D.nvd?.evaluatorSolution ? `<li class="txt">${esc(D.nvd.evaluatorSolution)}</li>` : '';
+  const credits = (D.cna.credits||[]).map(c=>`<li>${esc(c.value)}${c.type?` <span class="meta">(${esc(c.type)})</span>`:''}</li>`).join('');
+  const gh = (D.local?.poc||[]).map(p=>`<li><a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener noreferrer nofollow">${esc(p.name)}</a> · ${p.stars} ★<br><span class="meta">${esc(p.description)}</span></li>`).join('');
+  const rem = D.local?.remediation ? esc(D.local.remediation[lang] || D.local.remediation.en || '') : `<span class="meta">${t.noRem}</span>`;
+  const kev = D.kev ? `<div class="panel"><h2>${t.kev}</h2><div class="box"><strong>${esc(D.kev.vendor)} ${esc(D.kev.product)}</strong> · ${esc(D.kev.name)}
+      <p class="txt">${esc(D.kev.desc)}</p>${t.due}: <strong>${esc(D.kev.due||'-')}</strong> · ${t.ransom}: ${esc(D.kev.ransomware||'-')}<br>${t.action}: ${esc(D.kev.action||'-')}</div></div>` : '';
+
+  const epss = D.epss ? `<div><span>${t.epss}</span><strong>${(D.epss.epss*100).toFixed(2)}%</strong> <span style="display:inline">· ${(D.epss.percentile*100).toFixed(1)}. ${t.pct}</span></div>` : '';
+
+  $('#app').innerHTML = `
+    ${rejected?`<div class="alert">${t.rejected}</div>`:''}
+    <div class="hero ${sev?'s-'+esc(sev):''}">
+      <h1>${esc(ID)}</h1>${title?`<p class="title">${esc(title)}</p>`:''}
+      <div class="badges">${sev?`<span class="tag sev">${esc(sev)}</span>`:''}${D.kev?'<span class="tag kev">KEV</span>':''}
+        ${status?`<span class="tag n">${esc(status)}</span>`:''}${(D.nvd?.cveTags||[]).map(x=>`<span class="tag n">${esc(x.tags?.join(', ')||'')}</span>`).join('')}</div>
+    </div>
+    <div class="grid"><div>
+      ${sec(t.desc, descBody)}
+      ${kev}
+      ${sec(t.score, metrics.length ? metrics.map(metricHtml).join('') : `<p class="meta">${t.noScore}</p>`)}
+      ${(cweList(D)) ? sec(t.cwe, `<ul>${cweList(D)}</ul>`) : ''}
+      ${(cnaAffected(D)||cpeRows(D).length) ? sec(t.aff, cnaAffected(D)+cpeTable(D)) : ''}
+      ${(sols||evalSol||works) ? sec(t.sol, `<ul>${sols}${evalSol}</ul>${works?`<h3>${t.work}</h3><ul>${works}</ul>`:''}`) : ''}
+      ${sec(t.refs, refsHtml(D))}
+      ${credits ? sec(t.credits, `<ul>${credits}</ul>`) : ''}
+      ${sec(t.gh, `<ul>${gh || `<li class="meta">${t.noGh}</li>`}</ul>`)}
+      ${sec(t.rem, `<p class="txt">${rem}</p>`)}
+    </div><aside>
+      <div class="panel facts">
+        <h2>${t.summary}</h2>
+        <div><span>CVSS</span>${prim?`<span class="big ${'s-'+esc(sev||'')}" style="display:block">${prim.score}</span>`:'-'}</div>
+        ${epss}
+        <div><span>${t.status}</span><strong>${esc(status||'-')}</strong></div>
+        <div><span>${t.state}</span><strong>${esc(state||'-')}</strong></div>
+        <div><span>${t.assigner}</span><strong>${esc(D.cl?.cveMetadata?.assignerShortName || D.nvd?.sourceIdentifier || '-')}</strong></div>
+        <div><span>${t.published}</span><strong>${fd(D.nvd?.published || D.cl?.cveMetadata?.datePublished)}</strong></div>
+        <div><span>${t.modified}</span><strong>${fd(D.nvd?.lastModified || D.cl?.cveMetadata?.dateUpdated)}</strong></div>
+      </div>
+      <div class="panel"><h2>${t.timeline}</h2>${timeline(D)}</div>
+      <div class="panel"><h2>${t.sources}</h2><div class="src">
+        <a class="tag n" target="_blank" rel="noopener" href="https://nvd.nist.gov/vuln/detail/${esc(ID)}">NVD</a>
+        <a class="tag n" target="_blank" rel="noopener" href="https://www.cve.org/CVERecord?id=${esc(ID)}">CVE.org</a>
+        <a class="tag n" target="_blank" rel="noopener" href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=${esc(ID)}">MITRE</a>
+        <a class="tag n" target="_blank" rel="noopener" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=${esc(ID)}">CISA KEV</a></div>
+        <p class="meta">${Object.entries(D.src).map(([k,v])=>`${esc(k)}: ${v?t.ok:t.fail}`).join(' · ')}</p></div>
+    </aside></div>`;
+  const more = $('#cpeMore');
+  if(more) more.onclick = () => { const tb = $('#cpeT'); tb.innerHTML = tb.rows[0].outerHTML + cpeRows(D).map(cpeRow).join(''); more.remove(); };
+}
+
+/* ---------- başlatma ---------- */
+function chrome(){
+  document.documentElement.lang = lang;
+  if(theme) document.documentElement.dataset.theme = theme;
+  const eff = theme || (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+  $('#theme').textContent = eff==='dark'?'☀':'☾';
+  document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on', b.dataset.lang===lang));
+  $('#back').textContent = T().back; $('#foot').textContent = T().foot;
+}
+async function init(){
+  chrome();
+  if(!/^CVE-\d{4}-\d{4,}$/.test(ID)){ $('#app').innerHTML = `<div class="panel">${T().invalid}</div>`; return; }
+  $('#app').innerHTML = `<div class="panel meta">${T().loading}</div>`;
+  DATA = await collect();
+  if(!DATA.nvd && !DATA.cl && !DATA.local){
+    $('#app').innerHTML = `<div class="panel"><h2>${esc(ID)}</h2><p>${T().notFound}</p>
+      <p><a target="_blank" rel="noopener" href="https://nvd.nist.gov/vuln/detail/${esc(ID)}">NVD</a> · <a target="_blank" rel="noopener" href="https://www.cve.org/CVERecord?id=${esc(ID)}">CVE.org</a></p></div>`;
+    return;
+  }
+  render(DATA);
+}
+$('#lang').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; lang=b.dataset.lang; try{localStorage.setItem('lang',lang)}catch(_){} chrome(); if(DATA && (DATA.nvd||DATA.cl||DATA.local)) render(DATA); });
+$('#theme').addEventListener('click', ()=>{ const eff = theme || (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'); theme = eff==='dark'?'light':'dark';
+  document.documentElement.dataset.theme = theme; try{localStorage.setItem('theme',theme)}catch(_){} chrome(); });
+init();
+</script>
+</body>
+</html>
