@@ -1,8 +1,1568 @@
 {
- "updated": "2026-11-29T22:56:08Z",
- "watermark": "2026-11-29T22:56:08",
+ "updated": "2026-11-30T03:50:56Z",
+ "watermark": "2026-11-30T03:50:56",
  "count": 300,
  "cves": [
+  {
+   "id": "CVE-2026-138363",
+   "published": "2026-11-30T03:17:28.983",
+   "modified": "2026-11-30T03:17:29.140",
+   "score": 5.3,
+   "severity": "MEDIUM",
+   "description": "A flaw has been found in Open5GS 2.8.0. The affected element is the function pcf_metrics_inst_by_slice_add of the file src/pcf/metrics.c of the component PCF. This manipulation of the argument allowedSnssais causes resource consumption. Remote exploitation of the attack is possible. The exploit has been published and may be used. Patch name: 48c0cc03740f1c36e5d868c94d21774a86bd8512. Applying a patch is the recommended action to fix this issue.",
+   "references": [
+    {
+     "url": "https://github.com/open5gs/open5gs/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/open5gs/open5gs/commit/48c0cc03740f1c36e5d868c94d21774a86bd8512",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/open5gs/open5gs/issues/4890",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/open5gs/open5gs/pull/4962",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138363",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1075865",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445166",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445166/cti",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138362",
+   "published": "2026-11-30T03:17:28.790",
+   "modified": "2026-11-30T03:17:28.937",
+   "score": 10.0,
+   "severity": "CRITICAL",
+   "description": "A vulnerability was detected in D-Link R18 A1 1.20.B01. Impacted is the function GetDeviceSettings of the component httpd. The manipulation results in stack-based buffer overflow. The attack may be launched remotely. The exploit is now public and may be used.",
+   "references": [
+    {
+     "url": "https://github.com/jiangnandiyishenqin/D-link-R18A1",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138362",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1075854",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445165",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445165/cti",
+     "tags": []
+    },
+    {
+     "url": "https://www.dlink.com/",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138361",
+   "published": "2026-11-30T03:17:28.590",
+   "modified": "2026-11-30T03:17:28.740",
+   "score": 10.0,
+   "severity": "CRITICAL",
+   "description": "A security vulnerability has been detected in D-Link R18 1.20.B01. This issue affects the function is_session_valid of the file /bin/httpd of the component DHMAPI. The manipulation of the argument API-AUTH leads to stack-based buffer overflow. The attack may be initiated remotely. The exploit has been disclosed publicly and may be used.",
+   "references": [
+    {
+     "url": "https://github.com/jiangnandiyishenqin/D-link-R18A1",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138361",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1075852",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445164",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445164/cti",
+     "tags": []
+    },
+    {
+     "url": "https://www.dlink.com/",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138360",
+   "published": "2026-11-30T03:17:28.380",
+   "modified": "2026-11-30T03:17:28.540",
+   "score": 6.3,
+   "severity": "MEDIUM",
+   "description": "A weakness has been identified in itsourcecode Stock Management System 1.0. This vulnerability affects unknown code of the file /php_action/editCategories.php. Executing a manipulation of the argument editCategoriesName can lead to sql injection. The attack can be launched remotely. The exploit has been made available to the public and could be used for attacks.",
+   "references": [
+    {
+     "url": "https://github.com/wuyaxiao/submit/issues/1",
+     "tags": []
+    },
+    {
+     "url": "https://itsourcecode.com/",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138360",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1075851",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445163",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445163/cti",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138359",
+   "published": "2026-11-30T03:17:28.180",
+   "modified": "2026-11-30T03:17:28.330",
+   "score": 6.3,
+   "severity": "MEDIUM",
+   "description": "A security flaw has been discovered in itsourcecode Stock Management System 1.0. This affects an unknown part of the file /php_action/editBrand.php. Performing a manipulation of the argument editBrandName results in sql injection. The attack can be initiated remotely. The exploit has been released to the public and may be used for attacks.",
+   "references": [
+    {
+     "url": "https://github.com/wujunjing875-max/submit/issues/1",
+     "tags": []
+    },
+    {
+     "url": "https://itsourcecode.com/",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138359",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1075850",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445162",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445162/cti",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-120362",
+   "published": "2026-11-30T01:17:04.000",
+   "modified": "2026-11-30T03:17:28.053",
+   "score": null,
+   "severity": null,
+   "description": "Email::Address::XS versions before 1.06 for Perl allow injection of extra addresses when formatting a display name that contains \"=?\".\n\nThe formatter treats any display name or group name containing \"=?\" as an RFC 2047 encoded word and writes it without quoting or escaping. A name such as \"=? <admin@example.com>, x\" is emitted as address-list syntax.\n\nAn attacker who controls a display name passed to format_email_addresses or format can add recipients to the formatted address list.",
+   "references": [
+    {
+     "url": "https://metacpan.org/release/PALI/Email-Address-XS-1.06/changes",
+     "tags": []
+    },
+    {
+     "url": "https://metacpan.org/release/PALI/Email-Address-XS-1.06/diff/PALI/Email-Address-XS-1.05",
+     "tags": []
+    },
+    {
+     "url": "http://www.openwall.com/lists/oss-security/2026/11/30/2",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138358",
+   "published": "2026-11-30T02:17:49.133",
+   "modified": "2026-11-30T02:17:49.277",
+   "score": 9.9,
+   "severity": "CRITICAL",
+   "description": "A vulnerability was identified in D-Link DMS-3130 and DXS-3130 1.20.P006. Affected by this issue is the function http_import_nuclias_manager_profile of the file 464_Nuclias_Manager_Settings.lua of the component Nuclias Manager Profile Import. Such manipulation of the argument nuclias_manager_profile_src_file_name leads to os command injection. It is possible to launch the attack remotely. The exploit is publicly available and might be used.",
+   "references": [
+    {
+     "url": "https://github.com/jiangnandiyishenqin/D-link-DMS_DXS-3130",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138358",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1075833",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445161",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445161/cti",
+     "tags": []
+    },
+    {
+     "url": "https://www.dlink.com/",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138357",
+   "published": "2026-11-30T02:17:48.933",
+   "modified": "2026-11-30T02:17:49.087",
+   "score": 9.9,
+   "severity": "CRITICAL",
+   "description": "A vulnerability was determined in D-Link DMS-3130 and DXS-3130 1.20.P006. Affected by this vulnerability is an unknown functionality of the file 898_ssl_global.lua of the component SSL Certificate Import Endpoint. This manipulation of the argument file_name causes os command injection. It is possible to initiate the attack remotely. The exploit has been publicly disclosed and may be utilized.",
+   "references": [
+    {
+     "url": "https://github.com/jiangnandiyishenqin/D-link-DMS_DXS-3130",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138357",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1075832",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445160",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445160/cti",
+     "tags": []
+    },
+    {
+     "url": "https://www.dlink.com/",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138356",
+   "published": "2026-11-30T02:17:48.737",
+   "modified": "2026-11-30T02:17:48.887",
+   "score": 9.1,
+   "severity": "CRITICAL",
+   "description": "A vulnerability was found in D-Link DMS-3130 and DXS-3130 1.20.P006. Affected is an unknown function of the file application/webroot/lua/DataStore/369_copyfile.lua. The manipulation of the argument http_src_file results in os command injection. The attack may be performed from remote. The exploit has been made public and could be used.",
+   "references": [
+    {
+     "url": "https://github.com/jiangnandiyishenqin/D-link-DMS_DXS-3130",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138356",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1075827",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445159",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445159/cti",
+     "tags": []
+    },
+    {
+     "url": "https://www.dlink.com/",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-131924",
+   "published": "2026-11-30T02:17:48.567",
+   "modified": "2026-11-30T02:17:48.567",
+   "score": null,
+   "severity": null,
+   "description": "LiteSpeed Web Server (LSWS) before 6.3.7 build 10 allows a shared-hosting tenant to execute code under a specific unintended account, which might have important privileges. Specifically, it mishandles PHP script handler selection after a per-directory configuration file (.htaccess) is removed or renamed, letting a low-privileged tenant execute code as the server-level script handler account instead of their own.",
+   "references": [
+    {
+     "url": "https://docs.litespeedtech.com/lsws/changelog/#v6-3-7-build-10",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/kristupasp/CVE-2026-131924",
+     "tags": []
+    }
+   ],
+   "poc": [
+    {
+     "name": "kristupasp/CVE-2026-131924",
+     "url": "https://github.com/kristupasp/CVE-2026-131924",
+     "description": "Security advisory for CVE-2026-131924 affecting LiteSpeed Web Server.",
+     "stars": 0,
+     "updated": "2026-11-25T10:05:12Z"
+    }
+   ],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-96577",
+   "published": "2026-10-01T10:17:17.760",
+   "modified": "2026-11-30T01:17:05.050",
+   "score": 7.1,
+   "severity": "HIGH",
+   "description": "A flaw was found in oc-mirror. During mirroring operations, the embedded local cache registry binds to all network interfaces without authentication or encryption instead of restricting access to the local system. An unauthenticated attacker on an adjacent network can connect to the exposed service to push tampered container images, delete cached images, or access mirrored content.",
+   "references": [
+    {
+     "url": "https://access.redhat.com/errata/RHSA-2026:74380",
+     "tags": []
+    },
+    {
+     "url": "https://access.redhat.com/errata/RHSA-2026:74383",
+     "tags": []
+    },
+    {
+     "url": "https://access.redhat.com/errata/RHSA-2026:74429",
+     "tags": []
+    },
+    {
+     "url": "https://access.redhat.com/errata/RHSA-2026:74434",
+     "tags": []
+    },
+    {
+     "url": "https://access.redhat.com/errata/RHSA-2026:79039",
+     "tags": []
+    },
+    {
+     "url": "https://access.redhat.com/security/cve/CVE-2026-96577",
+     "tags": []
+    },
+    {
+     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2523077",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-40558",
+   "published": "2026-11-29T23:17:02.033",
+   "modified": "2026-11-30T01:17:04.910",
+   "score": null,
+   "severity": null,
+   "description": "Net::FTP versions before 3.17 for Perl connect the passive data channel to the address named in the server's PASV reply.\n\nThe pasv method uses the IP address from the server's 227 reply for the data connection and never compares it with the control connection's peer.\n\nA malicious FTP server can make the client open TCP connections to arbitrary hosts and ports, including internal addresses reachable only from the client.",
+   "references": [
+    {
+     "url": "https://github.com/steve-m-hay/perl-libnet/commit/4e5ce1cfa901a9bc2aad2b635b5434154983ff12.patch",
+     "tags": []
+    },
+    {
+     "url": "https://metacpan.org/release/SHAY/libnet-3.17/changes",
+     "tags": []
+    },
+    {
+     "url": "http://www.openwall.com/lists/oss-security/2026/11/29/7",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138355",
+   "published": "2026-11-30T01:17:04.677",
+   "modified": "2026-11-30T01:17:04.847",
+   "score": 10.0,
+   "severity": "CRITICAL",
+   "description": "A vulnerability has been found in D-Link R95 1.04B04Beta. This impacts the function SetTriggerPPPoEValidate of the file /bin/ssi of the component DHMAPI SOAP Handler. The manipulation of the argument Username leads to os command injection. The attack is possible to be carried out remotely. The exploit has been disclosed to the public and may be used.",
+   "references": [
+    {
+     "url": "https://github.com/jiangnandiyishenqin/D-link-R95A1",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138355",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1074377",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445158",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445158/cti",
+     "tags": []
+    },
+    {
+     "url": "https://www.dlink.com/",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138354",
+   "published": "2026-11-30T01:17:04.463",
+   "modified": "2026-11-30T01:17:04.620",
+   "score": 9.9,
+   "severity": "CRITICAL",
+   "description": "A flaw has been found in Tenda AC6 15.03.05.19. This affects the function GetValue in the library libCfm.so of the file /bin/httpd of the component Configuration Management. Executing a manipulation of the argument Value as part of String can lead to stack-based buffer overflow. The attack can be executed remotely. The exploit has been published and may be used.",
+   "references": [
+    {
+     "url": "https://gist.github.com/aaaakkun/a93cfdcfd1fd89d980a0fe907a49a5ce",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138354",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1069923",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445157",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445157/cti",
+     "tags": []
+    },
+    {
+     "url": "https://www.tenda.com.cn/",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138337",
+   "published": "2026-11-30T01:17:04.257",
+   "modified": "2026-11-30T01:17:04.413",
+   "score": 4.3,
+   "severity": "MEDIUM",
+   "description": "A vulnerability was found in jarun buku up to 5.1. Affected by this issue is the function BookmarkModelView of the file bukuserver/views.py. Performing a manipulation results in cross-site request forgery. It is possible to initiate the attack remotely. A maintainer disputed the CSRF report, arguing the app \"effectively delegates its security to the hosting server\" and that a missing CSRF check on the reorder operation is \"not much of an issue\" in that context. The issue was closed without a fix.",
+   "references": [
+    {
+     "url": "https://github.com/jarun/buku/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/jarun/buku/issues/912",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138337",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1078365",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445150",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445150/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-130488",
+   "published": "2026-11-29T22:18:15.110",
+   "modified": "2026-11-30T01:17:04.127",
+   "score": null,
+   "severity": null,
+   "description": "PAGI::FastAPI versions from 1.0.0 before 1.4.0 for Perl serve requests without registered authentication or CSRF middleware in applications built with to_app.\n\nadd_middleware keeps middleware objects in a separate stack. These include PAGI::Middleware classes such as Auth::Basic, and the CSRF middleware that enable_csrf installs. to_app, the entry point the documentation deploys with, never applies that stack, and nothing warns that the middleware does not run. Middleware registered as a code reference is unaffected.\n\nA remote attacker can call protected routes without credentials and forge cross-site state-changing requests.",
+   "references": [
+    {
+     "url": "https://metacpan.org/release/MANWAR/PAGI-FastAPI-v1.4.0/changes",
+     "tags": []
+    },
+    {
+     "url": "http://www.openwall.com/lists/oss-security/2026/11/29/5",
+     "tags": []
+    }
+   ],
+   "poc": [],
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-120361",
+   "published": "2026-11-30T01:17:03.823",
+   "modified": "2026-11-30T01:17:03.823",
+   "score": null,
+   "severity": null,
+   "description": "FindBin::Bin versions from 4.0.1 before 5.4.0 for Perl execute code from the script's directory name via a string eval.\n\nThe module defines Bin by interpolating the script's directory, or the current directory for perl -e, into a single-quoted literal inside a string eval, without escaping. A single quote in any directory name ends the literal and the rest of the name is compiled as Perl code. FindBin::Bin is installed only on Perl 5.40 and later, and FindBin::libs loads it.\n\nAn attacker who can name a directory can run code as any user who runs a script inside it.",
+   "references": [
+    {
+     "url": "https://metacpan.org/release/LEMBARK/FindBin-libs-v5.4.0/changes",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-120359",
+   "published": "2026-11-30T01:17:03.670",
+   "modified": "2026-11-30T01:17:03.670",
+   "score": null,
+   "severity": null,
+   "description": "FindBin::libs versions from 4.1.0 before 5.4.0 for Perl add the current directory to LD_LIBRARY_PATH with the ld_lib option.\n\nWhen LD_LIBRARY_PATH is unset, ld_lib sets it to the directories found followed by a trailing colon. The dynamic linker reads the empty element after it as the current directory. The option exists only in the module installed on Perl 5.40 and later.\n\nA local attacker who can write to the working directory of a program the script runs can plant a shared library that runs as the script's user.",
+   "references": [
+    {
+     "url": "https://gitlab.com/lembark/findbin-libs/-/commit/9cf0a05e97f56899f125d53b9a5e87ea265c9179.patch",
+     "tags": []
+    },
+    {
+     "url": "https://metacpan.org/release/LEMBARK/FindBin-libs-v5.4.0/changes",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-110744",
+   "published": "2026-10-21T18:17:23.350",
+   "modified": "2026-11-30T01:17:03.470",
+   "score": 7.2,
+   "severity": "HIGH",
+   "description": "A flaw was found in multicluster-global-hub-operator-bundle. The operator is configured with overly broad role-based access control (RBAC) permissions that grant cluster-wide impersonation of arbitrary users, groups, and service accounts without restriction. An attacker who compromises the operator or obtains its service account credentials can exploit this flaw to achieve privilege escalation, gaining full administrative control over the cluster.",
+   "references": [
+    {
+     "url": "https://access.redhat.com/security/cve/CVE-2026-110744",
+     "tags": []
+    },
+    {
+     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2523007",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138546",
+   "published": "2026-11-30T00:18:00.600",
+   "modified": "2026-11-30T00:18:00.600",
+   "score": null,
+   "severity": null,
+   "description": "In NTFS-3G before 2026.11.23, a heap-based buffer over-read exists in ntfs_ea_check_wsldev() in libntfs-3g/ea.c. A crafted $EA attribute could make the functionality of looking for a $LXDEV record mishandle a memcpy and make 8 out-of-bounds bytes readable in user space.",
+   "references": [
+    {
+     "url": "https://github.com/tuxera/ntfs-3g/commit/215f90547bc7cabb1e5af93c11a3c643c73d5fcc",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/tuxera/ntfs-3g/security/advisories/GHSA-4h27-wqgh-vc5m",
+     "tags": []
+    },
+    {
+     "url": "https://www.openwall.com/lists/oss-security/2026/11/27/12",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138336",
+   "published": "2026-11-30T00:18:00.397",
+   "modified": "2026-11-30T00:18:00.553",
+   "score": 6.5,
+   "severity": "MEDIUM",
+   "description": "A vulnerability has been found in xxyopen/201206030 novel up to 3.5.0. Affected by this vulnerability is the function uploadImage of the file src/main/java/io/github/xxyopen/novel/service/impl/ResourceServiceImpl.java of the component Image Upload. Such manipulation leads to missing authentication. The attack may be performed from remote. The exploit has been disclosed to the public and may be used. The name of the patch is 119319c2101b6d157e39c0a13602a51356316145. It is advisable to implement a patch to correct this issue.",
+   "references": [
+    {
+     "url": "https://github.com/201206030/novel/commit/119319c2101b6d157e39c0a13602a51356316145",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/201206030/novel/pull/58",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138336",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1078364",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445149",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445149/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138335",
+   "published": "2026-11-30T00:18:00.197",
+   "modified": "2026-11-30T00:18:00.350",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "A flaw has been found in cshum imagor up to 1.9.12. Affected is the function Path of the file storage/filestorage/filestorage.go. This manipulation causes path traversal. The attack is possible to be carried out remotely. Upgrading to version 1.9.13 is able to address this issue. Patch name: ee774fc7cab381b21f75055686489046741fa3a7. The affected component should be upgraded.",
+   "references": [
+    {
+     "url": "https://github.com/cshum/imagor/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/cshum/imagor/commit/ee774fc7cab381b21f75055686489046741fa3a7",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/cshum/imagor/issues/857",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/cshum/imagor/pull/858",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/cshum/imagor/releases/tag/v1.9.13",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138335",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1078351",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445148",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445148/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138334",
+   "published": "2026-11-30T00:17:59.993",
+   "modified": "2026-11-30T00:18:00.150",
+   "score": 5.4,
+   "severity": "MEDIUM",
+   "description": "A vulnerability was detected in zellij-org zellij up to 0.45.1. This impacts the function delete_dead_session/delete_dead_session_and_reply of the file zellij-server/src/plugins/zellij_exports.rs of the component WASM Plugin Host. The manipulation of the argument session_name results in path traversal. The attack can be executed remotely. The exploit is now public and may be used. Upgrading to version 0.46.0 will fix this issue. The patch is identified as a655b438ac495eb5d14bcbfd48874f3b1deae1a8. You should upgrade the affected component.",
+   "references": [
+    {
+     "url": "https://github.com/zellij-org/zellij/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/zellij-org/zellij/commit/a655b438ac495eb5d14bcbfd48874f3b1deae1a8",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/zellij-org/zellij/issues/5724",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/zellij-org/zellij/pull/5725",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/zellij-org/zellij/releases/tag/v0.46.0",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138334",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1078347",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445147",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445147/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138333",
+   "published": "2026-11-30T00:17:59.790",
+   "modified": "2026-11-30T00:17:59.940",
+   "score": 6.3,
+   "severity": "MEDIUM",
+   "description": "A security vulnerability has been detected in dailydotdev daily up to d8fc89d978eb4a454992349adafa283700c52e31. This affects the function render of the file statusline/statusline.mjs of the component Statusline Handler. The manipulation leads to improper neutralization of escape, meta, or control sequences. Remote exploitation of the attack is possible. This product follows a rolling release approach for continuous delivery, so version details for affected or updated releases are not provided. The identifier of the patch is 5ec8dbe53359f5e322006d251a0cef280ccd3017. It is suggested to install a patch to address this issue.",
+   "references": [
+    {
+     "url": "https://github.com/dailydotdev/daily/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/dailydotdev/daily/commit/5ec8dbe53359f5e322006d251a0cef280ccd3017",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/dailydotdev/daily/issues/2158",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/dailydotdev/daily/pull/2159",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138333",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1078338",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445146",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445146/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-135843",
+   "published": "2026-11-30T00:17:59.663",
+   "modified": "2026-11-30T00:17:59.663",
+   "score": null,
+   "severity": null,
+   "description": "Net::Server::PSGI versions through 2.018 for Perl allow a client that stops reading a response to hold a server process indefinitely, as the timeout_idle alarm cannot end a blocked write.\n\nprocess_request bounds each request with an alarm whose handler dies, and print_psgi_body writes the response to the blocking client socket. When the alarm interrupts a write that has already sent part of its buffer, perl's I/O layer returns the partial count without running the handler and blocks again on the rest, so the handler runs only once the write ends.\n\nA remote attacker who requests a response larger than the socket buffers and then stops reading holds one server process per connection. Enough such connections to reach max_servers stop the server from answering new requests.",
+   "references": [
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server/PSGI.pm",
+     "tags": []
+    },
+    {
+     "url": "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-135843-r1.patch",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-132784",
+   "published": "2026-11-30T00:17:59.480",
+   "modified": "2026-11-30T00:17:59.480",
+   "score": null,
+   "severity": null,
+   "description": "Improper Certificate Validation (CWE-295) and Improper Authentication (CWE-287) in server TLS session resumption (ServerSessionContext and NativeSsl) in Google Conscrypt versions prior to 2.10.0 (Maven packages org.conscrypt:conscrypt-openjdk-uber, org.conscrypt:conscrypt-openjdk, and org.conscrypt:conscrypt-android) allow a remote client to bypass per-connection client certificate trust verification or mTLS client-authentication requirements via TLS 1.2 session resumption (session IDs or session tickets) or TLS 1.3 session tickets when a server shares a single SSLContext across SSLEngine or SSLSocket connections with distinct trust policies. Previously, all server connections created from the same SSLContext inherited a single static session ID context, permitting BoringSSL to resume sessions across connections with different SNI hostnames, client-authentication modes (NONE, WANT, NEED), or endpoint identification algorithms without re-invoking TrustManager verification. Conscrypt 2.10.0 resolves this by binding a SHA-256 digest of the connection's canonicalized SNI hostname, enforced client-authentication mode, and endpoint identification algorithm via SSL_set_session_id_context; servers whose client trust policy varies on other attributes (such as port, source IP, or ALPN) must use separate SSLContext instances.",
+   "references": [
+    {
+     "url": "https://github.com/google/conscrypt/releases/tag/2.10.0",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/google/conscrypt/security/advisories/GHSA-h3wp-2gww-26c4",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-124306",
+   "published": "2026-11-30T00:17:59.357",
+   "modified": "2026-11-30T00:17:59.357",
+   "score": null,
+   "severity": null,
+   "description": "Net::Server::HTTP versions through 2.018 for Perl allow a remote client to reach an app handler that a reverse proxy blocks, via dot segments that app dispatch does not remove.\n\nThe app setting maps path prefixes to CGI scripts or code references. Dispatch matches each prefix against the request path as received, without removing \".\" and \"..\" segments, so GET /admin/../pub runs the handler configured for /admin.\n\nWhere a reverse proxy enforces access rules on the normalised path and forwards the original request path, a remote client can run a handler the proxy was meant to block.",
+   "references": [
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server/HTTP.pm",
+     "tags": []
+    },
+    {
+     "url": "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124306-r1.patch",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-124305",
+   "published": "2026-11-30T00:17:59.243",
+   "modified": "2026-11-30T00:17:59.243",
+   "score": null,
+   "severity": null,
+   "description": "Net::Server::PreFork versions through 2.018 for Perl let local users stop the server accepting connections by locking a lock_file that other users can read.\n\nWith lock_file set, each PreFork and PreForkSimple child opens the file for writing with default permissions, mode 0666 less the umask, which is usually readable by other users. Outside Windows the children serialize accept with an exclusive flock on that file, and flock needs only a read-only handle.\n\nA local user who can open the file and hold the lock keeps every child from accepting connections for as long as they hold it. A server without lock_file uses a temporary lock file with mode 0600 and is not affected.",
+   "references": [
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server/PreFork.pm",
+     "tags": []
+    },
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server/PreForkSimple.pm",
+     "tags": []
+    },
+    {
+     "url": "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124305-r1.patch",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-124304",
+   "published": "2026-11-30T00:17:59.130",
+   "modified": "2026-11-30T00:17:59.130",
+   "score": null,
+   "severity": null,
+   "description": "Net::Server::Proto::SSLEAY versions through 2.018 for Perl allow a remote client to hold a server process at full CPU by disconnecting, via a getline that returns an empty string instead of undef at end of stream.\n\ngetline ignores the failure status of the underlying read, so once the peer has closed the connection every call returns a defined empty string. STDIN is tied to the client, so a handler that reads with while (<STDIN>), as the default process_request does, never sees end of file and loops without blocking. The default handler re-arms its 30-second alarm on every pass, so the alarm never fires.\n\nA client that completes a TLS handshake and disconnects keeps one server process busy indefinitely, and repeating this takes every process.",
+   "references": [
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server/Proto/SSLEAY.pm",
+     "tags": []
+    },
+    {
+     "url": "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124304-r1.patch",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-124303",
+   "published": "2026-11-30T00:17:59.020",
+   "modified": "2026-11-30T00:17:59.020",
+   "score": null,
+   "severity": null,
+   "description": "Net::Server::Proto::SSLEAY versions through 2.018 for Perl allow a remote client to kill the server process by ending a connection without a clean TLS session, via stale OpenSSL errors that close treats as fatal.\n\nRead and write failures are classified with Net::SSLeay::get_error, which leaves the OpenSSL error queue as it is. When the connection is closed after the request, close dies if the queue holds any error, and the exception ends the process. A handshake that fails during post_accept dies the same way. Connections rejected by the allow and deny rules are closed through the same path.\n\nA remote client that sends plaintext or a malformed handshake, or with OpenSSL 3 simply connects and closes, kills the PreFork worker handling it or stops a Single server.",
+   "references": [
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server/Proto/SSLEAY.pm",
+     "tags": []
+    },
+    {
+     "url": "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124303-r1.patch",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-124302",
+   "published": "2026-11-30T00:17:58.907",
+   "modified": "2026-11-30T00:17:58.907",
+   "score": null,
+   "severity": null,
+   "description": "Net::Server::Proto::SSLEAY versions through 2.018 for Perl free the TLS session twice when a client socket is closed a second time, as a PSGI streaming response does.\n\nclose frees the session handle stored on the client socket but leaves the stale pointer in place, so a second close shuts down and frees it again. Net::Server::PSGI hands the client socket to the application as the streaming writer. Closing the writer, as the PSGI specification asks, is the first close, and the server closes the client again after the request.\n\nA remote client that requests a streaming endpoint of a PSGI server on proto ssleay corrupts the heap of the server process, which then crashes. A Single server stops.",
+   "references": [
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server/PSGI.pm",
+     "tags": []
+    },
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server/Proto/SSLEAY.pm",
+     "tags": []
+    },
+    {
+     "url": "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124302-r1.patch",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-124301",
+   "published": "2026-11-30T00:17:58.793",
+   "modified": "2026-11-30T00:17:58.793",
+   "score": null,
+   "severity": null,
+   "description": "Net::Server::HTTP versions through 2.018 for Perl allow process exhaustion via a forked child that returns to the accept loop when a trusted script dies in exec_trusted_perl.\n\nexec_trusted_perl forks and the child loads the script with require. When the script dies before any header is sent, the child re-throws the error instead of exiting. The error unwinds into the request handler the child inherited from the worker, which sends a 500 response and returns to the accept loop. The child is now an extra worker that the server never forked, counts or signals, and it keeps running after the server is stopped.\n\nUnder the PreFork and Single server types, every request the script rejects with die adds one such process, past max_servers. Each extra worker inherits the failed require, so it fails later requests for that script and spawns another.",
+   "references": [
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server/HTTP.pm",
+     "tags": []
+    },
+    {
+     "url": "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124301-r1.patch",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-124300",
+   "published": "2026-11-30T00:17:58.680",
+   "modified": "2026-11-30T00:17:58.680",
+   "score": null,
+   "severity": null,
+   "description": "Net::Server::Thread versions through 2.018 for Perl terminate the whole server when a request timeout alarm fires in a handler thread.\n\nNet::Server::HTTP and Net::Server::PSGI time each request with alarm() and a local ALRM handler. Under the Thread server type that code runs in a handler thread, but the alarm is process-wide and the main thread installs no ALRM handler, so SIGALRM ends the server process.\n\nA remote client that connects and sends an incomplete request, or nothing, stops the server once the header timeout expires.",
+   "references": [
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server/HTTP.pm",
+     "tags": []
+    },
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server/PSGI.pm",
+     "tags": []
+    },
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server/Thread.pm",
+     "tags": []
+    },
+    {
+     "url": "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124300-r1.patch",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-124299",
+   "published": "2026-11-30T00:17:58.563",
+   "modified": "2026-11-30T00:17:58.563",
+   "score": null,
+   "severity": null,
+   "description": "Net::Server versions through 2.018 for Perl allow file access outside the chroot jail via relative paths when post_bind calls chroot without chdir.\n\nThe working directory stays wherever the server was started, outside the new root. Relative paths, and paths climbing from it with .., resolve against the real filesystem.\n\nA request handler that opens a request-influenced relative path can read or write files outside the jail with the run-as user's permissions, which the chroot option exists to prevent.",
+   "references": [
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server.pm",
+     "tags": []
+    },
+    {
+     "url": "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124299-r1.patch",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-124298",
+   "published": "2026-11-30T00:17:58.447",
+   "modified": "2026-11-30T00:17:58.447",
+   "score": null,
+   "severity": null,
+   "description": "Net::Server versions through 2.018 for Perl keep root's group privileges after the privilege drop when user is set without group.\n\nWhen group is not set, post_bind defaults it to the current group list. In a server started as root that list is root's own, so the gid change is skipped and only the uid changes. The real, effective and saved gid stay 0, and the supplementary groups of the starting process are kept. The documentation says group defaults to nobody.\n\nCode running in the server after the drop, such as a compromised request handler, keeps access to files open to group 0 and to root's supplementary groups.",
+   "references": [
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server.pm",
+     "tags": []
+    },
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server.pod",
+     "tags": []
+    },
+    {
+     "url": "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124298-r1.patch",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-124297",
+   "published": "2026-11-30T00:17:58.337",
+   "modified": "2026-11-30T00:17:58.337",
+   "score": null,
+   "severity": null,
+   "description": "Net::Server::Proto::SSLEAY versions through 2.018 for Perl skip client certificate verification by silently ignoring the verify mode, CA and cipher list options.\n\nSSL_verify_mode, SSL_ca_file, SSL_ca_path and SSL_cipher_list are accepted as configuration and stored on the socket, but bind_SSL applies only the key and certificate files to the TLS context. Nothing warns that the other options have no effect. Net::Server::Proto::SSL honours the same option names.\n\nA server configured to require client certificates completes the handshake with any client and serves it without one. A restricted cipher list falls back to the OpenSSL default.",
+   "references": [
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server/Proto/SSLEAY.pm",
+     "tags": []
+    },
+    {
+     "url": "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124297-r1.patch",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-124296",
+   "published": "2026-11-30T00:17:58.223",
+   "modified": "2026-11-30T00:17:58.223",
+   "score": null,
+   "severity": null,
+   "description": "Net::Server::HTTP versions through 2.018 for Perl allow a single request to abort a worker with out-of-memory via the client's Content-Length used as a read size in exec_cgi.\n\nexec_cgi forwards the request body to the CGI script with read() calls sized by the Content-Length header. Perl grows the buffer to that size before reading, so a request declaring a huge length aborts the worker with an out-of-memory error that no eval can catch.\n\nThe same loop never treats a 0 return from read() as end of input. When the client closes its side before sending the declared body, the remaining length stays unchanged and the loop spins at full CPU until the request times out.\n\nAny server that dispatches requests to a CGI script, including an app target given as an executable, is affected.",
+   "references": [
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server/HTTP.pm",
+     "tags": []
+    },
+    {
+     "url": "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124296-r1.patch",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-124295",
+   "published": "2026-11-30T00:17:58.110",
+   "modified": "2026-11-30T00:17:58.110",
+   "score": null,
+   "severity": null,
+   "description": "Net::Server::PSGI versions through 2.018 for Perl allow one malformed request to kill a worker or stop a single-process server, as process_request re-throws the error after sending a 500 response.\n\nWhen header parsing or the application dies, process_request sends the 500 response and then dies with the same error. Nothing above it catches the error without re-throwing it: a PreFork child exits, and the Single server type, whose accept loop has no eval, ends the server.\n\nA remote attacker can kill one worker per request under PreFork, the default server type, for example with an unknown method such as FOO, and can stop a Single server outright.",
+   "references": [
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server/PSGI.pm",
+     "tags": []
+    },
+    {
+     "url": "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124295-r1.patch",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-124294",
+   "published": "2026-11-30T00:17:58.000",
+   "modified": "2026-11-30T00:17:58.000",
+   "score": null,
+   "severity": null,
+   "description": "Net::Server versions through 2.018 for Perl admit unlisted clients when an allow rule contains top-level alternation, as allow_deny anchors only the first and last branch.\n\nEach allow and deny rule is matched against the peer address, and against the peer hostname under reverse_lookups, as /^$_$/. In a rule with an ungrouped |, the ^ binds to the first branch and the $ to the last, so the rule 10\\.0\\.0\\.1|10\\.0\\.0\\.2 matches any address that starts with 10.0.0.1 or ends with 10.0.0.2.\n\nA remote client at an address the operator never listed, such as 10.0.0.15 or 110.0.0.2, passes the allow check. Under double  reverse_lookups, a hostname rule of the same shape also admits a PTR name such as a.example.attacker.test.",
+   "references": [
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server.pm",
+     "tags": []
+    },
+    {
+     "url": "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124294-r1.patch",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-124293",
+   "published": "2026-11-30T00:17:57.887",
+   "modified": "2026-11-30T00:17:57.887",
+   "score": null,
+   "severity": null,
+   "description": "Net::Server::Thread versions through 2.018 for Perl start a handler thread for every connection regardless of max_servers and exit when thread creation fails.\n\nThe accept loop waits while threads->list() exceeds max_servers, but each handler thread is detached as soon as it is created, and threads->list() does not count detached threads. The count stays near zero, so the limit never applies. When thread creation fails, the loop calls detach on an undefined value and dies.\n\nA remote client that holds connections open makes the server clone a Perl interpreter for each one until memory or thread limits are reached, and the server process then exits.",
+   "references": [
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server/Thread.pm",
+     "tags": []
+    },
+    {
+     "url": "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124293-r1.patch",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-124292",
+   "published": "2026-11-30T00:17:57.770",
+   "modified": "2026-11-30T00:17:57.770",
+   "score": null,
+   "severity": null,
+   "description": "Net::Server versions through 2.018 for Perl allow the run-as account to take ownership of any file via a symlink at the log or pid file path, which is opened and chowned as root at startup.\n\nA server started as root with a user to drop to opens log_file, pid_file and, in Net::Server::HTTP, access_log_file before the drop, then chowns each path to the run-as user. Both the open and the chown follow a symlink. Root creates a missing target, or opens an existing one for the log files, and the chown hands it to the run-as account.\n\nAn account that can write to the directory holding these files, typically the run-as account itself, gains ownership of any file it links to at the next start as root.",
+   "references": [
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server.pm",
+     "tags": []
+    },
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server/Daemonize.pm",
+     "tags": []
+    },
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server/HTTP.pm",
+     "tags": []
+    },
+    {
+     "url": "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124292-r1.patch",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-124291",
+   "published": "2026-11-30T00:17:57.647",
+   "modified": "2026-11-30T00:17:57.647",
+   "score": null,
+   "severity": null,
+   "description": "Net::Server::Proto::SSL versions through 2.018 for Perl allow clients to hold server processes indefinitely via a TLS handshake that has no timeout and runs before allow/deny checks.\n\nThe handshake runs in post_accept, before the client address is read and the allow/deny rules are applied. The listening socket is created without a timeout, so the handshake blocks until the client speaks. A failed handshake dies, and nothing in the server loop catches it without re-throwing it.\n\nA remote client, including one the allow/deny rules reject, can hold a server process with an idle connection, so enough idle connections stop the server from answering. A client that sends plaintext ends a PreFork child process, or stops a Single server.",
+   "references": [
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server.pm",
+     "tags": []
+    },
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server/Proto/SSL.pm",
+     "tags": []
+    },
+    {
+     "url": "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124291-r1.patch",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-124290",
+   "published": "2026-11-30T00:17:57.517",
+   "modified": "2026-11-30T00:17:57.517",
+   "score": null,
+   "severity": null,
+   "description": "Net::Server versions through 2.018 for Perl allow CPU exhaustion via a read_until loop that keeps reading after the client disconnects.\n\nread_until reads one byte per iteration and leaves the loop only once it has the requested number of bytes or a match for the end pattern. Nothing checks the return value of read(), so once the peer has closed the connection every read returns 0 and the loop spins at full CPU. The TCP, UNIX and SSL protocol classes and Net::Server::INET share this loop. The SSLEAY protocol class is not affected.\n\nNet::Server::HTTP reads every request header through read_until, so a client that connects and closes before ending its headers holds a worker at full CPU until timeout_header (15 seconds by default) fires. A stream of such short-lived connections keeps every worker busy. Other callers of read_until without their own timeout spin indefinitely.",
+   "references": [
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server/HTTP.pm",
+     "tags": []
+    },
+    {
+     "url": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server/Proto/TCP.pm",
+     "tags": []
+    },
+    {
+     "url": "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124290-r1.patch",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138445",
+   "published": "2026-11-29T23:17:01.870",
+   "modified": "2026-11-29T23:17:01.870",
+   "score": 9.9,
+   "severity": "CRITICAL",
+   "description": "Umami through 3.5.0 contains an sql injection vulnerability that allows share token holders or authenticated users to inject SQL by supplying a crafted prefix field in Reports API object filters. Attackers can send crafted filters to /api/reports/ endpoints, which getFilterQuery concatenates unquoted into Postgres WHERE clauses, to read or modify data beyond the requested website.",
+   "references": [
+    {
+     "url": "https://github.com/umami-software/umami",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/umami-software/umami/blob/d3c62a805beda8643cb468924dda38617fb4c286/src/lib/params.ts#L84-L91",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/umami-software/umami/blob/d3c62a805beda8643cb468924dda38617fb4c286/src/lib/prisma.ts#L194",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/umami-software/umami/commit/98937e71bd776a44c58190051a58cdac811a5daf",
+     "tags": []
+    },
+    {
+     "url": "https://www.vulncheck.com/advisories/umami-through-3.5.0-sql-injection-via-reports-api-filter-prefix",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138444",
+   "published": "2026-11-29T23:17:01.717",
+   "modified": "2026-11-29T23:17:01.717",
+   "score": 7.8,
+   "severity": "HIGH",
+   "description": "CHGNet through 0.4.2 contains an insecure deserialization vulnerability that allows attackers to execute code because CHGNet.from_file() calls torch.load() with weights_only=False. Attackers can supply a crafted .pth.tar model file containing a pickle __reduce__ gadget to execute code with the privileges of the user loading it.",
+   "references": [
+    {
+     "url": "https://github.com/CederGroupHub/chgnet",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/CederGroupHub/chgnet/blob/8d04abc467630b30cd8349c2fe12eeab10f62171/chgnet/model/model.py#L686",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/CederGroupHub/chgnet/commit/5403c44c6c1ac053010252988da77dc14e7c811c",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/CederGroupHub/chgnet/issues/258",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/CederGroupHub/chgnet/pull/259",
+     "tags": []
+    },
+    {
+     "url": "https://www.vulncheck.com/advisories/chgnet-through-0.4.2-insecure-deserialization-rce-via-chgnet-from-file-torch-load",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138443",
+   "published": "2026-11-29T23:17:01.557",
+   "modified": "2026-11-29T23:17:01.557",
+   "score": 3.1,
+   "severity": "LOW",
+   "description": "uvwt agentdock through 1.2.0 contains a missing authentication vulnerability in the GET /context endpoint that allows attackers to read the capability index without Host or Origin validation. Attackers can use DNS rebinding against default tokenless loopback setups or reach exposed tunnels to disclose filesystem paths, plugin inventory, and memory metadata.",
+   "references": [
+    {
+     "url": "https://github.com/uvwt/agentdock",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/uvwt/agentdock/blob/767b09dfbec7b22d89e1ac7727cb3f1799fbe082/internal/httpx/mcp_endpoint.go#L20-L43",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/uvwt/agentdock/issues/271",
+     "tags": []
+    },
+    {
+     "url": "https://www.vulncheck.com/advisories/uvwt-agentdock-through-1.2.0-missing-authentication-via-context-endpoint",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138332",
+   "published": "2026-11-29T23:17:01.340",
+   "modified": "2026-11-29T23:17:01.503",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "A weakness has been identified in xlang-ai OpenAgents up to ff2e46440699af1324eb25655b622c4a131265bb. The impacted element is the function run_program_local of the file real_agents/data_agent/evaluation/python_evaluator.py of the component Data Agent. Executing a manipulation can lead to code injection. The attack may be launched remotely. This product operates on a rolling release basis, ensuring continuous delivery. Consequently, there are no version details for either affected or updated releases. This patch is called ff2e46440699af1324eb25655b622c4a131265bb. Applying a patch is advised to resolve this issue. The pull request to fix this issue awaits acceptance.",
+   "references": [
+    {
+     "url": "https://github.com/xlang-ai/OpenAgents/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/xlang-ai/OpenAgents/issues/164",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/xlang-ai/OpenAgents/pull/167",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138332",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1078337",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445145",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445145/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138331",
+   "published": "2026-11-29T23:17:01.123",
+   "modified": "2026-11-29T23:17:01.293",
+   "score": 7.3,
+   "severity": "HIGH",
+   "description": "A security flaw has been discovered in GopeedLab Gopeed up to 2.0.0-beta.3. The affected element is the function DoProxy of the file pkg/rest/api.go of the component Web Proxy Endpoint. Performing a manipulation of the argument X-Target-Uri results in server-side request forgery. The attack may be initiated remotely. Upgrading to version 2.0.0-beta.4 is sufficient to fix this issue. The patch is named 4214765d3966e72e1315b8d78eca23d47fe36a27. It is recommended to upgrade the affected component.",
+   "references": [
+    {
+     "url": "https://github.com/GopeedLab/gopeed/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/GopeedLab/gopeed/commit/4214765d3966e72e1315b8d78eca23d47fe36a27",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/GopeedLab/gopeed/issues/1589",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/GopeedLab/gopeed/pull/1596",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/GopeedLab/gopeed/releases/tag/v2.0.0-beta.4",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138331",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1078334",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445144",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445144/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138330",
+   "published": "2026-11-29T23:17:00.920",
+   "modified": "2026-11-29T23:17:01.073",
+   "score": 5.3,
+   "severity": "MEDIUM",
+   "description": "A vulnerability was identified in Anil-matcha open-duet up to 0.8.1. Impacted is the function classify_bash_command of the file backend/app/services/github_classifier.py of the component Git Risk Classifier. Such manipulation leads to improper input validation. Local access is required to approach this attack. The exploit is publicly available and might be used. Upgrading to version 0.8.2 is recommended to address this issue. The name of the patch is de582316ae62fee59bbf523718b33b698b1799fd. Upgrading the affected component is recommended.",
+   "references": [
+    {
+     "url": "https://github.com/Anil-matcha/open-duet/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/Anil-matcha/open-duet/issues/157",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/Anil-matcha/suparagent/commit/de582316ae62fee59bbf523718b33b698b1799fd",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/Anil-matcha/suparagent/pull/196",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/Anil-matcha/suparagent/releases/tag/v0.8.2",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138330",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1078333",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445143",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445143/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138329",
+   "published": "2026-11-29T23:17:00.720",
+   "modified": "2026-11-29T23:17:00.873",
+   "score": 5.4,
+   "severity": "MEDIUM",
+   "description": "A vulnerability was determined in jackwener OpenCLI up to 1.8.8. This issue affects the function installSinglePlugin/installLocalPlugin/installMonorepo/uninstallPlugin of the file src/plugin.ts of the component Plugin Handler. This manipulation of the argument Name causes path traversal. The attack can be initiated remotely. Upgrading to version 2.0.0 is capable of addressing this issue. Patch name: 3653906d3ee882f7ce08bcb1dc51774c202efc5f. It is suggested to upgrade the affected component.",
+   "references": [
+    {
+     "url": "https://github.com/jackwener/OpenCLI/",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/jackwener/OpenCLI/commit/3653906d3ee882f7ce08bcb1dc51774c202efc5f",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/jackwener/OpenCLI/issues/2582",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/jackwener/OpenCLI/pull/2649",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/jackwener/OpenCLI/releases/tag/v2.0.0",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/cve/CVE-2026-138329",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/submit/1078332",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445142",
+     "tags": []
+    },
+    {
+     "url": "https://vuldb.com/vuln/445142/cti",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138259",
+   "published": "2026-11-29T23:17:00.597",
+   "modified": "2026-11-29T23:17:00.597",
+   "score": null,
+   "severity": null,
+   "description": "HTTP::Message::Signature versions from 0.1.0 before 0.1.1 for Perl decompress a downloaded signatures directory without a size limit.\n\nThe directory is fetched from the host named in the request's Signature-Agent header and decoded according to the response's Content-Encoding, with no limit on the decoded size.\n\nA remote client can name a server that returns a small compressed response which expands to exhaust the verifier's memory.",
+   "references": [
+    {
+     "url": "https://github.com/robrwo/perl-HTTP-Message-Signature/commit/7f04a8b182dc3677b5e878dd1331e82151a8be77.patch",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/robrwo/perl-HTTP-Message-Signature/commit/9218ac9fd60224301501eae4aebb4ffa3f9e7112.patch",
+     "tags": []
+    },
+    {
+     "url": "https://metacpan.org/release/RRWO/HTTP-Message-Signature-v0.1.1/changes",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138258",
+   "published": "2026-11-29T23:17:00.477",
+   "modified": "2026-11-29T23:17:00.477",
+   "score": null,
+   "severity": null,
+   "description": "HTTP::Message::Signature versions before 0.1.1 for Perl download public keys from a client-named host without a response size limit.\n\nTo verify a request, the module fetches the signatures directory from the host named in the Signature-Agent header. The default user agent sets no maximum response size, so the whole response is read into memory.\n\nA remote client can send a signed request naming its own server, which then returns an arbitrarily large response and exhausts the verifier's memory.",
+   "references": [
+    {
+     "url": "https://github.com/robrwo/perl-HTTP-Message-Signature/commit/c5f19544d6458e01e07d760c8481563a8b56b538.patch",
+     "tags": []
+    },
+    {
+     "url": "https://github.com/robrwo/perl-HTTP-Message-Signature/commit/e58ce6b710db6476c9dea4a69c06f945e906e791.patch",
+     "tags": []
+    },
+    {
+     "url": "https://metacpan.org/release/RRWO/HTTP-Message-Signature-v0.1.1/changes",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
+  {
+   "id": "CVE-2026-138257",
+   "published": "2026-11-29T23:17:00.347",
+   "modified": "2026-11-29T23:17:00.347",
+   "score": null,
+   "severity": null,
+   "description": "HTTP::Message::Signature versions before 0.0.4 for Perl do not limit the number of public keys read from a signatures directory.\n\nThe directory is fetched from the host named in the request's Signature-Agent header. Every key in it is decoded and kept, and verify searches all of them for the signature's keyid.\n\nA remote client can point the verifier at a directory holding a very large number of keys, using memory and CPU for each request it verifies.",
+   "references": [
+    {
+     "url": "https://github.com/robrwo/perl-HTTP-Message-Signature/commit/32d707433c8079198da95e547940e7c3e3ce63e4.patch",
+     "tags": []
+    },
+    {
+     "url": "https://metacpan.org/release/RRWO/HTTP-Message-Signature-v0.0.4/changes",
+     "tags": []
+    }
+   ],
+   "poc": null,
+   "remediation": null
+  },
   {
    "id": "CVE-2026-88373",
    "published": "2026-09-24T17:17:07.197",
@@ -153,22 +1713,6 @@
     },
     {
      "url": "https://vuldb.com/vuln/445139/cti",
-     "tags": []
-    }
-   ],
-   "poc": [],
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-130488",
-   "published": "2026-11-29T22:18:15.110",
-   "modified": "2026-11-29T22:18:15.110",
-   "score": null,
-   "severity": null,
-   "description": "PAGI::FastAPI versions from 1.0.0 before 1.4.0 for Perl serve requests without registered authentication or CSRF middleware in applications built with to_app.\n\nadd_middleware keeps middleware objects in a separate stack. These include PAGI::Middleware classes such as Auth::Basic, and the CSRF middleware that enable_csrf installs. to_app, the entry point the documentation deploys with, never applies that stack, and nothing warns that the middleware does not run. Middleware registered as a code reference is unaffected.\n\nA remote attacker can call protected routes without credentials and forge cross-site state-changing requests.",
-   "references": [
-    {
-     "url": "https://metacpan.org/release/MANWAR/PAGI-FastAPI-v1.4.0/changes",
      "tags": []
     }
    ],
@@ -8702,1638 +10246,6 @@
     },
     {
      "url": "https://github.com/Significant-Gravitas/AutoGPT/security/advisories/GHSA-3c7g-v5hv-wwv4",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-130164",
-   "published": "2026-11-23T21:16:56.123",
-   "modified": "2026-11-28T04:17:01.380",
-   "score": 7.8,
-   "severity": "HIGH",
-   "description": "Hermes Agent is an open-source autonomous AI agent built by Nous Research for running tool-using workflows across CLI, desktop, and messaging interfaces. From 0.21.6 to 0.23.1, when Bot Desktop is hosted inside a non-local terminal backend, the agent process reads a backend-writable screen environment file without validating keys or values and merges its entries into the environment of processes started on the agent machine. Specifically, when terminal.backend is set to docker or ssh (or a plugin backend declaring supports_streams) with placement auto or terminal, _published() in tools/bot_desktop/sandbox_host.py accepts arbitrary KEY=VALUE lines from the hermes-bot-desktop env file and propagates them via tools/bot_desktop/runtime.py into the browser harness, computer-use helpers, and local terminal children. Code running inside the terminal backend can therefore set variables such as LD_PRELOAD, DYLD_INSERT_LIBRARIES, or PATH and gain code execution on the agent machine as the gateway user upon a subsequent browser or computer-use spawn, exposing credentials, tokens, and session history under the Hermes home directory. The default local backend, backends that cannot host a screen (Modal, Daytona, and Vercel), and Hermes Cloud in its default configuration are not affected. This issue is fixed in version 0.23.2.",
-   "references": [
-    {
-     "url": "https://github.com/NousResearch/hermes-agent/commit/9c44c34ac74bec800ca25c32e7d5e9b1dd47168d",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/NousResearch/hermes-agent/pull/154487",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-p22p-9ph6-gmrh",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-p22p-9ph6-gmrh",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-125718",
-   "published": "2026-11-24T18:18:54.717",
-   "modified": "2026-11-28T04:17:01.270",
-   "score": 9.1,
-   "severity": "CRITICAL",
-   "description": "Adobe Campaign Classic (ACC) is affected by an Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability that could result in a Security feature bypass. A low-privileged attacker could leverage this vulnerability to bypass security measures and gain unauthorized read and limited write access. Exploitation of this issue does not require user interaction. Scope is changed.",
-   "references": [
-    {
-     "url": "https://www.adobe.com/trust/security/products/campaign/apsb26-194.html",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-123342",
-   "published": "2026-11-24T18:18:53.000",
-   "modified": "2026-11-28T04:17:01.153",
-   "score": 9.9,
-   "severity": "CRITICAL",
-   "description": "Adobe Campaign Classic (ACC) is affected by an Improper Control of Generation of Code ('Code Injection') vulnerability that could result in arbitrary code execution in the context of the current user. A low-privileged attacker could exploit this vulnerability to execute arbitrary code. Exploitation of this issue does not require user interaction. Scope is changed.",
-   "references": [
-    {
-     "url": "https://www.adobe.com/trust/security/products/campaign/apsb26-194.html",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-121016",
-   "published": "2026-11-24T08:17:05.363",
-   "modified": "2026-11-28T04:17:01.013",
-   "score": 8.8,
-   "severity": "HIGH",
-   "description": "The affected products insufficiently restrict runtime-supplied visualization data, allowing local program execution on the engineering workstation, if a user is both logged in to a CODESYS Control runtime and operates a visualization. An unauthenticated remote attacker controlling a malicious runtime and tricking a user to trust it, or performing a man-in-the-middle attack on the communication between the CODESYS Control runtime and the engineering workstation, may cause arbitrary code execution on the engineering workstation.",
-   "references": [
-    {
-     "url": "https://www.certvde.com/en/advisories/VDE-2026-154/",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-101876",
-   "published": "2026-11-23T23:17:02.783",
-   "modified": "2026-11-28T04:17:00.867",
-   "score": 5.0,
-   "severity": "MEDIUM",
-   "description": "EUSurvey through 1.6, prior to commit 03cc974, contains a blind server-side request forgery vulnerability in PDF export that allows authenticated attackers with the Form Manager role to make the server send HTTP or HTTPS requests to internal services. Question titles saved through POST /{shortname}/management/edit are rendered as raw markup in runnercontentinnerpdf.jsp, and the PDFRenderer resource loader fetches referenced images without checking whether the destination is on an internal network when a response is exported as a PDF.",
-   "references": [
-    {
-     "url": "https://github.com/EUSurvey/EUSURVEY/commit/03cc974f33a64b61dfdbe5cf234c2141875a8ea2",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/je-lv/eusurvey-security-research",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/eusurvey-1.6-blind-ssrf-via-pdf-export",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-101866",
-   "published": "2026-11-23T23:17:01.517",
-   "modified": "2026-11-28T04:17:00.547",
-   "score": 8.2,
-   "severity": "HIGH",
-   "description": "EUSurvey through 1.6, prior to commit 118facd, contains an authorization bypass vulnerability in the public POST /runner/draft/runner endpoint that allows unauthenticated attackers to overwrite another participant's saved draft and obtain its private invitation token. The draft save handler in RunnerController and AnswerService loads an existing draft by invitation alone without checking that the submitted survey, participation group and invitation belong together, then replaces the draft's answers, reassigns it to the submitted survey, and returns a resume link containing the private invitation token.",
-   "references": [
-    {
-     "url": "https://github.com/EUSurvey/EUSURVEY/commit/118facd00c26cae7e449745f9944490e95acd2bd",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/je-lv/eusurvey-security-research",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/eusurvey-1.6-authorization-bypass-via-runner-draft-runner",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-138164",
-   "published": "2026-11-28T03:17:08.537",
-   "modified": "2026-11-28T03:17:08.537",
-   "score": 3.3,
-   "severity": "LOW",
-   "description": "Gammu before 1.45.2 contains a stack-based buffer overflow vulnerability in SaveBackupText() in backtext.c that allows attackers to corrupt stack memory by supplying long text fields. Attackers can craft a backup with long calendar or note fields that, when converted with gammu convertbackup, writes hex digits past the 10,000-byte stack buffer.",
-   "references": [
-    {
-     "url": "https://github.com/gammu/gammu",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/gammu/gammu/blob/1.45.1/libgammu/service/backup/backtext.c#L165-L189",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/gammu/gammu/commit/6ea5148f35995aa8ca02b0c5e4654a125405e799",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/gammu/gammu/releases/tag/1.45.2",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/gammu/gammu/security/advisories/GHSA-f954-jx97-g68w",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/gammu-before-1.45.2-stack-based-buffer-overflow-via-savebackuptext",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-138163",
-   "published": "2026-11-28T03:17:08.383",
-   "modified": "2026-11-28T03:17:08.383",
-   "score": 7.8,
-   "severity": "HIGH",
-   "description": "Gammu before 1.45.2 contains a heap-based buffer overflow in ReadWAPSettingsEntry() that allows attackers to corrupt heap memory via crafted backup files with excess WAP or MMS settings entries. Attackers can supply a backup with more than four TitleNN keys in a [WAPSettings] or [MMSSettings] section, loaded via convertbackup, restore, or GSM_ReadBackupFile, causing crashes or potential code execution.",
-   "references": [
-    {
-     "url": "https://github.com/gammu/gammu",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/gammu/gammu/blob/1.45.1/libgammu/service/backup/backtext.c#L2814-L2896",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/gammu/gammu/commit/e0bf2fa08a78afebd493f7f00ea12ef9276ff52e",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/gammu/gammu/releases/tag/1.45.2",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/gammu/gammu/security/advisories/GHSA-vppj-6q2c-vq79",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/gammu-before-1.45.2-heap-buffer-overflow-via-readwapsettingsentry",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-138162",
-   "published": "2026-11-28T03:17:08.223",
-   "modified": "2026-11-28T03:17:08.223",
-   "score": 7.0,
-   "severity": "HIGH",
-   "description": "Gammu before 1.45.2 contains a stack-based buffer overflow vulnerability in ALCATEL_EncodeString() that allows attackers to overwrite stack memory via oversized encoded phonebook text. Attackers can supply a crafted backup restored with gammu restore or addnew to an attached Alcatel phone, using GSM extension characters to crash Gammu or potentially execute code.",
-   "references": [
-    {
-     "url": "https://github.com/gammu/gammu",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/gammu/gammu/blob/1.45.1/libgammu/phone/alcatel/alcatel.c#L876-L916",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/gammu/gammu/commit/a1c60cf0888052dd489d416a817b24d35dca2689",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/gammu/gammu/releases/tag/1.45.2",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/gammu/gammu/security/advisories/GHSA-3x76-xc9w-q78p",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/gammu-before-1.45.2-stack-based-buffer-overflow-via-alcatel-encodestring",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-138161",
-   "published": "2026-11-28T03:17:08.073",
-   "modified": "2026-11-28T03:17:08.073",
-   "score": 7.8,
-   "severity": "HIGH",
-   "description": "Gammu before 1.45.2 contains a buffer overflow vulnerability in LoadBackup() that allows attackers to corrupt memory by supplying an overlong MD5 value in a crafted backup file. Attackers can overwrite adjacent phonebook and calendar entry pointers via strcpy() into MD5Original when files are loaded with convertbackup or restore, causing crashes or potential code execution.",
-   "references": [
-    {
-     "url": "https://github.com/gammu/gammu",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/gammu/gammu/blob/1.45.1/libgammu/service/backup/backtext.c#L3282",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/gammu/gammu/commit/91f62b818edaa221276d898e19ad4d092c36cdcb",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/gammu/gammu/releases/tag/1.45.2",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/gammu/gammu/security/advisories/GHSA-cp4c-2vv3-mrr7",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/gammu-before-1.45.2-buffer-overflow-via-loadbackup-md5-checksum",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-138160",
-   "published": "2026-11-28T03:17:07.910",
-   "modified": "2026-11-28T03:17:07.910",
-   "score": 7.8,
-   "severity": "HIGH",
-   "description": "Gammu before 1.45.2 contains a stack-based buffer overflow vulnerability in ReadBackupTextLen() that allows attackers to overwrite stack memory via crafted backup files. Attackers can supply overlong quoted text values decoded into a 10,000-byte stack array during convertbackup, restore, or GSM_ReadBackupFile calls, causing crashes or potential code execution.",
-   "references": [
-    {
-     "url": "https://github.com/gammu/gammu",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/gammu/gammu/blob/1.45.1/libgammu/service/backup/backtext.c#L234-L277",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/gammu/gammu/commit/8063e55b23b575ee0dc645ce6e94d8bdade0c0cf",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/gammu/gammu/commit/f224198cc316b590ac0c853aa98cfbcf491a16fe",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/gammu/gammu/releases/tag/1.45.2",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/gammu/gammu/security/advisories/GHSA-74cq-mvwr-5wgm",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/gammu-before-1.45.2-stack-based-buffer-overflow-via-readbackuptextlen",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-138159",
-   "published": "2026-11-28T03:17:07.753",
-   "modified": "2026-11-28T03:17:07.753",
-   "score": 7.5,
-   "severity": "HIGH",
-   "description": "edbrowse through 3.8.19 contains an integer overflow in stringAndBytes() that allows malicious servers to write past a heap buffer by sending response bodies larger than 2 GB. When a user browses to an attacker-controlled HTTP, FTP, or gopher server, the oversized body skips reallocation and corrupts the heap, causing crashes or potentially code execution.",
-   "references": [
-    {
-     "url": "https://github.com/edbrowse/edbrowse",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/edbrowse/edbrowse/blob/v3.8.19/src/stringfile.c#L260-L280",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/edbrowse/edbrowse/commit/cce285327f3ab4956a113f99b76e3d535072fbcf",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/edbrowse-through-3.8.19-heap-buffer-overflow-via-stringandbytes-integer-overflow",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-138158",
-   "published": "2026-11-28T03:17:07.590",
-   "modified": "2026-11-28T03:17:07.590",
-   "score": 6.6,
-   "severity": "MEDIUM",
-   "description": "libgphoto2 through 2.5.34 contains a stack buffer overflow in sierra_get_string_register() that lets a malicious sierra-protocol camera or USB device overwrite stack memory. When files are listed, the device can answer the file-name register with an oversized packet, writing up to 32 KB past small stack buffers to cause crashes or possible code execution.",
-   "references": [
-    {
-     "url": "https://github.com/gphoto/libgphoto2",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/gphoto/libgphoto2/blob/v2.5.34/camlibs/sierra/library.c#L1285-L1289",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/gphoto/libgphoto2/commit/c4cd525d7461c26b89b4705dc74fc4b84d57ff3a",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/gphoto/libgphoto2/security/advisories/GHSA-4f44-frcc-8824",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/libgphoto2-through-2.5.34-stack-buffer-overflow-via-sierra-get-string-register",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-138154",
-   "published": "2026-11-28T03:17:06.863",
-   "modified": "2026-11-28T03:17:06.863",
-   "score": 8.6,
-   "severity": "HIGH",
-   "description": "POSTAL 2 before build 26810491 contains a sandbox escape vulnerability that allows malicious Steam Workshop mods to execute code by calling ConsoleCommand with a start file URI. Attackers can ship a batch file in a mod at the predictable workshop install path and launch it via ShellExecuteW, executing commands as the player on Windows.",
-   "references": [
-    {
-     "url": "https://drbloop.dev/blog/one-click-remote-code-execution-in-postal2",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/drbloop2000/Postal2-RCE",
-     "tags": []
-    },
-    {
-     "url": "https://store.steampowered.com/news/app/223470/view/1849827110441228",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/postal-2-before-build-26810491-workshop-mod-sandbox-escape-code-execution-via-consolecommand",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135445",
-   "published": "2026-11-23T18:17:15.787",
-   "modified": "2026-11-28T03:17:06.707",
-   "score": 5.5,
-   "severity": "MEDIUM",
-   "description": "MediaInfoLib before 26.10 contains a divide-by-zero vulnerability in TimeCode::FromString() that allows attackers to crash applications by supplying hour-unit timestamps with fewer than three fractional digits. Attackers can craft a TTML file whose begin or end attribute contains such a timestamp, causing MediaInfo or embedding applications to crash with SIGFPE when opened.",
-   "references": [
-    {
-     "url": "https://github.com/MediaArea/MediaInfoLib/blob/v26.05/Source/MediaInfo/TimeCode.cpp#L519-L525",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/MediaArea/MediaInfoLib/commit/d1d8295d58c5dc777a09b87a6bb6ba38bda737a0",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/MediaArea/MediaInfoLib/issues/2605",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/MediaArea/MediaInfoLib/pull/2678",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/MediaArea/MediaInfoLib/releases/tag/v26.10",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/sigdevel/pocs/blob/main/res/mediainfo/3/mediainfo_3",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/mediainfolib-before-26.10-divide-by-zero-via-timecode-fromstring",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135441",
-   "published": "2026-11-23T18:17:15.187",
-   "modified": "2026-11-28T03:17:06.543",
-   "score": 5.5,
-   "severity": "MEDIUM",
-   "description": "MediaInfoLib before 26.10 contains an uninitialized pointer dereference vulnerability because the File_Mpeg4_Descriptors constructor leaves the IsCmaf pointer holding stale heap contents. Attackers can supply a crafted MP4 file with an AAC/USAC decoder specific descriptor so File_Usac::Streams_Finish_Conformance_Profile dereferences an invalid address, crashing the application.",
-   "references": [
-    {
-     "url": "https://github.com/MediaArea/MediaInfoLib/blob/v26.01/Source/MediaInfo/Multiple/File_Mpeg4_Descriptors.cpp#L425-L433",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/MediaArea/MediaInfoLib/commit/eb999843362ca8a2dcba6a554fb5415a61287b97",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/MediaArea/MediaInfoLib/issues/2607",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/MediaArea/MediaInfoLib/pull/2677",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/MediaArea/MediaInfoLib/releases/tag/v26.10",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/sigdevel/pocs/blob/main/res/mediainfo/2/mediainfo_2",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/mediainfolib-before-26.10-uninitialized-pointer-dereference-via-file-usac-conformance-profile",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135436",
-   "published": "2026-11-23T18:17:14.333",
-   "modified": "2026-11-28T03:17:06.390",
-   "score": 8.8,
-   "severity": "HIGH",
-   "description": "KindleEar 3.0.0 through 3.5.3 contains a remote code execution vulnerability that allows authenticated non-admin users to run Python code by uploading malicious recipes. Attackers can submit crafted recipe source to the /recipe/upload action, which calibre compile_recipe executes via exec() without sandboxing, gaining root code execution in the Docker container and access to password hashes.",
-   "references": [
-    {
-     "url": "https://github.com/cdhigh/KindleEar/blob/62cb25fdd2e9760ea26317b324f35f6ed2b49c53/application/view/subscribe.py#L344-L347",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/cdhigh/KindleEar/commit/3ef6fbed527453b1b64c610e1fb880144fa7ec00",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/cdhigh/KindleEar/issues/753",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/kindleear-3.0.0-through-3.5.3-authenticated-rce-via-recipe-upload",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135298",
-   "published": "2026-11-23T17:17:53.880",
-   "modified": "2026-11-28T03:17:06.233",
-   "score": 7.1,
-   "severity": "HIGH",
-   "description": "Convoy before 26.6.0 contains an insecure direct object reference vulnerability in /portal-api single-resource handlers that allows portal link token holders to access other tenants' resources by ID. Attackers with another tenant's resource IDs in the same project can read endpoint signing secrets and webhook payloads, rotate secrets, pause or delete endpoints, and force event re-delivery.",
-   "references": [
-    {
-     "url": "https://github.com/frain-dev/convoy/blob/v26.3.5/api/api.go#L718-L800",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/frain-dev/convoy/blob/v26.3.5/api/handlers/subscription.go#L143",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/frain-dev/convoy/commit/ee146ae08104895580215faf46961fe829481499",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/frain-dev/convoy/pull/2681",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/frain-dev/convoy/releases/tag/v26.6.0",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/convoy-before-26.6.0-cross-tenant-idor-via-portal-api-by-id-handlers",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135293",
-   "published": "2026-11-23T17:17:53.017",
-   "modified": "2026-11-28T03:17:06.093",
-   "score": 6.5,
-   "severity": "MEDIUM",
-   "description": "Contiki-NG through 5.2 contains an infinite loop vulnerability in icmp_in() in os/net/ipv6/multicast/mpl.c that allows unauthenticated attackers to hang nodes via crafted MPL control messages. Attackers on the same link can send an MPL data message to create a seed entry, then an all-zero bit vector control message causing index wraparound and denial of service.",
-   "references": [
-    {
-     "url": "https://github.com/contiki-ng/contiki-ng/blob/4ccd1a3b9e767f168d12ec3df187fe6b7dc736b5/os/net/ipv6/multicast/mpl.c#L1240-L1266",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/contiki-ng/contiki-ng/pull/3310",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/contiki-ng-through-5.2-infinite-loop-via-mpl-control-message-in-icmp-in",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135289",
-   "published": "2026-11-23T17:17:52.330",
-   "modified": "2026-11-28T03:17:05.940",
-   "score": 5.4,
-   "severity": "MEDIUM",
-   "description": "ERPSaaS 3.7.9 through 3.47.0 contains a stored cross-site scripting vulnerability that allows authenticated company users to inject script markup through unescaped client and company address fields. Attackers can store script in address lines rendered by getFormattedAddressHtml() via unescaped Blade output, executing in browsers of users viewing, previewing or printing invoices and estimates.",
-   "references": [
-    {
-     "url": "https://github.com/andrewdwallo/erpsaas/blob/v3.47.0/app/DTO/ClientDTO.php#L35-L55",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/andrewdwallo/erpsaas/blob/v3.47.0/resources/views/filament/company/components/document-templates/default.blade.php#L20-L35",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/andrewdwallo/erpsaas/pull/232",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/erpsaas-3.7.9-through-3.47.0-stored-xss-via-client-and-company-address-fields",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135212",
-   "published": "2026-11-23T16:17:38.990",
-   "modified": "2026-11-28T03:17:05.780",
-   "score": 5.3,
-   "severity": "MEDIUM",
-   "description": "AiSOC before 23.6.1 contains a missing authorization vulnerability in the agents service that allows authenticated users to read other tenants' investigation runs by supplying their run_id. Attackers can query GET /api/v1/investigations/{run_id}, report variants, the WebSocket stream, or agent-runs routes to obtain audit logs, forensic output, and incident reports.",
-   "references": [
-    {
-     "url": "https://github.com/beenuar/AiSOC/blob/v23.6.0/services/agents/app/api/investigate.py#L395-L403",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/beenuar/AiSOC/commit/a52a55a633bf1bdcb8e133c9679b1e6afdff3ed3",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/beenuar/AiSOC/pull/1993",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/beenuar/AiSOC/releases/tag/v23.6.1",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/beenuar/AiSOC/security/advisories/GHSA-mpxh-f6q6-6w8g",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/aisoc-before-23.6.1-cross-tenant-investigation-disclosure-via-agents-service-run-id",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/beenuar/AiSOC/security/advisories/GHSA-mpxh-f6q6-6w8g",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135208",
-   "published": "2026-11-23T16:17:38.250",
-   "modified": "2026-11-28T03:17:05.613",
-   "score": 9.8,
-   "severity": "CRITICAL",
-   "description": "Kerberos Agent before 3.14.4 contains an authentication bypass vulnerability that allows unauthenticated attackers to forge administrator tokens because JWTMiddleWare() falls back to the hard-coded key TOBECHANGED. Attackers can sign HS256 tokens with arbitrary username and role claims to access /api and /config routes, exposing RTSP, ONVIF, Hub and encryption keys, rewriting configuration, and stopping the camera.",
-   "references": [
-    {
-     "url": "https://github.com/kerberos-io/agent/blob/v3.14.1/machinery/src/routers/http/jwt_middleware.go#L17-L28",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/kerberos-io/agent/commit/c0baade8fd6e21ed1b9a834d9ae6b4eaaa67b3b6",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/kerberos-io/agent/pull/361",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/kerberos-io/agent/releases/tag/v3.14.4",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/kerberos-io/agent/security/advisories/GHSA-3c52-7fc8-c39j",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/kerberos-agent-before-3.14.4-authentication-bypass-via-hard-coded-jwt-signing-key",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/kerberos-io/agent/security/advisories/GHSA-3c52-7fc8-c39j",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135175",
-   "published": "2026-11-23T15:17:46.847",
-   "modified": "2026-11-28T03:17:05.467",
-   "score": 8.1,
-   "severity": "HIGH",
-   "description": "ZITADEL 4.19.5 before 4.20.3 contains a host header injection vulnerability that allows unauthenticated attackers to redirect notification links by placing a trusted host in the userinfo portion of the x-zitadel-public-host header. Attackers knowing a victim's login name can harvest single-use codes from password-reset links sent to their host, reset passwords, and take over accounts including administrators.",
-   "references": [
-    {
-     "url": "https://github.com/zitadel/zitadel/blob/v4.20.2/internal/api/http/middleware/origin_interceptor.go",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/zitadel/zitadel/commit/8ce0ac5942d23017038a53a06d4f2f698bf1ac04",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/zitadel/zitadel/releases/tag/v4.20.3",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/zitadel/zitadel/security/advisories/GHSA-qvxq-53gh-64f6",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/zitadel-4.19.5-before-4.20.3-account-takeover-via-x-zitadel-public-host-header",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135171",
-   "published": "2026-11-23T15:17:46.237",
-   "modified": "2026-11-28T03:17:05.307",
-   "score": 8.1,
-   "severity": "HIGH",
-   "description": "Wing FTP Server before 8.2.8 contains a predictable session identifier vulnerability that allows unauthenticated attackers to hijack administrator sessions by deriving identifiers from process, time, ServerID, and client IP state. Attackers can enumerate candidate identifiers using the service_get_license.html endpoint as a validity oracle and replay live sessions to gain administrative control including the Lua console.",
-   "references": [
-    {
-     "url": "https://www.vulncheck.com/advisories/wing-ftp-server-before-8.2.8-predictable-administrator-session-identifier",
-     "tags": []
-    },
-    {
-     "url": "https://www.wftpserver.com/serverhistory.htm",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135166",
-   "published": "2026-11-23T15:17:45.463",
-   "modified": "2026-11-28T03:17:05.137",
-   "score": 4.9,
-   "severity": "MEDIUM",
-   "description": "Umbraco CMS 17.4.0 before 17.8.2 and 18.0.0 before 18.3.2 contains an information disclosure vulnerability because MemberValueSetBuilder.GetValueSets writes sensitive member properties into the Examine members index. Backoffice users with Settings and Members access but outside the Sensitive data group can search the index via the Examine Management dashboard or Management API to read hidden sensitive member values.",
-   "references": [
-    {
-     "url": "https://github.com/umbraco/Umbraco-CMS/blob/release-18.3.1/src/Umbraco.Infrastructure/Examine/MemberValueSetBuilder.cs",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/umbraco/Umbraco-CMS/commit/3e30ca2efbb0b53cb69f4eb46cdb4c2f0d4fcafa",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/umbraco/Umbraco-CMS/commit/60852917274303ec12f850b5d96251f2253ee8a1",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/umbraco/Umbraco-CMS/releases/tag/release-17.8.2",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/umbraco/Umbraco-CMS/releases/tag/release-18.3.2",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/umbraco/Umbraco-CMS/security/advisories/GHSA-348f-9mg8-rhv4",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/umbraco-cms-17.4.0-before-17.8.2-and-18-x-before-18.3.2-sensitive-data-disclosure-via-examine-index",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135162",
-   "published": "2026-11-23T15:17:44.840",
-   "modified": "2026-11-28T03:17:04.993",
-   "score": 5.4,
-   "severity": "MEDIUM",
-   "description": "Sim 0.5.61 before 0.9.41 contains an incorrect authorization vulnerability that allows write-level workspace members to change workflow MCP server visibility without admin permission. Attackers can set isPublic via POST or PATCH to /api/mcp/workflow-servers, exposing deployed workflows to unauthenticated invocation through /api/mcp/serve.",
-   "references": [
-    {
-     "url": "https://github.com/simstudioai/sim/blob/v0.9.40/apps/sim/app/api/mcp/workflow-servers/route.ts",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/simstudioai/sim/commit/3b6be5cd1a0f659b0bda14902140096a8420c9c9",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/simstudioai/sim/pull/9576",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/simstudioai/sim/releases/tag/v0.9.41",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/sim-0.5.61-before-0.9.41-incorrect-authorization-via-workflow-mcp-server-visibility",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135157",
-   "published": "2026-11-23T15:17:43.687",
-   "modified": "2026-11-28T03:17:04.837",
-   "score": 8.1,
-   "severity": "HIGH",
-   "description": "Future AGI before 1.51.0 contains an authentication bypass vulnerability in ACSView.post that allows authenticated members of any organization to take over accounts in other organizations by asserting arbitrary e-mail addresses. Attackers can register a controlled identity provider through IDPUploadViews to obtain sessions as cross-tenant users, and can modify or delete other organizations' identity-provider configurations.",
-   "references": [
-    {
-     "url": "https://github.com/future-agi/future-agi/blob/v1.50.0/futureagi/saml2_auth/views.py",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/future-agi/future-agi/commit/ecdbe2442ab91ad90c20492f7a3c4c5792f49300",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/future-agi/future-agi/pull/3286",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/future-agi/future-agi/releases/tag/v1.51.0",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/future-agi-before-1.51.0-cross-tenant-account-takeover-via-saml-acsview",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-135080",
-   "published": "2026-11-23T18:17:12.480",
-   "modified": "2026-11-28T03:17:04.677",
-   "score": 3.5,
-   "severity": "LOW",
-   "description": "A vulnerability was determined in vijaythapa333 django-student-management-system up to 0d96e62cc4e996e3e77bec1b8e3da3980edf8889. This affects the function get_students of the file StaffViews.py of the component Take Attendance Staff Dashboard. This manipulation of the argument first_name causes cross site scripting. It is possible to initiate the attack remotely. The exploit has been publicly disclosed and may be utilized. This product is using a rolling release to provide continious delivery. Therefore, no version details for affected nor updated releases are available. The project was informed of the problem early through an issue report but has not responded yet.",
-   "references": [
-    {
-     "url": "https://github.com/vijaythapa333/django-student-management-system/",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/vijaythapa333/django-student-management-system/issues/25",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/cve/CVE-2026-135080",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/submit/1055278",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/442280",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/442280/cti",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134925",
-   "published": "2026-11-23T13:17:05.757",
-   "modified": "2026-11-28T03:17:04.517",
-   "score": 3.5,
-   "severity": "LOW",
-   "description": "A security flaw has been discovered in yangzongzhuan RuoYi up to 4.8.3. Affected is the function renderUserCards of the file ruoyi-admin/src/main/resources/templates/system/role/view.html of the component Role Management User-View. The manipulation of the argument Username results in cross site scripting. The attack may be launched remotely. The patch is identified as 04db82c3c85593921ab8be48a4b3016866eaa97e. It is best practice to apply a patch to resolve this issue.",
-   "references": [
-    {
-     "url": "https://github.com/yangzongzhuan/RuoYi/",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/yangzongzhuan/RuoYi/commit/04db82c3c85593921ab8be48a4b3016866eaa97e",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/cve/CVE-2026-134925",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/submit/1055271",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/442255",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/442255/cti",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134890",
-   "published": "2026-11-23T12:18:16.137",
-   "modified": "2026-11-28T03:17:04.363",
-   "score": 6.3,
-   "severity": "MEDIUM",
-   "description": "A security flaw has been discovered in osCommerce 4.14.63493. Affected by this issue is the function save_products of the file lib/common/classes/extended/OrderAbstract.php of the component Order Placement. Performing a manipulation of the argument ID results in sql injection. Remote exploitation of the attack is possible. The vendor was contacted early about this disclosure but did not respond in any way.",
-   "references": [
-    {
-     "url": "https://gist.github.com/agtt/440a3c84fb3a48d4a4164fd15f2161e5",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/cve/CVE-2026-134890",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/submit/1055167",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/442246",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/442246/cti",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134886",
-   "published": "2026-11-23T11:16:59.380",
-   "modified": "2026-11-28T03:17:04.180",
-   "score": 5.3,
-   "severity": "MEDIUM",
-   "description": "A vulnerability has been found in osCommerce up to 4.14.63493. This affects the function actionCached of the file lib/frontend/controllers/ImageController.php of the component Cached Image Handler. The manipulation of the argument image leads to path traversal. The attack can be initiated remotely. The vendor was contacted early about this disclosure but did not respond in any way.",
-   "references": [
-    {
-     "url": "https://gist.github.com/agtt/20d5de6698fb75656dd7e1c24e259c8f",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/cve/CVE-2026-134886",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/submit/1055163",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/442242",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/442242/cti",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134882",
-   "published": "2026-11-23T09:17:05.653",
-   "modified": "2026-11-28T03:17:03.990",
-   "score": 10.0,
-   "severity": "CRITICAL",
-   "description": "A weakness has been identified in TOTOLINK A7100RU 7.4cu.2313_B20191024. This issue affects the function exportOvpn of the file /cgi-bin/cstecgi.cgi of the component CGI Handler. This manipulation of the argument Username causes os command injection. The attack is possible to be carried out remotely.",
-   "references": [
-    {
-     "url": "https://vuldb.com/cve/CVE-2026-134882",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/submit/1054781",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/442238",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/442238/cti",
-     "tags": []
-    },
-    {
-     "url": "https://www.totolink.net/",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134868",
-   "published": "2026-11-22T22:17:42.067",
-   "modified": "2026-11-28T03:17:03.833",
-   "score": 5.5,
-   "severity": "MEDIUM",
-   "description": "Assimp through 6.0.6 contains an infinite loop vulnerability in ColladaParser::ReadPrimitives that allows attackers to exhaust memory via non-numeric index values. Attackers can supply a crafted Collada file whose <p> index list contains a non-digit character, causing endless zero-index appends until the importing process crashes.",
-   "references": [
-    {
-     "url": "https://github.com/assimp/assimp/blob/v6.0.6/code/AssetLib/Collada/ColladaParser.cpp#L1788-L1798",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/assimp/assimp/issues/6532",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/assimp/assimp/pull/7087",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/assimp-through-6.0.6-infinite-loop-via-collada-readprimitives-index-list",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134863",
-   "published": "2026-11-22T22:17:41.290",
-   "modified": "2026-11-28T03:17:03.687",
-   "score": 5.5,
-   "severity": "MEDIUM",
-   "description": "Assimp through 6.0.6 contains an invalid pointer dereference vulnerability in glTFImporter::ImportEmbeddedTextures that derives the texture format hint without checking the strchr result. Attackers can supply a crafted glTF 1.0 file with an embedded image mime type lacking a slash to crash the importing application.",
-   "references": [
-    {
-     "url": "https://github.com/assimp/assimp/blob/v6.0.6/code/AssetLib/glTF/glTFImporter.cpp#L683",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/assimp/assimp/pull/7081",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/assimp-through-6.0.6-invalid-pointer-dereference-via-gltf-1.0-embedded-image",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134859",
-   "published": "2026-11-22T22:17:40.610",
-   "modified": "2026-11-28T03:17:03.533",
-   "score": 7.0,
-   "severity": "HIGH",
-   "description": "Assimp through 6.0.6 contains a heap out-of-bounds write vulnerability in PLYImporter::LoadFace and PLYImporter::createFromeTriStrip that fails to validate face vertex indices against the vertex count. Attackers can supply a crafted PLY file whose out-of-range indices cause GenVertexNormalsProcess::GenMeshVertexNormals to write normals outside the heap buffer, crashing the application or potentially enabling code execution.",
-   "references": [
-    {
-     "url": "https://github.com/assimp/assimp/blob/v6.0.6/code/AssetLib/Ply/PlyLoader.cpp#L605-L617",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/assimp/assimp/blob/v6.0.6/code/PostProcessing/GenVertexNormalsProcess.cpp#L120-L150",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/assimp/assimp/pull/7075",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/assimp-through-6.0.6-out-of-bounds-read-via-ply-importer-face-indices",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134854",
-   "published": "2026-11-23T05:17:44.770",
-   "modified": "2026-11-28T03:17:03.387",
-   "score": 5.3,
-   "severity": "MEDIUM",
-   "description": "A vulnerability was found in andreasgal node-wav up to 0.0.2. Impacted is the function decode of the file index.js of the component WAV Decoder. Performing a manipulation results in uncontrolled memory allocation. The attack can be initiated remotely. The exploit has been made public and could be used. The vendor was contacted early about this disclosure but did not respond in any way.",
-   "references": [
-    {
-     "url": "https://github.com/andreasgal/node-wav/",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/andreasgal/node-wav/issues/9",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/cve/CVE-2026-134854",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/submit/1054642",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/442162",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/442162/cti",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134850",
-   "published": "2026-11-23T04:17:58.940",
-   "modified": "2026-11-28T03:17:03.237",
-   "score": 7.3,
-   "severity": "HIGH",
-   "description": "A security vulnerability has been detected in aceberg WatchYourLAN up to 2.1.4. Affected by this issue is the function getPortState of the file backend/internal/api/api-network.go of the component Web API. The manipulation of the argument addr leads to server-side request forgery. The attack is possible to be carried out remotely. The vendor was contacted early about this disclosure but did not respond in any way.",
-   "references": [
-    {
-     "url": "https://vuldb.com/cve/CVE-2026-134850",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/submit/1054184",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/442158",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/442158/cti",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134836",
-   "published": "2026-11-22T22:17:39.237",
-   "modified": "2026-11-28T03:17:03.093",
-   "score": 8.1,
-   "severity": "HIGH",
-   "description": "Dashy 4.0.0 before 4.9.12 contains a credential disclosure vulnerability in isLocalRequest that attaches user credentials to lookalike hosts due to prefix-only origin checks. Attackers can lure logged-in users to a crafted ?config= link pointing to a lookalike host, capturing bearer tokens or HTTP auth headers to read configuration and stored API keys, or modify them when the victim is an admin.",
-   "references": [
-    {
-     "url": "https://github.com/Lissy93/dashy/blob/4.9.11/src/utils/request.js#L16-L23",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/Lissy93/dashy/commit/86c5094943035dfb404ef5a67be9ff6cef1a6746",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/Lissy93/dashy/releases/tag/4.9.12",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/Lissy93/dashy/security/advisories/GHSA-rv37-gcpm-x55f",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/dashy-4.0.0-before-4.9.12-credential-disclosure-via-islocalrequest-prefix-check",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134832",
-   "published": "2026-11-22T22:17:38.593",
-   "modified": "2026-11-28T03:17:02.940",
-   "score": 3.3,
-   "severity": "LOW",
-   "description": "Vim 9.2.0405 before 9.2.1352 contains a security bypass vulnerability in expand_tag_fname() that allows attackers to evade 'tagsecure' URL checks by escaping URLs in tags file entries. Attackers can supply a crafted tags file in a cloned repository so that jumping to a tag makes netrw fetch an attacker-controlled URL leaking environment variable values.",
-   "references": [
-    {
-     "url": "https://github.com/vim/vim/blob/v9.2.1351/src/tag.c#L4180-L4205",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/vim/vim/commit/8da4660cf4068e6812b4eacdf78c8b05c7774d9a",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/vim/vim/releases/tag/v9.2.1352",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/vim/vim/security/advisories/GHSA-j6wv-2276-36jq",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/vim-9.2.0405-before-9.2.1352-tagsecure-bypass-via-escaped-url-in-tags-file",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134827",
-   "published": "2026-11-22T22:17:37.707",
-   "modified": "2026-11-28T03:17:02.797",
-   "score": 7.7,
-   "severity": "HIGH",
-   "description": "Lightdash before 3.212.0 contains an insufficiently protected credentials vulnerability in getGitlabInstallationRepoReadAccess that sends the organization GitLab app token to unverified hosts. Project developers can set the dbt connection host_domain to an attacker-controlled server and capture the token when the AI agent reads the repository, gaining access to every reachable repository.",
-   "references": [
-    {
-     "url": "https://github.com/lightdash/lightdash/blob/3.211.0/packages/backend/src/ee/services/AiWritebackService/AiWritebackService.ts#L1165-L1201",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/lightdash/lightdash/commit/e207ceb480e394c7ce50f676057bf4a2807588e6",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/lightdash/lightdash/pull/32389",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/lightdash/lightdash/releases/tag/3.212.0",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/lightdash-before-3.212.0-credential-exposure-via-ai-writeback-gitlab-read-access",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134823",
-   "published": "2026-11-22T22:17:37.070",
-   "modified": "2026-11-28T03:17:02.637",
-   "score": 3.3,
-   "severity": "LOW",
-   "description": "Kitty 0.43.0 before 0.51.0 contains a terminal escape sequence injection vulnerability that allows attackers to emit escape sequences by crafting malicious file or archive member names. When a victim highlights such an entry in the choose-files kitten preview panel, unsanitized names are written raw, enabling OSC 52 clipboard overwrites, OSC 8 links, window title changes, or screen spoofing.",
-   "references": [
-    {
-     "url": "https://github.com/kovidgoyal/kitty/blob/v0.50.0/kittens/choose_files/archive.go#L101",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/kovidgoyal/kitty/commit/4fa6709910d289ef5b8771eefeaac876343bb083",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/kovidgoyal/kitty/releases/tag/v0.51.0",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/kovidgoyal/kitty/security/advisories/GHSA-3q3j-fgmq-rv26",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/kitty-0.43.0-before-0.51.0-terminal-escape-injection-via-choose-files-preview",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/kovidgoyal/kitty/security/advisories/GHSA-3q3j-fgmq-rv26",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134818",
-   "published": "2026-11-22T22:17:36.307",
-   "modified": "2026-11-28T03:17:02.480",
-   "score": 6.5,
-   "severity": "MEDIUM",
-   "description": "oasdiff 1.24.0 before 1.34.1 fails to enforce --allow-external-refs=false when --open is used, because the recordingReader() capture reader in load/capture.go never applies the external-reference policy. Attackers supplying an untrusted OpenAPI spec can use external $ref values to read local files or trigger HTTP requests, with contents uploaded in the review bundle.",
-   "references": [
-    {
-     "url": "https://github.com/oasdiff/oasdiff/blob/v1.34.0/load/capture.go#L46-L62",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/oasdiff/oasdiff/commit/5331dec281a3dd687d1e9f093961098efd66b2f2",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/oasdiff/oasdiff/commit/b762ae6335f6b22204b0f6c633604660464415a2",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/oasdiff/oasdiff/releases/tag/v1.34.1",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/oasdiff/oasdiff/security/advisories/GHSA-6h5x-f3qr-cp23",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/oasdiff-1.24.0-before-1.34.1-external-reference-policy-bypass-via-open",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134814",
-   "published": "2026-11-22T22:17:35.660",
-   "modified": "2026-11-28T03:17:02.327",
-   "score": 8.1,
-   "severity": "HIGH",
-   "description": "binary-parser before 2.3.1 contains a code injection vulnerability that allows attackers controlling parser definitions to inject JavaScript through string-typed options passed unvalidated by Context.generateOption(). Attackers can supply crafted length, lengthInBytes, key, tag, offset, or namely() alias values to execute arbitrary JavaScript in the Node.js process when the parser is compiled.",
-   "references": [
-    {
-     "url": "https://github.com/keichi/binary-parser/blob/v2.3.0/lib/binary_parser.ts#L26-L35",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/keichi/binary-parser/commit/110206bb126a80071158fb0e2e3d7cc658f2bfe4",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/keichi/binary-parser/commit/4b26e04c396253e704ad8e41b928d9e31316f62e",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/keichi/binary-parser/security/advisories/GHSA-xmxc-6c22-m377",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/binary-parser-before-2.3.1-code-injection-via-string-typed-parser-options",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134809",
-   "published": "2026-11-22T22:17:34.873",
-   "modified": "2026-11-28T03:17:02.177",
-   "score": 6.5,
-   "severity": "MEDIUM",
-   "description": "OpenOLAT 20.2.2 before 20.3.12, 21.0.0 before 21.0.7, and 21.1.0 before 21.1.2 contains a missing authentication vulnerability in the TranscodingDeliveryDispatcher notifyResult callback endpoint. Unauthenticated attackers can POST crafted TranscoderJobResult JSON with attacker-supplied URLs to overwrite transcoded video and audio files and force server-side requests.",
-   "references": [
-    {
-     "url": "https://github.com/OpenOLAT/OpenOLAT/blob/OpenOLAT_21.0.6/src/main/java/org/olat/core/commons/services/video/dispatcher/TranscodingDeliveryDispatcher.java#L304-L410",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/OpenOLAT/OpenOLAT/commit/5ac8d361389a8ef63911fbe524b6d5638705327a",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/openolat-20.2.2-before-20.3.12-21.0.7-and-21.1.2-missing-authentication-via-notifyresult",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134805",
-   "published": "2026-11-22T22:17:34.203",
-   "modified": "2026-11-28T03:17:02.033",
-   "score": 6.3,
-   "severity": "MEDIUM",
-   "description": "Zipline before 4.8.3 contains a server-side request forgery vulnerability that allows authenticated OIDC users to make the server fetch arbitrary URLs via the userinfo picture claim. Attackers who control their picture claim at the identity provider can force fetchToDataURL() to request internal or cloud-metadata URLs and read responses from their stored avatar.",
-   "references": [
-    {
-     "url": "https://github.com/diced/zipline/blob/v4.8.2/src/lib/base64.ts#L10-L25",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/diced/zipline/blob/v4.8.2/src/server/routes/api/auth/oauth/oidc.ts#L93",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/diced/zipline/commit/ca431b9c63f68308daa9b8255f30d601e0196af3",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/diced/zipline/releases/tag/v4.8.3",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/zipline-before-4.8.3-server-side-request-forgery-via-oidc-avatar-url",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134800",
-   "published": "2026-11-22T22:17:33.367",
-   "modified": "2026-11-28T03:17:01.880",
-   "score": 4.2,
-   "severity": "MEDIUM",
-   "description": "VoidAuth before 1.19.2 contains an insufficient session expiration vulnerability that allows attackers to retain account access because the POST /reset_password/passkey/end handler never calls endUserSessions(). Attackers holding a stolen session cookie keep authenticated access to the victim's account even after the victim recovers it by registering a new passkey.",
-   "references": [
-    {
-     "url": "https://github.com/voidauth/voidauth/blob/v1.19.1/server/routes/public.ts#L137-L169",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/voidauth/voidauth/commit/4aad1a25623aa11489f81a55cadda8e2a9afc76c",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/voidauth/voidauth/releases/tag/v1.19.2",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/voidauth-before-1.19.2-insufficient-session-expiration-via-passkey-account-recovery",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134796",
-   "published": "2026-11-22T22:17:32.727",
-   "modified": "2026-11-28T03:17:01.727",
-   "score": 3.7,
-   "severity": "LOW",
-   "description": "Donetick before 0.1.86 contains a path traversal vulnerability in the GET /api/v1/assets/*filepath route that allows unauthenticated attackers to bypass URL signature checks by prefixing paths with profiles/. Attackers who know a private upload's storage key can request profiles/../users/<id>/<uuid>.<ext> to retrieve private attachments without a signature or login.",
-   "references": [
-    {
-     "url": "https://github.com/donetick/donetick/blob/v0.1.85/internal/storage/handler.go#L71-L79",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/donetick/donetick/commit/12d8159783b1cc937ac50e00d5c4b6273b51dc9a",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/donetick/donetick/releases/tag/v0.1.86",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/donetick-before-0.1.86-path-traversal-via-assethandler",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134786",
-   "published": "2026-11-23T03:17:07.713",
-   "modified": "2026-11-28T03:17:01.577",
-   "score": 5.4,
-   "severity": "MEDIUM",
-   "description": "A vulnerability has been found in Xuxueli xxl-job 3.5.0/3.5.1-SNAPSHOT. The affected element is an unknown function of the file JobLogController.java of the component Job Termination Endpoint. The manipulation leads to incorrect authorization. The attack can be initiated remotely. The vendor was contacted early about this disclosure but did not respond in any way.",
-   "references": [
-    {
-     "url": "https://vuldb.com/cve/CVE-2026-134786",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/submit/1053839",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/442152",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/442152/cti",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134782",
-   "published": "2026-11-23T02:16:37.397",
-   "modified": "2026-11-28T03:17:01.420",
-   "score": 4.3,
-   "severity": "MEDIUM",
-   "description": "A flaw has been found in Open Asset Import Library Assimp up to 6.0.6. This impacts the function Assimp::ColladaLoader::CreateMesh of the file code/AssetLib/Collada/ColladaLoader.cpp. Executing a manipulation can lead to out-of-bounds read. The attack can be launched remotely. The exploit has been published and may be used. The pull request to fix this issue awaits acceptance.",
-   "references": [
-    {
-     "url": "https://github.com/PassMoon/CVE-application/tree/main/assimp-6-colladaloader-785",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/assimp/assimp/pull/6922",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/cve/CVE-2026-134782",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/submit/1053806",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/442133",
-     "tags": []
-    },
-    {
-     "url": "https://vuldb.com/vuln/442133/cti",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134764",
-   "published": "2026-11-22T22:17:31.823",
-   "modified": "2026-11-28T03:17:01.260",
-   "score": 5.4,
-   "severity": "MEDIUM",
-   "description": "Ground Station before 0.8.25 contains a path traversal vulnerability that allows authenticated non-administrator operators to write files outside data/decoded via the post_process_pipeline value. Attackers can insert ../ sequences into a scheduled observation's IQ task configuration so SatDump creates directories, overwrites same-named files, and recursively deletes created trees on failure.",
-   "references": [
-    {
-     "url": "https://github.com/sgoudelis/ground-station/blob/v0.8.24/backend/observations/executor.py#L1197-L1220",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/sgoudelis/ground-station/blob/v0.8.24/backend/tasks/satdumpprocessor.py#L334-L347",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/sgoudelis/ground-station/commit/eff75e269640619944bc1d0efb4698947c7558cb",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/sgoudelis/ground-station/releases/tag/v0.8.25",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/sgoudelis/ground-station/security/advisories/GHSA-cp73-7mxf-xj5j",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/ground-station-before-0.8.25-path-traversal-via-satdump-post-process-pipeline",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/sgoudelis/ground-station/security/advisories/GHSA-cp73-7mxf-xj5j",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134758",
-   "published": "2026-11-22T15:17:14.270",
-   "modified": "2026-11-28T03:17:01.103",
-   "score": 4.7,
-   "severity": "MEDIUM",
-   "description": "Wfuzz through 3.1.1 contains a stored cross-site scripting vulnerability that allows malicious target servers to inject script by returning crafted links written unescaped into HTML reports. When the links script and html printer are used, attacker-supplied href values close the unquoted anchor tag and execute JavaScript when the operator opens the report.",
-   "references": [
-    {
-     "url": "https://github.com/VulnSVNC/CVE-2026-134758",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/xmendez/wfuzz/blob/v3.1.1/src/wfuzz/plugins/printers/printers.py#L153",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/xmendez/wfuzz/blob/v3.1.1/src/wfuzz/plugins/scripts/links.py#L58",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/xmendez/wfuzz/issues/395",
-     "tags": []
-    },
-    {
-     "url": "https://umutsevinc.com/cve/cve-2026-134758",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/wfuzz-through-3.1.1-stored-xss-via-html-report-printer",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/xmendez/wfuzz/issues/395",
-     "tags": []
-    }
-   ],
-   "poc": null,
-   "remediation": null
-  },
-  {
-   "id": "CVE-2026-134753",
-   "published": "2026-11-22T15:17:13.483",
-   "modified": "2026-11-28T03:17:00.947",
-   "score": 7.0,
-   "severity": "HIGH",
-   "description": "dsniff through 2.5a2 contains an integer underflow in decode_sniffer() in decode_sniffer.c that allows unauthenticated remote attackers to write past the global obuf buffer. Attackers can send a UDP datagram to port 2001 on a monitored segment with a 4096-byte string, disabling base64_pton bounds checks to corrupt memory and crash dsniff.",
-   "references": [
-    {
-     "url": "https://github.com/VulnSVNC/CVE-2026-134753",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/hackerschoice/dsniff/blob/v2.5a2/decode_sniffer.c#L46",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/hackerschoice/dsniff/blob/v2.5a2/trigger.c#L357",
-     "tags": []
-    },
-    {
-     "url": "https://github.com/hackerschoice/dsniff/issues/7",
-     "tags": []
-    },
-    {
-     "url": "https://umutsevinc.com/cve/cve-2026-134753",
-     "tags": []
-    },
-    {
-     "url": "https://www.vulncheck.com/advisories/dsniff-through-2-5a2-integer-underflow-out-of-bounds-write-via-decode-sniffer",
      "tags": []
     }
    ],
