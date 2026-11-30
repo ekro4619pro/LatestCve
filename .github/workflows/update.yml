@@ -15,17 +15,27 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+
+      # ⬇⬇⬇ GEÇİCİ: yalnızca ilk backfill için. İş bitince bu adımı sil. ⬇⬇⬇
+      - name: Backfill (tek seferlik)
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+        run: python3 scripts/backfill.py
+
+      # ⬆⬆⬆ GEÇİCİ ⬆⬆⬆
+
       - name: Veriyi güncelle
         env:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/update.py
+
       - name: Commit
         run: |
           git config user.name "latestcve-bot"
