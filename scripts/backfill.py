@@ -1,66 +1,145 @@
 #!/usr/bin/env python3
-"""Eski CVE'leri ay ay arşivler: data/archive/YYYY-MM.json + data/archive/index.json
-
-Kullanım:
-  python3 scripts/backfill.py                       # son 2 ay
-  python3 scripts/backfill.py --from 2024-01 --to 2024-12
-  python3 scripts/backfill.py --from 2023-01 --min-score 7   # sadece HIGH/CRITICAL (dosya boyutunu küçültür)
-
-Not: Ay başına yaklaşık 2000-4000 CVE vardır (~1 MB). Tüm geçmişi (1999-) tutmak GitHub Pages için çok büyüktür;
-eski kayıtlar için sitedeki "CVE ara" sekmesi NVD'yi canlı sorgular.
+"""LatestCve geri doldurma: NVD'deki TÜM CVE'leri (1988'den bugüne)
+120 günlük pencereler halinde çeker, data/all.json'a birleştirir,
+latest.json ve archive/'ı yeniden yazar. Bir kez çalıştır:
+    python3 scripts/backfill.py
 """
-import argparse, json, time
-from datetime import datetime, timedelta
-from pathlib import Path
-from update import nvd_fetch, summarize, DATA_DIR
+import json, os, re, time, datetime as dt
+import urllib.request, urllib.parse
 
-ARCHIVE = DATA_DIR / "archive"
+BASE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(BASE, "..", "data")
+ARCHIVE = os.path.join(OUT, "archive")
+LATEST_CAP = 500
+NVD_KEY = os.environ.get("NVD_API_KEY", "")
+CVE_RE = re.compile(r"^CVE-\d{4}-\d{4,7}$", re.I)
 
-
-def months(start, end):
-    y, m = start
-    while (y, m) <= end:
-        yield y, m
-        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
-
-
-def parse_ym(s):
-    y, m = s.split("-")
-    return int(y), int(m)
+# NVD'deki en eski yayınlardan başla
+FIRST = dt.datetime(1999, 1, 1, tzinfo=dt.timezone.utc)
+WINDOW = dt.timedelta(days=120)  # API sınırı
+RATE_SLEEP = 0.6 if NVD_KEY else 6.0
 
 
-def compact(rec):
-    return {"id": rec["id"], "published": rec["published"], "modified": rec["modified"],
-            "score": rec["score"], "severity": rec["severity"], "description": rec["description"][:400]}
+def nvd_get(params, tries=5):
+    url = "https://services.nvd.nist.gov/rest/json/cves/2.0?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers={"User-Agent": "LatestCve/2.0"})
+    if NVD_KEY:
+        req.add_header("apiKey", NVD_KEY)
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return json.load(r)
+        except Exception as e:
+            wait = 10 * (i + 1)
+            print(f"NVD hatası ({e}), {wait}s bekleniyor...", flush=True)
+            time.sleep(wait)
+    raise RuntimeError("NVD erişilemedi")
+
+
+def _score(metrics):
+    for key in ("cvssMetricV31", "cvssMetricV30", "cvssMetricV2", "cvssMetricV40"):
+        for m in metrics.get(key, []):
+            d = m.get("cvssData", {})
+            if d.get("baseScore") is not None:
+                sev = d.get("baseSeverity") or m.get("baseSeverity") or "UNKNOWN"
+                return round(d["baseScore"], 1), str(sev).upper()
+    return None, "UNKNOWN"
+
+
+def normalize(item, kev_set):
+    c = item["cve"]
+    cve_id = c["id"].upper()
+    if not CVE_RE.match(cve_id):
+        return None
+    desc = next((d["value"] for d in c.get("descriptions", []) if d["lang"] == "en"), "")
+    score, severity = _score(c.get("metrics", {}))
+    refs = [r["url"] for r in c.get("references", []) if "github.com" in r.get("url", "")]
+    return {
+        "id": cve_id, "cvss": score, "severity": severity,
+        "kev": cve_id in kev_set, "github_refs": len(refs), "refs": refs[:5],
+        "published": c["published"], "description": desc,
+    }
+
+
+def fetch_kev():
+    try:
+        with urllib.request.urlopen(
+                "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+                timeout=60) as r:
+            return {x["cveID"].upper() for x in json.load(r)["vulnerabilities"]}
+    except Exception as e:
+        print("KEV hatası:", e)
+        return set()
+
+
+def load_json(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return default
+
+
+def save_json(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, path)
 
 
 def main():
-    now = datetime.utcnow()
-    prev = (now.year, now.month - 1) if now.month > 1 else (now.year - 1, 12)
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--from", dest="frm", default=f"{prev[0]}-{prev[1]:02d}")
-    ap.add_argument("--to", dest="to", default=f"{now.year}-{now.month:02d}")
-    ap.add_argument("--min-score", type=float, default=0)
-    a = ap.parse_args()
+    os.makedirs(ARCHIVE, exist_ok=True)
+    all_path = os.path.join(OUT, "all.json")
+    prev = load_json(all_path, {"updated": 0, "cves": []})
+    store = {c["id"]: c for c in prev.get("cves", [])}
+    print(f"Mevcut kayıt: {len(store)}", flush=True)
 
-    ARCHIVE.mkdir(parents=True, exist_ok=True)
-    for y, m in months(parse_ym(a.frm), parse_ym(a.to)):
-        start = datetime(y, m, 1)
-        nxt = datetime(y + (m == 12), 1 if m == 12 else m + 1, 1)
-        end = min(nxt - timedelta(seconds=1), now)
-        recs = [compact(summarize(c)) for c in nvd_fetch(start, end, mode="pub")]
-        recs = [r for r in recs if (r["score"] or 0) >= a.min_score]
-        recs.sort(key=lambda r: r["score"] or 0, reverse=True)
-        (ARCHIVE / f"{y}-{m:02d}.json").write_text(
-            json.dumps({"month": f"{y}-{m:02d}", "count": len(recs), "cves": recs},
-                       ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        print(f"{y}-{m:02d}: {len(recs)} kayıt")
-        time.sleep(1)
+    kev = fetch_kev()
+    now = dt.datetime.now(dt.timezone.utc)
+    start, window_no = FIRST, 0
 
-    idx = []
-    for f in sorted(ARCHIVE.glob("????-??.json"), reverse=True):
-        idx.append({"month": f.stem, "count": json.loads(f.read_text(encoding="utf-8"))["count"]})
-    (ARCHIVE / "index.json").write_text(json.dumps({"months": idx}), encoding="utf-8")
+    while start < now:
+        end = min(start + WINDOW, now)
+        window_no += 1
+        start_idx, total = 0, None
+        while True:
+            res = nvd_get({
+                "pubStartDate": start.strftime("%Y-%m-%dT%H:%M:%S.000"),
+                "pubEndDate":   end.strftime("%Y-%m-%dT%H:%M:%S.000"),
+                "resultsPerPage": 2000, "startIndex": start_idx,
+            })
+            total = res.get("totalResults", 0)
+            for it in res.get("vulnerabilities", []):
+                n = normalize(it, kev)
+                if n:
+                    old = store.get(n["id"])
+                    if old and old.get("cvss") is not None and n["cvss"] is None:
+                        n["cvss"], n["severity"] = old["cvss"], old["severity"]
+                    store[n["id"]] = n
+            start_idx += res.get("resultsPerPage", 0)
+            print(f"  pencere {window_no} [{start:%Y-%m-%d}..{end:%Y-%m-%d}] "
+                  f"{min(start_idx, total)}/{total}", flush=True)
+            if start_idx >= total or res.get("resultsPerPage", 0) == 0:
+                break
+            time.sleep(RATE_SLEEP)
+        start = end
+        # Her pencereden sonra ara durum kaydet — yarıda kesilirse baştan başlamaz
+        cves = sorted(store.values(), key=lambda c: c["published"], reverse=True)
+        save_json(all_path, {"updated": prev.get("updated", 0), "cves": cves})
+
+    cves = sorted(store.values(), key=lambda c: c["published"], reverse=True)
+    save_json(os.path.join(OUT, "latest.json"),
+              {"updated": int(now.timestamp() * 1000), "total": len(cves),
+               "cves": cves[:LATEST_CAP]})
+    months = {}
+    for c in cves:
+        months.setdefault(c["published"][:7], []).append(c)
+    for ym, items in months.items():
+        save_json(os.path.join(ARCHIVE, f"{ym}.json"),
+                  {"count": len(items), "items": items})
+    save_json(all_path, {"updated": int(now.timestamp() * 1000), "cves": cves})
+    print(f"Bitti. Toplam: {len(cves)} | ay sayısı: {len(months)}", flush=True)
 
 
 if __name__ == "__main__":
