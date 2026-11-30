@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LatestCve geri doldurma: NVD'deki TÜM CVE'leri (1988'den bugüne)
+"""LatestCve geri doldurma: NVD'deki TÜM CVE'leri (1999'dan bugüne)
 120 günlük pencereler halinde çeker, data/all.json'a birleştirir,
 latest.json ve archive/'ı yeniden yazar. Bir kez çalıştır:
     python3 scripts/backfill.py
@@ -14,9 +14,8 @@ LATEST_CAP = 500
 NVD_KEY = os.environ.get("NVD_API_KEY", "")
 CVE_RE = re.compile(r"^CVE-\d{4}-\d{4,7}$", re.I)
 
-# NVD'deki en eski yayınlardan başla
 FIRST = dt.datetime(1999, 1, 1, tzinfo=dt.timezone.utc)
-WINDOW = dt.timedelta(days=120)  # API sınırı
+WINDOW = dt.timedelta(days=120)
 RATE_SLEEP = 0.6 if NVD_KEY else 6.0
 
 
@@ -88,6 +87,28 @@ def save_json(path, obj):
     os.replace(tmp, path)
 
 
+def write_archive(cves, now_ms):
+    """Ay dosyalarını (index.html ile uyumlu: {"count","cves"}) ve
+    data/archive/index.json'ı yazar."""
+    months = {}
+    for c in cves:
+        ym = (c.get("published") or "")[:7]
+        if not re.match(r"^\d{4}-\d{2}$", ym):
+            continue
+        months.setdefault(ym, []).append(c)
+    for ym, items in months.items():
+        save_json(os.path.join(ARCHIVE, f"{ym}.json"),
+                  {"count": len(items), "cves": items})
+    save_json(os.path.join(ARCHIVE, "index.json"), {
+        "updated": now_ms,
+        "months": [
+            {"month": ym, "count": len(items)}
+            for ym, items in sorted(months.items(), reverse=True)
+        ],
+    })
+    return months
+
+
 def main():
     os.makedirs(ARCHIVE, exist_ok=True)
     all_path = os.path.join(OUT, "all.json")
@@ -124,21 +145,17 @@ def main():
                 break
             time.sleep(RATE_SLEEP)
         start = end
-        # Her pencereden sonra ara durum kaydet — yarıda kesilirse baştan başlamaz
+        # Her pencereden sonra ara durum — yarıda kesilirse baştan başlamaz
         cves = sorted(store.values(), key=lambda c: c["published"], reverse=True)
         save_json(all_path, {"updated": prev.get("updated", 0), "cves": cves})
 
     cves = sorted(store.values(), key=lambda c: c["published"], reverse=True)
+    now_ms = int(now.timestamp() * 1000)
     save_json(os.path.join(OUT, "latest.json"),
-              {"updated": int(now.timestamp() * 1000), "total": len(cves),
+              {"updated": now_ms, "total": len(cves),
                "cves": cves[:LATEST_CAP]})
-    months = {}
-    for c in cves:
-        months.setdefault(c["published"][:7], []).append(c)
-    for ym, items in months.items():
-        save_json(os.path.join(ARCHIVE, f"{ym}.json"),
-                  {"count": len(items), "items": items})
-    save_json(all_path, {"updated": int(now.timestamp() * 1000), "cves": cves})
+    months = write_archive(cves, now_ms)
+    save_json(all_path, {"updated": now_ms, "cves": cves})
     print(f"Bitti. Toplam: {len(cves)} | ay sayısı: {len(months)}", flush=True)
 
 
