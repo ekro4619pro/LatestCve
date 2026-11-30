@@ -288,18 +288,17 @@ function renderStrip(){
   $('#legend').innerHTML = SEVS.map(s=>`<button data-sev="${s}"><span class="dot bg-${s}"></span>${s} <strong>${n[s]}</strong></button>`).join('');
 }
 
-function sevClass(c){ return 's-' + (c.severity || 'NONE'); }
-
 function card(name, c, i){
   const kev = S.kevMap.has(c.id);
+  const score = c.score != null ? c.score : (c.cvss != null ? c.cvss : null);
   const epss = typeof c.epss === 'number' ? `<span class="meta">EPSS ${(c.epss*100).toFixed(1)}%</span>` : '';
   return `<a class="item ${sevClass(c)}" href="cve.html?id=${encodeURIComponent(c.id)}">
     <span class="rail"></span>
     <span class="body">
       <span class="line1">
         <span class="id">${esc(c.id)}</span>
-        ${c.severity ? `<span class="tag sev">${esc(c.severity)}</span>`:''}
-        ${c.score!=null ? `<span class="score">${c.score}</span>`:''}
+        ${c.severity && c.severity !== 'UNKNOWN' ? `<span class="tag sev">${esc(c.severity)}</span>`:''}
+        ${score != null ? `<span class="score">${score}</span>`:''}
         ${kev ? `<span class="tag kev">KEV</span>`:''}
         ${epss}
         <span class="meta">${esc(fmtDate(c.modified || c.published))}</span>
