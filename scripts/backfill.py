@@ -4,7 +4,7 @@
 latest.json ve archive/'ı yeniden yazar. Bir kez çalıştır:
     python3 scripts/backfill.py
 """
-import json, os, re, time, datetime as dt
+import argparse, json, os, re, time, datetime as dt
 import urllib.request, urllib.parse
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -109,19 +109,45 @@ def write_archive(cves, now_ms):
     return months
 
 
+def parse_args():
+    p = argparse.ArgumentParser(description="NVD geri doldurma")
+    p.add_argument("--from", dest="from_month", default="", help="Başlangıç ayı YYYY-MM")
+    p.add_argument("--to", dest="to_month", default="", help="Bitiş ayı YYYY-MM")
+    p.add_argument("--min-score", type=float, default=0.0, help="Yalnızca bu CVSS ve üstü yeni kayıtlar")
+    return p.parse_args()
+
+
+def month_start(ym, default):
+    if not ym:
+        return default
+    y, m = map(int, ym.split("-"))
+    return dt.datetime(y, m, 1, tzinfo=dt.timezone.utc)
+
+
 def main():
+    args = parse_args()
     os.makedirs(ARCHIVE, exist_ok=True)
     all_path = os.path.join(OUT, "all.json")
-    prev = load_json(all_path, {"updated": 0, "cves": []})
-    store = {c["id"]: c for c in prev.get("cves", [])}
+    prev = load_json(all_path, None)
+    if prev is None:
+        prev = {"updated": 0, "cves": []}
+        for name in sorted(os.listdir(ARCHIVE)) if os.path.isdir(ARCHIVE) else []:
+            if re.match(r"^\d{4}-\d{2}\.json$", name):
+                prev["cves"].extend(load_json(os.path.join(ARCHIVE, name), {"cves": []}).get("cves", []))
+    store = {c["id"]: c for c in prev.get("cves", []) if c.get("id")}
     print(f"Mevcut kayıt: {len(store)}", flush=True)
 
     kev = fetch_kev()
     now = dt.datetime.now(dt.timezone.utc)
-    start, window_no = FIRST, 0
+    start = month_start(args.from_month, FIRST)
+    run_end = now
+    if args.to_month:
+        y, m = map(int, args.to_month.split("-"))
+        run_end = min(now, dt.datetime(y + (m // 12), m % 12 + 1, 1, tzinfo=dt.timezone.utc))
+    window_no = 0
 
-    while start < now:
-        end = min(start + WINDOW, now)
+    while start < run_end:
+        end = min(start + WINDOW, run_end)
         window_no += 1
         start_idx, total = 0, None
         while True:
@@ -133,6 +159,8 @@ def main():
             total = res.get("totalResults", 0)
             for it in res.get("vulnerabilities", []):
                 n = normalize(it, kev)
+                if n and (n["cvss"] or 0) < args.min_score and n["id"] not in store:
+                    n = None
                 if n:
                     old = store.get(n["id"])
                     if old and old.get("cvss") is not None and n["cvss"] is None:
@@ -146,10 +174,10 @@ def main():
             time.sleep(RATE_SLEEP)
         start = end
         # Her pencereden sonra ara durum — yarıda kesilirse baştan başlamaz
-        cves = sorted(store.values(), key=lambda c: c["published"], reverse=True)
+        cves = sorted(store.values(), key=lambda c: c.get("published") or "", reverse=True)
         save_json(all_path, {"updated": prev.get("updated", 0), "cves": cves})
 
-    cves = sorted(store.values(), key=lambda c: c["published"], reverse=True)
+    cves = sorted(store.values(), key=lambda c: c.get("published") or "", reverse=True)
     now_ms = int(now.timestamp() * 1000)
     save_json(os.path.join(OUT, "latest.json"),
               {"updated": now_ms, "total": len(cves),

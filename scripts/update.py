@@ -129,11 +129,24 @@ def write_outputs(store, now):
     return cves, months
 
 
+def load_store():
+    """Mevcut tüm kayıtları yükle. all.json yoksa arşiv aylarından kur:
+    böylece bir çalıştırma geçmişi asla silemez."""
+    all_path = os.path.join(OUT, "all.json")
+    prev = load_json(all_path, None)
+    if prev is None:
+        prev = {"updated": 0, "cves": []}
+        for name in sorted(os.listdir(ARCHIVE)) if os.path.isdir(ARCHIVE) else []:
+            if re.match(r"^\d{4}-\d{2}\.json$", name):
+                prev["cves"].extend(load_json(os.path.join(ARCHIVE, name), {"cves": []}).get("cves", []))
+        print("all.json yok; arşiv aylarından kuruldu", flush=True)
+    store = {c["id"]: c for c in prev.get("cves", []) if c.get("id")}
+    return store
+
+
 def main():
     os.makedirs(ARCHIVE, exist_ok=True)
-    all_path = os.path.join(OUT, "all.json")
-    prev = load_json(all_path, {"updated": 0, "cves": []})
-    store = {c["id"]: c for c in prev.get("cves", [])}
+    store = load_store()
     print(f"Mevcut kayıt: {len(store)}", flush=True)
 
     kev = fetch_kev()
