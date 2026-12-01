@@ -151,6 +151,7 @@ footer a{color:var(--muted);text-decoration:underline}
     <div class="tools">
       <input id="sq" type="text">
       <select id="ssev"></select>
+      <select id="ssort"></select>
       <button class="btn" id="sgo"></button>
     </div>
     <div id="searchStatus" class="meta"></div>
@@ -178,7 +179,7 @@ const I18N = {
  tr:{
   title:"Son CVE'ler", tabs:{cves:"Son zafiyetler",archive:"Arşiv",kev:"Aktif sömürülenler",search:"CVE ara",news:"Haberler",articles:"Makaleler",devs:"Geliştiriciler"},
   search:"CVE ID veya açıklamada ara", allSev:"Tüm önemler", r24:"Son 24 saat", r7:"Son 7 gün", r30:"Son 30 gün", rAll:"Tümü",
-  sortMod:"Son güncellenen", sortPub:"Yayın tarihi", sortScore:"CVSS skoru", sortEpss:"Sömürülme olasılığı (EPSS)",
+  sortNew:"En yeni", sortOld:"En eski", sortHigh:"En yüksek CVSS", sortLow:"En düşük CVSS", sortMod:"Son güncellenen", sortPub:"Yayın tarihi", sortScore:"CVSS skoru", sortEpss:"Sömürülme olasılığı (EPSS)",
   onlyKev:"Sadece KEV", onlyPoc:"GitHub referansı olanlar", count:"kayıt", updated:"veri güncelleme",
   fetchFail:"Veri alınamadı. Birkaç dakika sonra yeniden denenecek.", empty:"Eşleşen kayıt yok. Filtreleri gevşetin veya Arşiv / CVE ara sekmesini deneyin.",
   more:"Daha fazla göster", close:"Kapat", published:"Yayın", modified:"Güncelleme", cvss:"CVSS", epss:"Sömürülme olasılığı (EPSS)",
@@ -197,7 +198,7 @@ const I18N = {
  en:{
   title:"Latest CVEs", tabs:{cves:"Latest",archive:"Archive",kev:"Exploited in the wild",search:"Search CVE",news:"News",articles:"Articles",devs:"Developers"},
   search:"Search CVE ID or description", allSev:"All severities", r24:"Last 24 hours", r7:"Last 7 days", r30:"Last 30 days", rAll:"All",
-  sortMod:"Recently modified", sortPub:"Published date", sortScore:"CVSS score", sortEpss:"Exploit likelihood (EPSS)",
+  sortNew:"Newest first", sortOld:"Oldest first", sortHigh:"Highest CVSS", sortLow:"Lowest CVSS", sortMod:"Recently modified", sortPub:"Published date", sortScore:"CVSS score", sortEpss:"Exploit likelihood (EPSS)",
   onlyKev:"KEV only", onlyPoc:"Has GitHub references", count:"records", updated:"data updated",
   fetchFail:"Could not load data. Retrying in a few minutes.", empty:"No matching records. Loosen the filters or try Archive / Search CVE.",
   more:"Show more", close:"Close", published:"Published", modified:"Modified", cvss:"CVSS", epss:"Exploit likelihood (EPSS)",
@@ -266,6 +267,7 @@ function applyStatic(){
   const set = (id,opts) => { const v=$(id).value; $(id).innerHTML = opts.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join(''); if(v) $(id).value=v; };
   set('#range',[['all',T().rAll],['24',T().r24],['168',T().r7],['720',T().r30]]);
   set('#sort',[['mod',T().sortMod],['pub',T().sortPub],['score',T().sortScore],['epss',T().sortEpss]]);
+  set('#ssort',[['new',T().sortNew],['old',T().sortOld],['high',T().sortHigh],['low',T().sortLow]]);
   $('#q').placeholder = $('#aq').placeholder = T().search;
   $('#kq').placeholder = T().kevSearch; $('#sq').placeholder = T().searchPh;
   $('#lblKev').textContent = T().onlyKev; $('#lblPoc').textContent = T().onlyPoc;
@@ -402,12 +404,25 @@ async function localSearch(raw){
     try{ scan((await getJson(`data/archive/${m.month}.json`)).cves || []); }catch(e){} }
   return out;
 }
+/* CVE ara sonuçlarını seçilen sıraya göre sırala (en yeni / en eski / CVSS) */
+let searchRaw = [], searchEmpty;
+function sortSearch(){
+  const mode = $('#ssort').value || 'new';
+  const t = c => Date.parse(c.published || c.modified || '') || 0;
+  const sc = c => c.score != null ? c.score : (c.cvss != null ? c.cvss : -1);
+  const cmp = {
+    new:(a,b)=>t(b)-t(a), old:(a,b)=>t(a)-t(b),
+    high:(a,b)=>sc(b)-sc(a) || t(b)-t(a), low:(a,b)=>sc(a)-sc(b) || t(b)-t(a)
+  }[mode];
+  setList('search', [...searchRaw].sort(cmp), searchEmpty);
+}
+function setSearch(recs, emptyMsg){ searchRaw = recs; searchEmpty = emptyMsg; sortSearch(); }
 async function liveSearch(){
   const raw = $('#sq').value.trim(); if(!raw) return;
   const st = $('#searchStatus'); st.textContent = T().searching;
   const isId = /^CVE-\d{4}-\d{4,}$/i.test(raw);
   if(isId){
-    try{ setList('search',[await cveFromList(raw)]); st.textContent = '1 ' + T().found; return; }catch(_){}
+    try{ setSearch([await cveFromList(raw)]); st.textContent = '1 ' + T().found; return; }catch(_){}
   }
   const p = new URLSearchParams({resultsPerPage:'40'});
   if(isId) p.set('cveId', raw.toUpperCase()); else p.set('keywordSearch', raw);
@@ -416,13 +431,13 @@ async function liveSearch(){
     const r = await fetch('https://services.nvd.nist.gov/rest/json/cves/2.0?' + p);
     if(!r.ok) throw new Error(r.status);
     const j = await r.json();
-    const recs = (j.vulnerabilities||[]).map(v=>nvdToRec(v.cve)).sort((a,b)=>(b.published||'')<(a.published||'')?-1:1);
+    const recs = (j.vulnerabilities||[]).map(v=>nvdToRec(v.cve));
     st.textContent = `${j.totalResults} ${T().found}`;
-    setList('search', recs, T().searchNone);
+    setSearch(recs, T().searchNone);
   }catch(e){
     const recs = await localSearch(raw);
     st.innerHTML = `${esc(T().searchLocal)} (${recs.length} ${T().found}) <a target="_blank" rel="noopener" href="https://nvd.nist.gov/vuln/search#/nvd/home?keyword=${encodeURIComponent(raw)}&resultType=records">${esc(T().openNvd)}</a>`;
-    setList('search', recs, T().searchNone);
+    setSearch(recs, T().searchNone);
   }
 }
 
@@ -459,6 +474,7 @@ $('#month').addEventListener('change', loadMonth);
 for(const id of ['#aq','#asev']) $(id).addEventListener('input', filterArchive);
 $('#kq').addEventListener('input', filterKev);
 $('#sgo').addEventListener('click', liveSearch);
+$('#ssort').addEventListener('input', sortSearch);
 $('#sq').addEventListener('keydown', e=>{ if(e.key==='Enter') liveSearch(); });
 
 applyStatic();
