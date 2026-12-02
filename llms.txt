@@ -1,0 +1,15 @@
+# LatestCve
+
+> NIST NVD'deki son CVE zafiyetlerini, CISA KEV (aktif sömürülen) listesini, EPSS skorlarını ve savunma talimatlarını dakikalar içinde güncelleyen ücretsiz zafiyet takip sitesi. TR/EN.
+
+## Ana sayfalar
+- [Ana sayfa](https://currentcve.dpdns.org/): Son zafiyetler, arşiv, aktif sömürülenler, CVE arama
+- [CVE listesi](https://currentcve.dpdns.org/cve/): Statik CVE sayfaları ve KEV kayıtları
+- [Site haritası](https://currentcve.dpdns.org/sitemap.xml)
+
+## Veri
+- [Son kayıtlar (JSON)](https://currentcve.dpdns.org/data/latest.json)
+- [CISA KEV (JSON)](https://currentcve.dpdns.org/data/kev.json)
+
+## Notlar
+Veriler NVD, CISA KEV ve FIRST EPSS kaynaklıdır. Resmî karar için kaynaklara bakın. Kullanım koşulları: https://currentcve.dpdns.org/terms.html
