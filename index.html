@@ -417,7 +417,7 @@ function filterCves(keep){
   const ep = c => (typeof c.epss === 'number' ? c.epss : 0);
   let r = S.latest.filter(c =>
     (!sev || c.severity===sev) && (!kevOnly || S.kevMap.has(c.id) || c.kev === true) &&
-    (!pocOnly || (c.poc && c.poc.length)) &&
+    (!pocOnly || (c.poc && c.poc.length) || c.github_refs > 0 || (c.refs && c.refs.length)) &&
     (!since || new Date((c.modified||c.published||'')+'Z').getTime() >= since) &&
     (!q || c.id.toLowerCase().includes(q) || (c.description||'').toLowerCase().includes(q)));
   const key = {mod:c=>c.modified||c.published||'', pub:c=>c.published||'', score:sc, epss:ep}[sort];
