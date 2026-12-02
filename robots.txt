@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /cve.html
+Disallow: /r34l4dmin/
+
+Sitemap: https://currentcve.dpdns.org/sitemap.xml
