@@ -72,15 +72,39 @@ def normalize(item, kev_set):
     }
 
 
+KEV_URLS = (
+    "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+    "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+)
+
+
+def fetch_kev_items():
+    """CISA KEV kataloğunu site şemasına çevirir (en yeni eklenen başta). Resmi adres olmazsa GitHub yansısı denenir."""
+    for url in KEV_URLS:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "LatestCve/2.0"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                vulns = json.load(r)["vulnerabilities"]
+            items = [{
+                "id": x["cveID"].upper(),
+                "vendor": x.get("vendorProject", ""),
+                "product": x.get("product", ""),
+                "name": x.get("vulnerabilityName", ""),
+                "desc": x.get("shortDescription", ""),
+                "added": x.get("dateAdded", ""),
+                "due": x.get("dueDate", ""),
+                "action": x.get("requiredAction", ""),
+                "ransomware": x.get("knownRansomwareCampaignUse", ""),
+            } for x in vulns if CVE_RE.match(x.get("cveID", ""))]
+            items.sort(key=lambda i: (i["added"], i["id"]), reverse=True)
+            return items
+        except Exception as e:
+            print("KEV hatası:", url, e)
+    return []
+
+
 def fetch_kev():
-    try:
-        with urllib.request.urlopen(
-                "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-                timeout=60) as r:
-            return {x["cveID"].upper() for x in json.load(r)["vulnerabilities"]}
-    except Exception as e:
-        print("KEV hatası:", e)
-        return set()
+    return {i["id"] for i in fetch_kev_items()}
 
 
 def load_json(path, default):
@@ -174,7 +198,10 @@ def main():
     store = {c["id"]: c for c in prev.get("cves", [])}
     print(f"Mevcut kayıt: {len(store)}", flush=True)
 
-    kev = fetch_kev()
+    kev_items = fetch_kev_items()
+    kev = {i["id"] for i in kev_items}
+    if kev_items:                       # boş/başarısız çekimde eski kev.json bozulmasın
+        save_json(os.path.join(OUT, "kev.json"), {"updated": int(time.time() * 1000), "count": len(kev_items), "items": kev_items})
     now = dt.datetime.now(dt.timezone.utc)
     last = dt.datetime.fromtimestamp(prev.get("updated", 0) / 1000, dt.timezone.utc) if prev.get("updated") else None
     if store and last and now - last < MAX_INCREMENTAL:
