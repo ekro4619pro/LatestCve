@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""LatestCve güncelleme: son 120 günün CVE'lerini NVD'den çeker,
-data/all.json'a ekler, latest.json + archive/ yeniden yazar.
-30 dakikada bir GitHub Actions tarafından çalıştırılır.
+"""LatestCve güncelleme (artımlı).
+
+Normal çalışma: yalnızca son çalışmadan beri DEĞİŞEN/YENİ kayıtları NVD'den çeker (lastMod penceresi, 1 sayfa),
+data/all.json'a işler; latest.json, meta.json ve yalnızca değişen aylık arşiv dosyalarını yazar.
+İlk çalışma veya uzun aradan sonra (watermark yok/çok eski): son 119 günün yayınlanan kayıtlarını çeker.
+NVD hata verirse hiçbir dosya yazılmaz (eski veri bozulmadan kalır).
 """
 import json, os, re, time, datetime as dt
 import urllib.request, urllib.parse
@@ -13,7 +16,9 @@ LATEST_CAP = 500
 NVD_KEY = os.environ.get("NVD_API_KEY", "")
 CVE_RE = re.compile(r"^CVE-\d{4}-\d{4,7}$", re.I)
 RATE_SLEEP = 0.6 if NVD_KEY else 6.0
-WINDOW = dt.timedelta(days=120)
+WINDOW = dt.timedelta(days=119)          # NVD en fazla 120 günlük aralığı kabul eder; sınırın altında kal
+OVERLAP = dt.timedelta(minutes=30)       # artımlı çalışmada pencereyi biraz geriden başlat (kaçan kayıt olmasın)
+MAX_INCREMENTAL = dt.timedelta(days=100) # watermark bundan eskiyse tam çekime dön
 
 
 def nvd_get(params, tries=3):
@@ -94,9 +99,9 @@ def save_json(path, obj):
     os.replace(tmp, path)
 
 
-def write_archive(cves, now_ms):
+def write_archive(cves, now_ms, touched=None):
     """Aylık dosyalar ({"count","cves"}) + archive/index.json üretir.
-    backfill.py ile aynı yapıyı korur — index.html her ikisini de okur."""
+    touched verilirse yalnızca o aylar yeniden yazılır (büyük dosyalar gereksiz yere değişmez)."""
     months = {}
     for c in cves:
         ym = (c.get("published") or "")[:7]
@@ -104,6 +109,8 @@ def write_archive(cves, now_ms):
             continue
         months.setdefault(ym, []).append(c)
     for ym, items in months.items():
+        if touched is not None and ym not in touched:
+            continue
         save_json(os.path.join(ARCHIVE, f"{ym}.json"),
                   {"count": len(items), "cves": items})
     save_json(os.path.join(ARCHIVE, "index.json"), {
@@ -116,17 +123,48 @@ def write_archive(cves, now_ms):
     return months
 
 
-def write_outputs(store, now):
-    """all.json, latest.json, archive/*.json hepsini tek yerden yaz."""
+def newest_key(c):
+    return c.get("modified") or c.get("published") or ""
+
+
+def write_outputs(store, now, changed_ids, mode):
+    """latest.json + meta.json her zaman; all.json ve arşiv yalnızca değişiklik varsa."""
     now_ms = int(now.timestamp() * 1000)
-    cves = sorted(store.values(), key=lambda c: c.get("published") or "", reverse=True)
-    save_json(os.path.join(OUT, "all.json"),
-              {"updated": now_ms, "cves": cves})
+    by_pub = sorted(store.values(), key=lambda c: c.get("published") or "", reverse=True)
+    latest = sorted(store.values(), key=newest_key, reverse=True)[:LATEST_CAP]
+    months = None
+    if changed_ids or mode == "full":
+        save_json(os.path.join(OUT, "all.json"), {"updated": now_ms, "cves": by_pub})
+        touched = None if mode == "full" else {
+            (store[i].get("published") or "")[:7] for i in changed_ids if i in store}
+        months = write_archive(by_pub, now_ms, touched)
     save_json(os.path.join(OUT, "latest.json"),
-              {"updated": now_ms, "total": len(cves),
-               "cves": cves[:LATEST_CAP]})
-    months = write_archive(cves, now_ms)
-    return cves, months
+              {"updated": now_ms, "total": len(by_pub), "cves": latest})
+    # Küçük dosya: site her dakika buna bakar, değişince latest.json'u indirir.
+    save_json(os.path.join(OUT, "meta.json"), {
+        "updated": now_ms, "mode": mode, "changed": len(changed_ids),
+        "newest": newest_key(latest[0]) if latest else "", "total": len(by_pub)})
+    return by_pub, months
+
+
+def pull(kind, start, end):
+    """NVD'den [start, end] aralığını sayfa sayfa getirir. kind: 'pub' (yayın tarihi) | 'mod' (son değişiklik)."""
+    pre = "pub" if kind == "pub" else "lastMod"
+    fmt = "%Y-%m-%dT%H:%M:%S.000"
+    idx = 0
+    while True:
+        res = nvd_get({
+            f"{pre}StartDate": start.strftime(fmt), f"{pre}EndDate": end.strftime(fmt),
+            "resultsPerPage": 2000, "startIndex": idx,
+        })
+        total = res.get("totalResults", 0)
+        for it in res.get("vulnerabilities", []):
+            yield it
+        idx += res.get("resultsPerPage", 0)
+        print(f"  {min(idx, total)}/{total}", flush=True)
+        if idx >= total or res.get("resultsPerPage", 0) == 0:
+            return
+        time.sleep(RATE_SLEEP)
 
 
 def main():
@@ -138,42 +176,42 @@ def main():
 
     kev = fetch_kev()
     now = dt.datetime.now(dt.timezone.utc)
-    start = now - WINDOW
-    end = now
+    last = dt.datetime.fromtimestamp(prev.get("updated", 0) / 1000, dt.timezone.utc) if prev.get("updated") else None
+    if store and last and now - last < MAX_INCREMENTAL:
+        mode, start = "mod", last - OVERLAP
+    else:
+        mode, start = "full", now - WINDOW
+    print(f"Mod: {mode} | başlangıç: {start.isoformat()}", flush=True)
 
-    start_idx, total = 0, None
-    while True:
-        res = nvd_get({
-            "pubStartDate": start.strftime("%Y-%m-%dT%H:%M:%S.000"),
-            "pubEndDate":   end.strftime("%Y-%m-%dT%H:%M:%S.000"),
-            "resultsPerPage": 2000, "startIndex": start_idx,
-        })
-        total = res.get("totalResults", 0)
-        for it in res.get("vulnerabilities", []):
-            n = normalize(it, kev)
-            if n:
-                old = store.get(n["id"])
-                if old:
-                    # Eski zenginleştirmeyi (EPSS, PoC, AI) koru
-                    if n.get("epss") is None and old.get("epss") is not None:
-                        n["epss"] = old["epss"]
-                    if (not n.get("poc")) and old.get("poc"):
-                        n["poc"] = old["poc"]
-                    if not n.get("rem") and old.get("rem"):
-                        n["rem"] = old["rem"]
-                    if n.get("cvss") is None and old.get("cvss") is not None:
-                        n["cvss"] = old["cvss"]
-                        n["score"] = old.get("score", old["cvss"])
-                        n["severity"] = old.get("severity", "UNKNOWN")
-                store[n["id"]] = n
-        start_idx += res.get("resultsPerPage", 0)
-        print(f"  {min(start_idx, total)}/{total}", flush=True)
-        if start_idx >= total or res.get("resultsPerPage", 0) == 0:
-            break
-        time.sleep(RATE_SLEEP)
+    window_floor = (now - WINDOW).strftime("%Y-%m-%dT%H:%M:%S")
+    changed = set()
+    for it in pull("mod" if mode == "mod" else "pub", start, now):
+        n = normalize(it, kev)
+        if not n:
+            continue
+        old = store.get(n["id"])
+        # Artımlı modda eski (pencere dışı) yayınlanmış kayıtları, zaten tutmuyorsak alma
+        if mode == "mod" and not old and (n.get("published") or "") < window_floor:
+            continue
+        if old:
+            # Eski zenginleştirmeyi (EPSS, PoC, AI) koru
+            if n.get("epss") is None and old.get("epss") is not None:
+                n["epss"] = old["epss"]
+            if (not n.get("poc")) and old.get("poc"):
+                n["poc"] = old["poc"]
+            if not n.get("rem") and old.get("rem"):
+                n["rem"] = old["rem"]
+            if n.get("cvss") is None and old.get("cvss") is not None:
+                n["cvss"] = old["cvss"]
+                n["score"] = old.get("score", old["cvss"])
+                n["severity"] = old.get("severity", "UNKNOWN")
+            if old.get("modified") == n.get("modified") and old.get("severity") == n.get("severity"):
+                continue                      # aslında değişmemiş
+        store[n["id"]] = n
+        changed.add(n["id"])
 
-    cves, months = write_outputs(store, now)
-    print(f"Bitti. Toplam: {len(cves)} | ay sayısı: {len(months)}", flush=True)
+    cves, months = write_outputs(store, now, changed, mode)
+    print(f"Bitti. Toplam: {len(cves)} | değişen: {len(changed)} | mod: {mode}", flush=True)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
-// LatestCve API v2 — Cloudflare Workers + D1
+// LatestCve API v3 — Cloudflare Workers + D1
 // Anonim hesaplar (e-posta yok), Cloudflare Turnstile captcha, sözleşme onayı, roller (user/moderator/admin),
-// resmi yazılar (haber/makale), forum, moderasyon, API anahtarları.
+// resmi yazılar (haber/makale), kullanıcı makaleleri (onaylı), exploit/PoC arşivi (yalnızca admin), forum,
+// moderasyon, kullanıcı yönetimi (izin/şifre/rol/engel), site ayarları, API anahtarları.
 
 const enc = new TextEncoder();
 const PBKDF2_ITERATIONS = 100000;
@@ -8,8 +9,10 @@ const SESSION_DAYS = 30;
 const WRITE_LIMIT_PER_MIN = 10;
 const API_LIMIT_PER_MIN = 60;
 const CATEGORIES = ["general", "vulnerabilities", "defense", "tools"];
-const RESERVED_ANY = /(admin|latestcve|moderator|yonetici|official|resmi)/i;
+const RESERVED_ANY = /(admin|latestcve|moderator|yonetici|official|resmi|r34l4dmin)/i;
 const RESERVED_EXACT = /^(root|system|support|staff|mod|owner)$/i;
+const ARTICLE_KINDS = ["news", "article", "community"]; // news/article: yalnızca staff; community: her yazar, onay bekler
+const ARTICLE_STATUSES = ["pending", "published", "rejected"];
 
 const TV = (env) => String(env.TERMS_VERSION || "1");
 
@@ -96,7 +99,7 @@ async function currentUser(req, env) {
   const token = auth.slice(7);
   if (token.startsWith("lc_")) return null;
   return env.DB.prepare(
-    "SELECT u.id, u.username, u.role, u.banned, u.terms_version FROM sessions s JOIN users u ON u.id = s.user_id " +
+    "SELECT u.id, u.username, u.role, u.banned, u.terms_version, u.can_article, u.can_forum FROM sessions s JOIN users u ON u.id = s.user_id " +
     "WHERE s.token_hash = ? AND s.expires_at > ?"
   ).bind(await sha256(token), Date.now()).first();
 }
@@ -117,6 +120,12 @@ async function staffOnly(req, env) {
   if (!isStaff(w.user)) return { err: json({ error: "forbidden" }, 403) };
   return w;
 }
+async function adminOnly(req, env) {
+  const w = await writer(req, env);
+  if (w.err) return w;
+  if (w.user.role !== "admin") return { err: json({ error: "forbidden" }, 403) };
+  return w;
+}
 const modLog = (env, actor, action, target) =>
   env.DB.prepare("INSERT INTO mod_log (actor_id, action, target, created_at) VALUES (?, ?, ?, ?)")
     .bind(actor, action, String(target).slice(0, 200), Date.now()).run();
@@ -135,6 +144,7 @@ async function recordTerms(env, userId, version) {
 }
 
 async function register(req, env) {
+  if ((await getSettings(env)).registration_open === "0") return json({ error: "registration_closed" }, 403);
   const body = await req.json().catch(() => null);
   const username = typeof body?.username === "string" ? body.username.trim() : "";
   const password = typeof body?.password === "string" ? body.password : "";
@@ -185,7 +195,8 @@ async function logout(req, env) {
 
 async function me(req, env) {
   const u = await authUser(req, env);
-  return u ? json({ id: u.id, username: u.username, role: u.role, terms_ok: u.terms_version === TV(env), terms_version: TV(env) })
+  return u ? json({ id: u.id, username: u.username, role: u.role, terms_ok: u.terms_version === TV(env), terms_version: TV(env),
+                    can_article: !!u.can_article, can_forum: !!u.can_forum })
            : json({ error: "unauthorized" }, 401);
 }
 
@@ -261,19 +272,40 @@ async function apiCve(req, env, id) {
   return cve ? json(cve) : json({ error: "not_found" }, 404);
 }
 
-// ---------- resmi yazılar (haber / makale): yalnızca admin ve moderatör yazar ----------
-async function listArticles(env, url) {
+// ---------- yazılar: resmi haber/makale (yalnızca admin+moderatör) ve kullanıcı makaleleri (onay bekler) ----------
+// kind=news|article -> yazar staff olmalı, durum her zaman published.
+// kind=community     -> herhangi bir yazar (writer) gönderebilir, durum 'pending' olarak başlar; admin/moderatör onaylar/reddeder.
+async function listArticles(req, env, url) {
   const kind = url.searchParams.get("kind");
   const limit = Math.min(parseInt(url.searchParams.get("limit") || "30", 10) || 30, 100);
-  const where = kind === "news" || kind === "article" ? "WHERE a.kind = ?" : "WHERE ? IS NOT NULL";
+  const kindOk = ARTICLE_KINDS.includes(kind);
+  const statusParam = url.searchParams.get("status");
+  const u = await authUser(req, env);
+  const parts = [], binds = [];
+  parts.push(kindOk ? "a.kind = ?" : "? IS NOT NULL");
+  binds.push(kindOk ? kind : "x");
+  if (url.searchParams.get("mine") === "true") {
+    // Yazarın kendi gönderileri: durumu ne olursa olsun yalnızca kendisine gösterilir.
+    if (!u) return json({ error: "unauthorized" }, 401);
+    parts.push("a.user_id = ?");
+    binds.push(u.id);
+  } else {
+    // Herkese açık: yalnızca yayındaki yazılar. Staff, status= ile bekleyen/reddedilenleri de görebilir.
+    let statusFilter = "published";
+    if (isStaff(u) && ARTICLE_STATUSES.includes(statusParam)) statusFilter = statusParam;
+    else if (isStaff(u) && statusParam === "all") statusFilter = null;
+    if (statusFilter) { parts.push("a.status = ?"); binds.push(statusFilter); }
+  }
+  binds.push(limit);
   const { results } = await env.DB.prepare(
-    `SELECT a.id, a.kind, a.title_tr, a.title_en, a.body_tr, a.body_en, a.url, a.created_at, a.updated_at, u.username, u.role
-     FROM articles a JOIN users u ON u.id = a.user_id ${where} ORDER BY a.created_at DESC LIMIT ?`
-  ).bind(kind === "news" || kind === "article" ? kind : "x", limit).all();
+    `SELECT a.id, a.kind, a.status, a.title_tr, a.title_en, a.body_tr, a.body_en, a.url, a.created_at, a.updated_at, u.username, u.role
+     FROM articles a JOIN users u ON u.id = a.user_id WHERE ${parts.join(" AND ")} ORDER BY a.created_at DESC LIMIT ?`
+  ).bind(...binds).all();
   return json({ items: results });
 }
-function parseArticle(body) {
-  const kind = body?.kind === "news" ? "news" : body?.kind === "article" ? "article" : null;
+function parseArticle(body, allowCommunity) {
+  const kind = body?.kind === "news" ? "news" : body?.kind === "article" ? "article"
+             : (allowCommunity && body?.kind === "community") ? "community" : null;
   const title_tr = text(body?.title_tr, 3, 150), body_tr = text(body?.body_tr, 1, 20000);
   const title_en = text(body?.title_en, 0, 150) || "", body_en = text(body?.body_en, 0, 20000) || "";
   const url = httpUrl(body?.url);
@@ -281,42 +313,82 @@ function parseArticle(body) {
   return { kind, title_tr, body_tr, title_en, body_en, url };
 }
 async function createArticle(req, env) {
-  const w = await staffOnly(req, env);
+  const body = await req.json().catch(() => null);
+  const isCommunity = body?.kind === "community";
+  const w = isCommunity ? await writer(req, env) : await staffOnly(req, env);
   if (w.err) return w.err;
-  const a = parseArticle(await req.json().catch(() => null));
+  const a = parseArticle(body, true);
   if (!a) return json({ error: "invalid_input" }, 400);
+  if (!isCommunity && !isStaff(w.user)) return json({ error: "forbidden" }, 403); // ek güvence
+  if (isCommunity) {
+    if (!isStaff(w.user) && !w.user.can_article) return json({ error: "forbidden" }, 403);
+    const cf = await needCaptcha(env, body);
+    if (cf) return cf;
+    if (!(await withinLimit(env, "w:" + w.user.id, WRITE_LIMIT_PER_MIN))) return json({ error: "rate_limited" }, 429);
+  }
+  const status = isCommunity && !isStaff(w.user) ? "pending" : "published";
   const now = Date.now();
   const row = await env.DB.prepare(
-    "INSERT INTO articles (user_id, kind, title_tr, title_en, body_tr, body_en, url, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?) RETURNING id"
-  ).bind(w.user.id, a.kind, a.title_tr, a.title_en, a.body_tr, a.body_en, a.url, now, now).first();
-  await modLog(env, w.user.id, "article_create", row.id);
-  return json({ id: row.id }, 201);
+    "INSERT INTO articles (user_id, kind, status, title_tr, title_en, body_tr, body_en, url, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?) RETURNING id"
+  ).bind(w.user.id, a.kind, status, a.title_tr, a.title_en, a.body_tr, a.body_en, a.url, now, now).first();
+  if (!isCommunity) await modLog(env, w.user.id, "article_create", row.id);
+  return json({ id: row.id, status }, 201);
 }
-async function articleAccess(env, w, id) {
-  const art = await env.DB.prepare("SELECT id, user_id FROM articles WHERE id = ?").bind(id).first();
-  if (!art) return json({ error: "not_found" }, 404);
-  if (art.user_id !== w.user.id && w.user.role !== "admin") return json({ error: "forbidden" }, 403);
-  return null;
+async function myArticles(req, env) {
+  const u = await authUser(req, env);
+  if (!u) return json({ error: "unauthorized" }, 401);
+  const { results } = await env.DB.prepare(
+    "SELECT id, kind, status, title_tr, title_en, body_tr, body_en, url, created_at, updated_at FROM articles WHERE user_id = ? ORDER BY created_at DESC LIMIT 100"
+  ).bind(u.id).all();
+  return json({ items: results });
+}
+async function articleRow(env, id) {
+  return env.DB.prepare("SELECT id, user_id, kind, status FROM articles WHERE id = ?").bind(id).first();
+}
+// Sahip (yalnızca kendi 'community' yazısı, onaylanmadan önce) ya da staff düzenleyebilir/silebilir.
+async function articleCanEdit(w, art) {
+  if (!art) return false;
+  if (isStaff(w.user)) return true;
+  return art.kind === "community" && art.user_id === w.user.id && art.status !== "published";
 }
 async function updateArticle(req, env, id) {
-  const w = await staffOnly(req, env);
+  const w = await writer(req, env);
   if (w.err) return w.err;
-  const deny = await articleAccess(env, w, id);
-  if (deny) return deny;
-  const a = parseArticle(await req.json().catch(() => null));
-  if (!a) return json({ error: "invalid_input" }, 400);
-  await env.DB.prepare("UPDATE articles SET kind=?, title_tr=?, title_en=?, body_tr=?, body_en=?, url=?, updated_at=? WHERE id=?")
-    .bind(a.kind, a.title_tr, a.title_en, a.body_tr, a.body_en, a.url, Date.now(), id).run();
-  await modLog(env, w.user.id, "article_update", id);
+  const art = await articleRow(env, id);
+  if (!art) return json({ error: "not_found" }, 404);
+  if (!(await articleCanEdit(w, art))) return json({ error: "forbidden" }, 403);
+  const body = await req.json().catch(() => null);
+  const a = parseArticle(body, art.kind === "community");
+  if (!a || a.kind !== art.kind) return json({ error: "invalid_input" }, 400);
+  // Sahip kendi bekleyen yazısını düzenlerse tekrar onaya düşer; staff düzenlerse durum aynı kalır.
+  const nextStatus = isStaff(w.user) ? art.status : "pending";
+  await env.DB.prepare("UPDATE articles SET title_tr=?, title_en=?, body_tr=?, body_en=?, url=?, status=?, updated_at=? WHERE id=?")
+    .bind(a.title_tr, a.title_en, a.body_tr, a.body_en, a.url, nextStatus, Date.now(), id).run();
+  if (isStaff(w.user)) await modLog(env, w.user.id, "article_update", id);
   return json({ ok: true });
 }
 async function deleteArticle(req, env, id) {
+  const w = await writer(req, env);
+  if (w.err) return w.err;
+  const art = await articleRow(env, id);
+  if (!art) return json({ error: "not_found" }, 404);
+  const owner = art.user_id === w.user.id;
+  if (!isStaff(w.user) && !owner) return json({ error: "forbidden" }, 403);
+  await env.DB.prepare("DELETE FROM articles WHERE id = ?").bind(id).run();
+  if (isStaff(w.user) && !owner) await modLog(env, w.user.id, "article_delete", id);
+  return json({ ok: true });
+}
+// Yalnızca admin/moderatör: kullanıcı makalesini onayla/reddet.
+async function setArticleStatus(req, env, id) {
   const w = await staffOnly(req, env);
   if (w.err) return w.err;
-  const deny = await articleAccess(env, w, id);
-  if (deny) return deny;
-  await env.DB.prepare("DELETE FROM articles WHERE id = ?").bind(id).run();
-  await modLog(env, w.user.id, "article_delete", id);
+  const art = await articleRow(env, id);
+  if (!art || art.kind !== "community") return json({ error: "not_found" }, 404);
+  const body = await req.json().catch(() => null);
+  const status = ARTICLE_STATUSES.includes(body?.status) ? body.status : null;
+  if (!status) return json({ error: "invalid_input" }, 400);
+  await env.DB.prepare("UPDATE articles SET status=?, updated_at=? WHERE id=?").bind(status, Date.now(), id).run();
+  await modLog(env, w.user.id, "article_" + status, id);
   return json({ ok: true });
 }
 
@@ -336,6 +408,7 @@ async function listThreads(env, url) {
 async function createThread(req, env) {
   const w = await writer(req, env);
   if (w.err) return w.err;
+  if (!isStaff(w.user) && !w.user.can_forum) return json({ error: "forbidden" }, 403);
   const body = await req.json().catch(() => null);
   const title = text(body?.title, 5, 150), content = text(body?.body, 1, 10000);
   const category = CATEGORIES.includes(body?.category) ? body.category : "general";
@@ -364,6 +437,7 @@ async function getThread(env, id) {
 async function createPost(req, env, threadId) {
   const w = await writer(req, env);
   if (w.err) return w.err;
+  if (!isStaff(w.user) && !w.user.can_forum) return json({ error: "forbidden" }, 403);
   const thread = await env.DB.prepare("SELECT id, locked FROM threads WHERE id = ? AND hidden = 0").bind(threadId).first();
   if (!thread) return json({ error: "not_found" }, 404);
   if (thread.locked) return json({ error: "thread_locked" }, 403);
@@ -464,6 +538,181 @@ async function adminSetRole(req, env) {
   return json({ ok: true });
 }
 
+// ---------- yönetim: kullanıcı hesapları (yalnızca admin) ----------
+// Liste, arama ve sayfalama. Parola özeti asla döndürülmez.
+async function adminListUsers(req, env, url) {
+  const w = await adminOnly(req, env);
+  if (w.err) return w.err;
+  const q = (url.searchParams.get("q") || "").trim();
+  const limit = Math.min(parseInt(url.searchParams.get("limit") || "50", 10) || 50, 200);
+  const where = q ? "WHERE instr(lower(username), lower(?)) > 0" : "WHERE 1=1";
+  const { results } = await env.DB.prepare(
+    `SELECT id, username, role, banned, can_article, can_forum, created_at FROM users ${where} ORDER BY id DESC LIMIT ?`
+  ).bind(...(q ? [q, limit] : [limit])).all();
+  return json({ users: results });
+}
+// Admin, bir kullanıcının makale/forum yazma iznini açıp kapatabilir (rolü veya engelini değiştirmez).
+async function adminSetPermissions(req, env, id) {
+  const w = await adminOnly(req, env);
+  if (w.err) return w.err;
+  const target = await env.DB.prepare("SELECT id, role FROM users WHERE id = ?").bind(id).first();
+  if (!target) return json({ error: "not_found" }, 404);
+  const body = await req.json().catch(() => null);
+  const can_article = body?.can_article === false ? 0 : body?.can_article === true ? 1 : null;
+  const can_forum = body?.can_forum === false ? 0 : body?.can_forum === true ? 1 : null;
+  if (can_article === null && can_forum === null) return json({ error: "invalid_input" }, 400);
+  const sets = [], binds = [];
+  if (can_article !== null) { sets.push("can_article = ?"); binds.push(can_article); }
+  if (can_forum !== null) { sets.push("can_forum = ?"); binds.push(can_forum); }
+  binds.push(id);
+  await env.DB.prepare(`UPDATE users SET ${sets.join(", ")} WHERE id = ?`).bind(...binds).run();
+  await modLog(env, w.user.id, "permissions", id);
+  return json({ ok: true });
+}
+// Admin, bir kullanıcının parolasını doğrudan değiştirebilir (parola kurtarma yoktur; bu tek yoldur).
+// Hesaplar anonim olduğundan kullanıcıya bildirim gönderilmez; yalnızca destek talebi üzerine kullanılmalıdır.
+async function adminSetPassword(req, env, id) {
+  const w = await adminOnly(req, env);
+  if (w.err) return w.err;
+  const target = await env.DB.prepare("SELECT id, role FROM users WHERE id = ?").bind(id).first();
+  if (!target) return json({ error: "not_found" }, 404);
+  if (target.role === "admin" && target.id !== w.user.id) return json({ error: "forbidden" }, 403);
+  const body = await req.json().catch(() => null);
+  const password = typeof body?.password === "string" ? body.password : "";
+  if (password.length < 8 || password.length > 200) return json({ error: "invalid_password" }, 400);
+  const hash = await makePasswordHash(password);
+  await env.DB.prepare("UPDATE users SET password_hash = ? WHERE id = ?").bind(hash, id).run();
+  await env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(id).run(); // mevcut oturumları kapat
+  await modLog(env, w.user.id, "password_reset", id);
+  return json({ ok: true });
+}
+
+async function adminLog(req, env) {
+  const w = await adminOnly(req, env);
+  if (w.err) return w.err;
+  const { results } = await env.DB.prepare(
+    `SELECT l.id, l.action, l.target, l.created_at, u.username AS actor FROM mod_log l LEFT JOIN users u ON u.id = l.actor_id ORDER BY l.id DESC LIMIT 100`
+  ).all();
+  return json({ log: results });
+}
+
+// ---------- exploits/PoC arşivi: yalnızca admin yükler, herkes okur ----------
+async function listExploits(env, url) {
+  const q = (url.searchParams.get("q") || "").trim().toLowerCase();
+  const cve = (url.searchParams.get("cve") || "").trim().toUpperCase();
+  const limit = Math.min(parseInt(url.searchParams.get("limit") || "30", 10) || 30, 100);
+  const { results } = await env.DB.prepare(
+    `SELECT e.id, e.cve_id, e.title, e.summary, e.language, e.url, e.created_at, e.updated_at, u.username
+     FROM exploits e JOIN users u ON u.id = e.user_id WHERE e.published = 1 ORDER BY e.created_at DESC LIMIT ?`
+  ).bind(Math.min(limit * 3, 300)).all();
+  const filtered = results.filter((r) =>
+    (!cve || r.cve_id.toUpperCase() === cve) &&
+    (!q || r.title.toLowerCase().includes(q) || r.cve_id.toLowerCase().includes(q) || (r.summary || "").toLowerCase().includes(q))
+  ).slice(0, limit);
+  return json({ items: filtered });
+}
+// Yönetim paneli: yayında olmayanlar ve kod dahil tam liste (yalnızca admin)
+async function adminListExploits(req, env) {
+  const w = await adminOnly(req, env);
+  if (w.err) return w.err;
+  const { results } = await env.DB.prepare(
+    "SELECT id, cve_id, title, summary, language, code, url, published, created_at, updated_at FROM exploits ORDER BY created_at DESC LIMIT 200"
+  ).all();
+  return json({ items: results });
+}
+async function getExploit(env, id) {
+  const row = await env.DB.prepare(
+    `SELECT e.id, e.cve_id, e.title, e.summary, e.language, e.code, e.url, e.created_at, e.updated_at, u.username
+     FROM exploits e JOIN users u ON u.id = e.user_id WHERE e.id = ? AND e.published = 1`).bind(id).first();
+  return row ? json(row) : json({ error: "not_found" }, 404);
+}
+function parseExploit(body) {
+  const title = text(body?.title, 3, 150);
+  const cve_id = /^CVE-\d{4}-\d{4,}$/i.test(String(body?.cve_id || "").trim()) ? body.cve_id.trim().toUpperCase() : "";
+  const summary = text(body?.summary, 0, 2000) || "";
+  const language = text(body?.language, 0, 40) || "";
+  const code = text(body?.code, 1, 100000);
+  const url = httpUrl(body?.url);
+  if (!title || !code || url === null) return null;
+  return { title, cve_id, summary, language, code, url };
+}
+async function createExploit(req, env) {
+  const w = await adminOnly(req, env);
+  if (w.err) return w.err;
+  const body = await req.json().catch(() => null);
+  const e = parseExploit(body);
+  if (!e) return json({ error: "invalid_input" }, 400);
+  const now = Date.now();
+  const row = await env.DB.prepare(
+    "INSERT INTO exploits (user_id, cve_id, title, summary, language, code, url, published, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?) RETURNING id"
+  ).bind(w.user.id, e.cve_id, e.title, e.summary, e.language, e.code, e.url, body?.published === false ? 0 : 1, now, now).first();
+  await modLog(env, w.user.id, "exploit_create", row.id);
+  return json({ id: row.id }, 201);
+}
+async function updateExploit(req, env, id) {
+  const w = await adminOnly(req, env);
+  if (w.err) return w.err;
+  const body = await req.json().catch(() => null);
+  const e = parseExploit(body);
+  if (!e) return json({ error: "invalid_input" }, 400);
+  const published = body?.published === false ? 0 : 1;
+  const r = await env.DB.prepare("SELECT id FROM exploits WHERE id = ?").bind(id).first();
+  if (!r) return json({ error: "not_found" }, 404);
+  await env.DB.prepare("UPDATE exploits SET cve_id=?, title=?, summary=?, language=?, code=?, url=?, published=?, updated_at=? WHERE id=?")
+    .bind(e.cve_id, e.title, e.summary, e.language, e.code, e.url, published, Date.now(), id).run();
+  await modLog(env, w.user.id, "exploit_update", id);
+  return json({ ok: true });
+}
+async function deleteExploit(req, env, id) {
+  const w = await adminOnly(req, env);
+  if (w.err) return w.err;
+  await env.DB.prepare("DELETE FROM exploits WHERE id = ?").bind(id).run();
+  await modLog(env, w.user.id, "exploit_delete", id);
+  return json({ ok: true });
+}
+
+// ---------- site ayarları: herkese açık okuma, yalnızca admin yazar ----------
+const DEFAULT_SETTINGS = {
+  site_title: "LatestCve", site_announcement: "", default_theme: "system",   // system | light | dark
+  accent: "", accent_dark: "",                                              // #rrggbb (boş = varsayılan)
+  footer_text: "", registration_open: "1",                                  // "1" | "0"
+};
+const SETTING_RULES = {
+  site_title: (v) => v.length >= 1 && v.length <= 60,
+  site_announcement: (v) => v.length <= 300,
+  default_theme: (v) => ["system", "light", "dark"].includes(v),
+  accent: (v) => v === "" || /^#[0-9a-fA-F]{6}$/.test(v),
+  accent_dark: (v) => v === "" || /^#[0-9a-fA-F]{6}$/.test(v),
+  footer_text: (v) => v.length <= 200,
+  registration_open: (v) => v === "0" || v === "1",
+};
+async function getSettings(env) {
+  const { results } = await env.DB.prepare("SELECT key, value FROM settings").all();
+  const out = { ...DEFAULT_SETTINGS };
+  for (const r of results) if (r.key in DEFAULT_SETTINGS) out[r.key] = r.value;
+  return out;
+}
+async function settingsGet(env) {
+  const res = json({ settings: await getSettings(env) });
+  res.headers.set("cache-control", "public, max-age=60");
+  return res;
+}
+async function settingsSet(req, env) {
+  const w = await adminOnly(req, env);
+  if (w.err) return w.err;
+  const body = await req.json().catch(() => null);
+  if (!body || typeof body !== "object") return json({ error: "invalid_input" }, 400);
+  for (const k of Object.keys(DEFAULT_SETTINGS)) {
+    if (!(k in body)) continue;
+    const v = typeof body[k] === "string" ? body[k].trim() : null;
+    if (v === null || !SETTING_RULES[k](v)) return json({ error: "invalid_input", field: k }, 400);
+    await env.DB.prepare("INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value")
+      .bind(k, v).run();
+  }
+  await modLog(env, w.user.id, "settings_update", "site");
+  return json({ settings: await getSettings(env) });
+}
+
 // ---------- yönlendirme ----------
 async function route(req, env, url) {
   const p = url.pathname.replace(/\/+$/, "");
@@ -483,10 +732,22 @@ async function route(req, env, url) {
   if (p === "/api/v1/cves" && m === "GET") return apiCves(req, env, url);
   if ((k = p.match(/^\/api\/v1\/cves\/(CVE-\d{4}-\d{4,})$/i)) && m === "GET") return apiCve(req, env, k[1].toUpperCase());
 
-  if (p === "/api/articles" && m === "GET") return listArticles(env, url);
+  if (p === "/api/articles" && m === "GET") return listArticles(req, env, url);
+  if (p === "/api/articles/mine" && m === "GET") return myArticles(req, env);
   if (p === "/api/articles" && m === "POST") return createArticle(req, env);
   if ((k = p.match(/^\/api\/articles\/(\d+)$/)) && m === "PUT") return updateArticle(req, env, Number(k[1]));
   if ((k = p.match(/^\/api\/articles\/(\d+)$/)) && m === "DELETE") return deleteArticle(req, env, Number(k[1]));
+  if ((k = p.match(/^\/api\/articles\/(\d+)\/status$/)) && m === "POST") return setArticleStatus(req, env, Number(k[1]));
+
+  if (p === "/api/exploits" && m === "GET") return listExploits(env, url);
+  if (p === "/api/exploits" && m === "POST") return createExploit(req, env);
+  if (p === "/api/admin/exploits" && m === "GET") return adminListExploits(req, env);
+  if ((k = p.match(/^\/api\/exploits\/(\d+)$/)) && m === "GET") return getExploit(env, Number(k[1]));
+  if ((k = p.match(/^\/api\/exploits\/(\d+)$/)) && m === "PUT") return updateExploit(req, env, Number(k[1]));
+  if ((k = p.match(/^\/api\/exploits\/(\d+)$/)) && m === "DELETE") return deleteExploit(req, env, Number(k[1]));
+
+  if (p === "/api/settings" && m === "GET") return settingsGet(env);
+  if (p === "/api/settings" && m === "PUT") return settingsSet(req, env);
 
   if (p === "/api/forum/threads" && m === "GET") return listThreads(env, url);
   if (p === "/api/forum/threads" && m === "POST") return createThread(req, env);
@@ -502,6 +763,11 @@ async function route(req, env, url) {
   if ((k = p.match(/^\/api\/mod\/threads\/(\d+)\/hide$/)) && m === "POST") return modThread(req, env, Number(k[1]), "hidden");
   if (p === "/api/mod/ban" && m === "POST") return modBan(req, env);
   if (p === "/api/admin/role" && m === "POST") return adminSetRole(req, env);
+
+  if (p === "/api/admin/log" && m === "GET") return adminLog(req, env);
+  if (p === "/api/admin/users" && m === "GET") return adminListUsers(req, env, url);
+  if ((k = p.match(/^\/api\/admin\/users\/(\d+)\/permissions$/)) && m === "POST") return adminSetPermissions(req, env, Number(k[1]));
+  if ((k = p.match(/^\/api\/admin\/users\/(\d+)\/password$/)) && m === "POST") return adminSetPassword(req, env, Number(k[1]));
 
   return json({ error: "not_found" }, 404);
 }

@@ -4,7 +4,7 @@ window.Community = (function () {
   const CFG = window.LATESTCVE_CONFIG || {};
   const API = (CFG.API_BASE || '').replace(/\/+$/, '');
   const TERMS = String(CFG.TERMS_VERSION || '1');
-  const ST = { me: null, news: [], articles: [], raw: {}, postsFromApi: false, view: 'api', cat: '', threads: [], thread: null,
+  const ST = { me: null, news: [], articles: [], community: [], mine: [], exploits: [], exploit: null, exq: '', draft: { title: '', body: '', url: '' }, raw: {}, postsFromApi: false, view: 'api', cat: '', threads: [], thread: null,
                keys: [], newKey: null, reports: [], editing: null, authMode: 'login', flash: '' };
   let token = null;
   try { token = localStorage.getItem('lc_token'); } catch (e) {}
@@ -16,15 +16,23 @@ window.Community = (function () {
       noBackend: 'Forum ve hesaplar henüz etkin değil (yönetici API adresini tanımlamalı).',
       apiTitle: 'Herkese açık veri', apiNote: 'Statik JSON dosyaları, kimlik doğrulama yok:',
       apiKeyTitle: 'Anahtarlı API', apiKeyNote: 'Arama ve filtreleme için hesabınızdan API anahtarı oluşturun (dakikada 60 istek).',
-      noPoc: 'Bu sitede exploit/PoC kodu barındırılmaz; yalnızca savunma bilgisi ve bağlantılar yer alır.',
+      noPoc: 'Exploits bölümündeki PoC\'ler yalnızca eğitim ve yetkili güvenlik testi içindir; kullanım tamamen sizin sorumluluğunuzdadır.',
+      exTitle: 'Exploits / PoC arşivi', exNote: 'Yönetici tarafından yayımlanan PoC kayıtları. Yalnızca sahibi olduğunuz veya yazılı izin aldığınız sistemlerde, izole ortamda deneyin.',
+      exSearch: 'Başlık veya CVE ara', exNone: 'Henüz kayıt yok.', exBack: '← Exploits', exCode: 'Kod', exCopy: 'Kopyala', exCopied: 'Kopyalandı',
+      exWarn: 'UYARI: Bu kod olduğu gibi sunulur, doğrulanmamıştır ve zarar verebilir. Çalıştırmadan önce okuyup anlayın. Kullanımdan doğan her türlü hukuki ve cezai sorumluluk size aittir; site işletmecisi sorumlu tutulamaz.',
+      coTitle: 'Topluluk makaleleri', coNote: 'Kullanıcıların paylaştığı yazılar. İçerikten yalnızca yazar sorumludur; yazılar yayımlanmadan önce incelenir.',
+      coNew: 'Makale paylaş', coLogin: 'Makale paylaşmak için Hesap oluşturun veya giriş yapın (yalnızca kullanıcı adı ve parola yeterli).', coGoAcc: 'Hesap sekmesine git',
+      coNoPerm: 'Makale paylaşma izniniz kapalı.', coTitleF: 'Başlık', coBodyF: 'Makale metni', coSrc: 'Kaynak bağlantısı (isteğe bağlı)', coSent: 'Gönderildi. İncelendikten sonra yayımlanacak.',
+      coRule: 'Göndererek Kullanım Sözleşmesi\'ni kabul etmiş olursunuz. Exploit/araç/PoC paylaşıyorsanız tüm sorumluluk size aittir.',
+      coMine: 'Gönderilerim', st_pending: 'İncelemede', st_published: 'Yayında', st_rejected: 'Reddedildi', by: 'Yazan:',
       cat: { '': 'Tüm kategoriler', general: 'Genel', vulnerabilities: 'Zafiyetler', defense: 'Savunma', tools: 'Araçlar' },
       threads: 'Konular', newThread: 'Yeni konu', title: 'Başlık', body: 'İçerik', send: 'Gönder', reply: 'Yanıtla', back: '← Konular',
       posts: 'yanıt', locked: 'Bu konu kilitli.', report: 'Bildir', del: 'Sil', reportDone: 'Bildirildi. Teşekkürler.', reportReason: 'Bildirme nedeni (isteğe bağlı)',
-      loginToPost: 'Yazmak için Hesap sekmesinden giriş yapın.', rules: 'Kurallar: exploit/PoC, kişisel veri ve yasa dışı içerik paylaşmayın. Paylaşımdan yalnızca siz sorumlusunuz.',
+      loginToPost: 'Yazmak için Hesap sekmesinden giriş yapın.', rules: 'Kurallar: kötü amaçlı yazılım, kişisel veri ve yasa dışı içerik yasak. Paylaşımdan yalnızca siz sorumlusunuz.',
       login: 'Giriş yap', register: 'Kayıt ol', username: 'Kullanıcı adı', password: 'Parola (en az 8 karakter)', logout: 'Çıkış',
       anon: 'Hesaplar anonimdir: e-posta istemiyoruz. Parolanızı unutursanız hesap kurtarılamaz.',
       cTerms: 'Kullanım Sözleşmesi\'ni ve Gizlilik Bildirimi\'ni okudum, kabul ediyorum.', cAge: '18 yaşından büyüğüm.',
-      cLaw: 'Paylaştığım içeriklerin sorumluluğunun yalnızca bana ait olduğunu, yasa dışı içerik ve exploit/PoC paylaşmayacağımı kabul ediyorum.',
+      cLaw: 'Paylaştığım her içerikten (exploit, PoC, araç, kod dâhil) yalnızca benim sorumlu olduğumu; site işletmecisinin hiçbir sorumluluk taşımadığını ve doğacak talepler için işletmeciyi tazmin edeceğimi kabul ediyorum.',
       termsLink: 'Sözleşmeyi oku', loggedAs: 'Giriş yapıldı:', role: 'Rol', termsOutdated: 'Sözleşme güncellendi. Devam etmek için yeniden onaylayın.', accept: 'Onaylıyorum',
       keys: 'API anahtarlarım', keyName: 'Anahtar adı', createKey: 'Anahtar oluştur', keyOnce: 'Anahtarınız (bir daha gösterilmez, şimdi kopyalayın):', noKeys: 'Henüz anahtar yok.',
       last: 'son kullanım', never: 'hiç',
@@ -41,7 +49,7 @@ window.Community = (function () {
              invalid_credentials: 'Kullanıcı adı veya parola hatalı.', too_many_attempts: 'Çok fazla deneme, biraz bekleyin.', banned: 'Hesap engellenmiş.',
              rate_limited: 'Çok hızlı gönderiyorsunuz, biraz bekleyin.', unauthorized: 'Giriş yapmalısınız.', forbidden: 'Bu işlem için yetkiniz yok.',
              thread_locked: 'Konu kilitli.', invalid_input: 'Alanları kontrol edin.', not_found: 'Bulunamadı.', network: 'Sunucuya ulaşılamadı.', no_backend: 'Sunucu tanımlı değil.',
-             key_limit_reached: 'En fazla 10 anahtar.' }
+             key_limit_reached: 'En fazla 10 anahtar.', registration_closed: 'Yeni kayıtlar şu an kapalı.' }
     },
     en: {
       newsTitle: 'News', articlesTitle: 'Official articles', official: 'Official', admin: 'Admin', moderator: 'Moderator', readMore: 'Source',
@@ -49,15 +57,23 @@ window.Community = (function () {
       noBackend: 'Forum and accounts are not enabled yet (the admin must configure the API address).',
       apiTitle: 'Public data', apiNote: 'Static JSON files, no authentication:',
       apiKeyTitle: 'Keyed API', apiKeyNote: 'Create an API key in your account for search and filtering (60 requests/minute).',
-      noPoc: 'No exploit/PoC code is hosted here; only defensive information and links.',
+      noPoc: 'PoCs in the Exploits section are for education and authorized security testing only; you use them entirely at your own risk.',
+      exTitle: 'Exploits / PoC archive', exNote: 'PoC entries published by the admin. Try them only on systems you own or are authorized to test, in an isolated environment.',
+      exSearch: 'Search title or CVE', exNone: 'No entries yet.', exBack: '← Exploits', exCode: 'Code', exCopy: 'Copy', exCopied: 'Copied',
+      exWarn: 'WARNING: This code is provided as-is, unverified, and may cause harm. Read and understand it before running. You bear all legal and criminal responsibility for its use; the site operator cannot be held liable.',
+      coTitle: 'Community articles', coNote: 'Articles shared by users. Only the author is responsible for the content; articles are reviewed before publishing.',
+      coNew: 'Share an article', coLogin: 'Create an account or log in to share an article (just a username and password).', coGoAcc: 'Go to Account tab',
+      coNoPerm: 'Your article permission is disabled.', coTitleF: 'Title', coBodyF: 'Article text', coSrc: 'Source link (optional)', coSent: 'Sent. It will be published after review.',
+      coRule: 'By submitting you accept the Terms of Use. If you share exploits/tools/PoC, you bear all responsibility.',
+      coMine: 'My submissions', st_pending: 'In review', st_published: 'Published', st_rejected: 'Rejected', by: 'By:',
       cat: { '': 'All categories', general: 'General', vulnerabilities: 'Vulnerabilities', defense: 'Defense', tools: 'Tools' },
       threads: 'Threads', newThread: 'New thread', title: 'Title', body: 'Body', send: 'Post', reply: 'Reply', back: '← Threads',
       posts: 'replies', locked: 'This thread is locked.', report: 'Report', del: 'Delete', reportDone: 'Reported. Thank you.', reportReason: 'Reason (optional)',
-      loginToPost: 'Log in from the Account tab to post.', rules: 'Rules: no exploits/PoC, personal data or illegal content. You alone are responsible for what you post.',
+      loginToPost: 'Log in from the Account tab to post.', rules: 'Rules: no malware, personal data or illegal content. You alone are responsible for what you post.',
       login: 'Log in', register: 'Register', username: 'Username', password: 'Password (min. 8 characters)', logout: 'Log out',
       anon: 'Accounts are anonymous: no e-mail. If you forget your password the account cannot be recovered.',
       cTerms: 'I have read and accept the Terms of Use and Privacy Notice.', cAge: 'I am over 18.',
-      cLaw: 'I accept that I alone am responsible for my content and that I will not post illegal content or exploits/PoC.',
+      cLaw: 'I accept that I alone am responsible for everything I post (including exploits, PoC, tools, code), that the site operator bears no responsibility, and that I will indemnify the operator for resulting claims.',
       termsLink: 'Read the terms', loggedAs: 'Logged in as', role: 'Role', termsOutdated: 'The terms were updated. Re-accept to continue.', accept: 'I accept',
       keys: 'My API keys', keyName: 'Key name', createKey: 'Create key', keyOnce: 'Your key (shown once, copy it now):', noKeys: 'No keys yet.',
       last: 'last used', never: 'never',
@@ -74,7 +90,7 @@ window.Community = (function () {
              invalid_credentials: 'Wrong username or password.', too_many_attempts: 'Too many attempts, wait a bit.', banned: 'Account banned.',
              rate_limited: 'Posting too fast, wait a bit.', unauthorized: 'Please log in.', forbidden: 'You are not allowed to do this.',
              thread_locked: 'Thread is locked.', invalid_input: 'Check the fields.', not_found: 'Not found.', network: 'Could not reach the server.', no_backend: 'No server configured.',
-             key_limit_reached: 'Maximum 10 keys.' }
+             key_limit_reached: 'Maximum 10 keys.', registration_closed: 'New registrations are currently closed.' }
     }
   };
   const x = k => X[lang][k];
@@ -113,14 +129,14 @@ window.Community = (function () {
 
   /* ---------- yazılar (haber / makale) ---------- */
   const norm = a => ({ id: a.id, kind: a.kind, title: { tr: a.title_tr, en: a.title_en || a.title_tr }, body: { tr: a.body_tr, en: a.body_en || a.body_tr },
-    date: new Date(a.created_at).toISOString().slice(0, 10), author: a.username, role: a.role, url: a.url, official: true });
+    date: new Date(a.created_at).toISOString().slice(0, 10), author: a.username, role: a.role, url: a.url, status: a.status, official: a.kind !== 'community' });
   async function loadPosts() {
     if (API) {
       const r = await api('/api/articles?limit=100');
       if (r.ok) {
         ST.raw = {}; (r.data.items || []).forEach(a => ST.raw[a.id] = a);
         const all = (r.data.items || []).map(norm);
-        ST.news = all.filter(a => a.kind === 'news'); ST.articles = all.filter(a => a.kind === 'article'); ST.postsFromApi = true;
+        ST.news = all.filter(a => a.kind === 'news'); ST.articles = all.filter(a => a.kind === 'article'); ST.community = all.filter(a => a.kind === 'community'); ST.postsFromApi = true;
       }
     }
     if (!ST.postsFromApi) { // API yoksa statik JSON'a düş
@@ -134,6 +150,56 @@ window.Community = (function () {
   function renderPosts() {
     $('#newsList').innerHTML = `<h2>${x('newsTitle')}</h2>` + (ST.news.map(postCard).join('') || `<p class="meta">${x('noPosts')}</p>`);
     $('#articlesList').innerHTML = `<h2>${x('articlesTitle')}</h2>` + (ST.articles.map(postCard).join('') || `<p class="meta">${x('noPosts')}</p>`);
+  }
+
+  /* ---------- Exploits / PoC ---------- */
+  async function loadExploits() { const r = await api('/api/exploits?limit=100'); ST.exploits = r.ok ? r.data.items : []; }
+  async function openExploit(id) { const r = await api('/api/exploits/' + id); ST.exploit = r.ok ? r.data : null; renderExploits(); }
+  function renderExploits() {
+    const el = $('#exploitsRoot'); if (!el) return;
+    if (!API) { el.innerHTML = `<p class="meta">${x('noBackend')}</p>`; return; }
+    if (ST.exploit) {
+      const e = ST.exploit;
+      el.innerHTML = `<p><a href="#" data-x="exback">${x('exBack')}</a></p><div class="card"><h2>${esc(e.title)}</h2>
+        <div class="meta">${e.cve_id ? `<a href="cve.html?id=${encodeURIComponent(e.cve_id)}">${esc(e.cve_id)}</a> · ` : ''}${e.language ? esc(e.language) + ' · ' : ''}${esc(e.username)} ${roleTag('admin')} · ${dt(e.created_at)}</div>
+        ${e.summary ? `<p class="txt">${esc(e.summary)}</p>` : ''}
+        ${e.url ? `<p><a href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener nofollow">${x('readMore')}</a></p>` : ''}
+        <div class="warnbox">${x('exWarn')}</div>
+        <h3>${x('exCode')} <button class="btn ghost" data-x="excopy">${x('exCopy')}</button></h3><pre class="code" id="exCode">${esc(e.code)}</pre></div>`;
+      return;
+    }
+    const q = ST.exq.toLowerCase();
+    const rows = ST.exploits.filter(e => !q || e.title.toLowerCase().includes(q) || (e.cve_id || '').toLowerCase().includes(q));
+    el.innerHTML = `<h2>${x('exTitle')}</h2><p class="meta">${x('exNote')}</p>
+      <div class="tools"><input type="search" id="exSearch" placeholder="${esc(x('exSearch'))}" value="${esc(ST.exq)}"></div>
+      <div class="list">${rows.map(e => `<a class="item s-NONE" href="#" data-x="exopen" data-id="${e.id}"><span class="rail"></span><span class="body">
+        <span class="line1"><strong>${esc(e.title)}</strong>${e.cve_id ? `<span class="tag n">${esc(e.cve_id)}</span>` : ''}${e.language ? `<span class="tag n">${esc(e.language)}</span>` : ''}<span class="meta">${dt(e.created_at)}</span></span>
+        ${e.summary ? `<span class="desc">${esc(e.summary)}</span>` : ''}</span></a>`).join('') || `<div class="empty">${x('exNone')}</div>`}</div>`;
+    const inp = $('#exSearch'); if (inp) inp.addEventListener('input', ev => { ST.exq = ev.target.value; const pos = ev.target.selectionStart; renderExploits(); const n = $('#exSearch'); n.focus(); n.setSelectionRange(pos, pos); });
+  }
+
+  /* ---------- Topluluk makaleleri ---------- */
+  async function loadMine() { if (!ST.me) { ST.mine = []; return; } const r = await api('/api/articles/mine'); ST.mine = r.ok ? r.data.items.filter(a => a.kind === 'community') : []; }
+  const stTag = s => `<span class="tag ${s === 'published' ? 'ok' : s === 'rejected' ? 'bad' : 'warn'}">${x('st_' + s)}</span>`;
+  function renderCommunity() {
+    const el = $('#communityRoot'); if (!el) return;
+    if (!API) { el.innerHTML = `<p class="meta">${x('noBackend')}</p>`; return; }
+    let form;
+    if (!ST.me) form = `<p class="meta">${x('coLogin')} <a href="#" data-x="goacc">${x('coGoAcc')}</a></p>`;
+    else if (!ST.me.terms_ok) form = `<p class="meta">${x('termsOutdated')}</p>`;
+    else if (!ST.me.can_article && !staff()) form = `<p class="meta">${x('coNoPerm')}</p>`;
+    else form = `<form data-form="community" class="card"><h2>${x('coNew')}</h2>
+      <p><input name="title" required minlength="3" maxlength="150" placeholder="${esc(x('coTitleF'))}" value="${esc(ST.draft.title)}" style="width:100%"></p>
+      <p><textarea name="body" required maxlength="20000" rows="8" placeholder="${esc(x('coBodyF'))}">${esc(ST.draft.body)}</textarea></p>
+      <p><input name="url" maxlength="500" placeholder="${esc(x('coSrc'))}" value="${esc(ST.draft.url)}" style="width:100%"></p>
+      <p class="meta">${x('coRule')} <a href="terms.html" target="_blank" rel="noopener">${x('termsLink')}</a></p>
+      <div data-cf></div><p><button class="btn">${x('send')}</button></p></form>`;
+    const mine = ST.me && ST.mine.length ? `<div class="card"><h2>${x('coMine')}</h2><ul>${ST.mine.map(a => `<li>${stTag(a.status)} ${esc(a.title_tr)} <span class="meta">${dt(a.created_at)}</span>
+      ${a.status !== 'published' ? ` <a href="#" data-x="delmine" data-id="${a.id}">${x('del')}</a>` : ''}</li>`).join('')}</ul></div>` : '';
+    el.innerHTML = `<h2>${x('coTitle')}</h2><p class="meta">${x('coNote')}</p>${flash()}${form}${mine}
+      ${ST.community.map(p => `<div class="card"><h2>${esc(pick(p.title))}</h2><div class="meta">${x('by')} ${esc(p.author || '')} ${roleTag(p.role)} · ${esc(p.date)}</div>
+        <p class="txt">${esc(pick(p.body))}</p>${p.url ? `<p><a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener nofollow">${x('readMore')}</a></p>` : ''}</div>`).join('') || `<p class="meta">${x('noPosts')}</p>`}`;
+    mountCaptchas(el);
   }
 
   /* ---------- Geliştiriciler ---------- */
@@ -230,11 +296,11 @@ window.Community = (function () {
   }
 
   /* ---------- olaylar ---------- */
-  function render() { renderPosts(); renderDevs(); renderAdmin(); }
+  function render() { renderPosts(); renderDevs(); renderExploits(); renderCommunity(); renderAdmin(); }
   async function refreshMe() {
     ST.me = null;
     if (token) { const r = await api('/api/auth/me'); if (r.ok) ST.me = r.data; else if (r.status === 401) { token = null; try { localStorage.removeItem('lc_token'); } catch (e) {} } }
-    if (ST.me) { const k = await api('/api/keys'); ST.keys = k.ok ? k.data.keys : []; if (staff()) { const r = await api('/api/mod/reports'); ST.reports = r.ok ? r.data.reports : []; } }
+    if (ST.me) { await loadMine(); const k = await api('/api/keys'); ST.keys = k.ok ? k.data.keys : []; if (staff()) { const r = await api('/api/mod/reports'); ST.reports = r.ok ? r.data.reports : []; } }
     if (window.applyStatic) applyStatic();
   }
   const setFlash = m => { ST.flash = m || ''; };
@@ -243,9 +309,9 @@ window.Community = (function () {
   async function onSubmit(f, submitter) {
     const kind = f.dataset.form, v = n => f.elements[n]?.value?.trim() ?? '';
     setFlash('');
-    const needCf = ['login', 'register', 'thread', 'reply'].includes(kind);
+    const needCf = ['login', 'register', 'thread', 'reply', 'community'].includes(kind);
     const cf = needCf ? cfToken(f) : '';
-    if (needCf && !cf) { setFlash(x('needCaptcha')); return renderDevs(); }
+    if (needCf && !cf) { setFlash(x('needCaptcha')); return render(); }
     let r;
     if (kind === 'register') {
       if (!f.elements.terms.checked || !f.elements.age.checked || !f.elements.law.checked) { setFlash(x('mustAccept')); return renderDevs(); }
@@ -270,6 +336,10 @@ window.Community = (function () {
       const body = { kind: v('kind'), title_tr: v('title_tr'), body_tr: f.elements.body_tr.value.trim(), title_en: v('title_en'), body_en: f.elements.body_en.value.trim(), url: v('url') };
       r = ST.editing ? await api('/api/articles/' + ST.editing, 'PUT', body) : await api('/api/articles', 'POST', body);
       if (r.ok) { ST.editing = null; ST.postsFromApi = false; await loadPosts(); setFlash(x('saved')); }
+    } else if (kind === 'community') {
+      ST.draft = { title: v('title'), body: f.elements.body.value, url: v('url') };
+      r = await api('/api/articles', 'POST', { kind: 'community', title_tr: v('title'), body_tr: f.elements.body.value.trim(), url: v('url'), captcha: cf });
+      if (r.ok) { ST.draft = { title: '', body: '', url: '' }; setFlash(x('coSent')); await loadMine(); }
     } else if (kind === 'role') {
       r = await api('/api/admin/role', 'POST', { username: v('u'), role: submitter?.value || 'moderator' });
       if (r.ok) setFlash(x('saved'));
@@ -286,9 +356,14 @@ window.Community = (function () {
     const adminCall = async (path, method, body) => { const r = await api(path, method, body); if (!r.ok) setFlash(errText(r.data.error)); await refreshMe(); render(); return r; };
     if (act === 'view') { ST.view = a.dataset.v; ST.thread = null; if (ST.view === 'forum') await loadThreads(); }
     else if (act === 'mode') ST.authMode = a.dataset.v;
+    else if (act === 'exopen') return openExploit(id);
+    else if (act === 'exback') { ST.exploit = null; }
+    else if (act === 'excopy') { try { await navigator.clipboard.writeText(ST.exploit.code); setFlash(x('exCopied')); } catch (e) {} }
+    else if (act === 'goacc') { ST.view = 'acc'; if (window.goTab) goTab('devs'); else document.querySelector('#tabs [data-tab="devs"]')?.click(); }
+    else if (act === 'delmine') { if (confirm(x('confirm'))) { await api('/api/articles/' + id, 'DELETE'); await loadMine(); } }
     else if (act === 'open') return openThread(id);
     else if (act === 'back') { ST.thread = null; await loadThreads(); }
-    else if (act === 'logout') { await api('/api/auth/logout', 'POST'); token = null; try { localStorage.removeItem('lc_token'); } catch (e) {} ST.me = null; ST.keys = []; ST.newKey = null; if (window.applyStatic) applyStatic(); if (window.goTab) goTab('devs'); }
+    else if (act === 'logout') { await api('/api/auth/logout', 'POST'); token = null; try { localStorage.removeItem('lc_token'); } catch (e) {} ST.me = null; ST.keys = []; ST.newKey = null; ST.mine = []; if (window.applyStatic) applyStatic(); if (window.goTab) goTab('devs'); }
     else if (act === 'delkey') { await api('/api/keys/' + id, 'DELETE'); ST.newKey = null; await refreshMe(); }
     else if (act === 'report') { const reason = prompt(x('reportReason')); if (reason !== null) { await api(`/api/forum/posts/${id}/report`, 'POST', { reason }); setFlash(x('reportDone')); } }
     else if (act === 'delpost') { if (confirm(x('confirm'))) { await api('/api/forum/posts/' + id, 'DELETE'); await openThread(ST.thread.thread.id); return; } }
@@ -309,7 +384,7 @@ window.Community = (function () {
 
   async function init() {
     await Promise.all([loadPosts(), refreshMe()]);
-    if (API) await loadThreads();
+    if (API) { await loadThreads(); await loadExploits(); }
     render();
   }
   setTimeout(init, 0);

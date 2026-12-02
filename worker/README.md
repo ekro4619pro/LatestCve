@@ -1,6 +1,6 @@
 # LatestCve API (Cloudflare Workers + D1)
 
-Hesaplar, resmi yazılar (haber/makale), forum, moderasyon ve API anahtarları. Hesaplar anonimdir: e-posta, ad, telefon istenmez.
+Hesaplar, resmi yazılar (haber/makale), kullanıcı makaleleri (onaylı), exploit/PoC arşivi, site/tema ayarları, kullanıcı yönetimi, forum, moderasyon ve API anahtarları. Hesaplar anonimdir: e-posta, ad, telefon istenmez.
 
 ## Kurulum
 
@@ -9,7 +9,8 @@ cd worker
 npx wrangler login
 npx wrangler d1 create latestcve                       # çıkan database_id'yi wrangler.toml'a yazın
 npx wrangler d1 execute latestcve --remote --file=schema.sql
-#   Eski (v1) veritabanınız varsa bunun yerine:  --file=migrate_v2.sql
+#   Var olan (v2) veritabanınız varsa bunun yerine YALNIZCA BİR KEZ:  --file=migrate_v3.sql
+#   (v1 ise önce migrate_v2.sql, sonra migrate_v3.sql)
 ```
 
 ### Captcha (Cloudflare Turnstile, ücretsiz)
@@ -31,25 +32,33 @@ Sitede normal bir hesap açın, sonra:
 ```bash
 npx wrangler d1 execute latestcve --remote --command "UPDATE users SET role='admin' WHERE username='KULLANICI_ADINIZ'"
 ```
-Yöneticiler Yönetim sekmesinden başkalarını **moderatör** yapabilir. Admin rolü yalnızca bu komutla verilir.
+Sonra **`https://SITENIZ/r34l4dmin/`** adresinden giriş yapın (bu sayfa sitede hiçbir yerden bağlanmaz). Yönetici buradan site/tema ayarlarını, haber-makaleleri, kullanıcı makalesi onaylarını, exploit/PoC kayıtlarını ve kullanıcı hesaplarını (rol, izin, engel, parola) yönetir. Admin rolü yalnızca bu SQL komutuyla verilir; API ile verilemez.
+
+> Gizli yol yalnızca "görünmezlik"tir, güvenlik sağlamaz. Asıl koruma Worker'daki oturum + rol denetimidir. Sayfa `noindex` işaretlidir; `robots.txt`'e eklemeyin (yolu ifşa eder). Depo herkese açıksa yol dosya listesinde görünür.
 
 ## Roller
 | Rol | Yapabildikleri |
 |---|---|
-| user | Forum konusu/yanıtı, rapor, kendi gönderisini silme, API anahtarı |
+| user | Forum konusu/yanıtı, rapor, kendi gönderisini silme, API anahtarı, **topluluk makalesi gönderme (onaya düşer)** |
 | moderator | + resmi haber/makale yayınlama (kendi yazıları), gönderi gizleme, konu kilitleme/gizleme, kullanıcı engelleme (yalnız `user`), rapor kuyruğu |
-| admin | + tüm yazıları düzenleme/silme, moderatör atama, moderatörleri engelleme |
+| admin | + tüm yazıları düzenleme/silme, **exploit/PoC yükleme**, **site/tema ayarları**, **kullanıcı listesi, rol, izin (makale/forum), parola değiştirme**, moderatör atama, denetim günlüğü |
+
+Kullanıcı bazlı izinler: `can_article`, `can_forum` (admin panelinden açılıp kapatılır).
 
 ## Sözleşme sürümü
+Bu sürümde `TERMS_VERSION` = `2` (sert sorumluluk/tazminat hükümleri). Mevcut kullanıcılar yeniden onay verene kadar yazamaz.
+
 `terms.html` metnini değiştirdiğinizde `TERMS_VERSION`'ı artırın (hem `wrangler.toml` hem `config.js`), `wrangler deploy` yapın. Mevcut kullanıcılar yeniden onay verene kadar yazamaz. Onaylar `terms_acceptances` tablosunda (sürüm + zaman, IP yok) saklanır.
 
 ## Uç noktalar
 Auth: `POST /api/auth/register|login|logout|accept-terms`, `GET /api/auth/me`
 Anahtar: `GET|POST /api/keys`, `DELETE /api/keys/:id`; `GET /api/v1/cves`, `/api/v1/cves/:id` (`x-api-key`)
-Yazılar: `GET /api/articles?kind=news|article`; `POST|PUT|DELETE /api/articles[/:id]` (moderatör/admin)
+Yazılar: `GET /api/articles?kind=news|article|community` (staff için `&status=all|pending|published|rejected`); `GET /api/articles/mine`; `POST /api/articles` (`kind=community`: her yazar, onaya düşer; `news|article`: moderatör/admin); `PUT|DELETE /api/articles/:id`; `POST /api/articles/:id/status` (moderatör/admin)
+Exploits: `GET /api/exploits`, `GET /api/exploits/:id` (herkes); `POST|PUT|DELETE /api/exploits[/:id]`, `GET /api/admin/exploits` (yalnızca admin)
+Ayarlar: `GET /api/settings` (herkes), `PUT /api/settings` (admin)
 Forum: `GET|POST /api/forum/threads`, `GET /api/forum/threads/:id`, `POST .../posts`, `DELETE /api/forum/posts/:id`, `POST /api/forum/posts/:id/report`
 Moderasyon: `GET /api/mod/reports`, `POST /api/mod/reports/:id/resolve`, `POST /api/mod/posts/:id/hide`, `POST /api/mod/threads/:id/lock|hide`, `POST /api/mod/ban`
-Admin: `POST /api/admin/role`
+Admin: `POST /api/admin/role`, `GET /api/admin/users`, `POST /api/admin/users/:id/permissions|password`, `GET /api/admin/log`
 
 Kayıt, giriş, konu ve yanıt isteklerinde gövdeye `captcha` (Turnstile token'ı) eklenir. Kayıtta ayrıca `accept_terms` (sözleşme sürümü) ve `age_ok: true` zorunludur.
 

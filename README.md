@@ -10,12 +10,12 @@ data/latest.json              Zafiyet verisi (bot günceller)
 data/news.json                Haberler (elle düzenlenir)
 data/articles.json            Makaleler (elle düzenlenir)
 scripts/update.py             NVD + GitHub + OpenRouter ile veri üretir
-.github/workflows/update.yml  30 dakikada bir update.py'yi çalıştırır ve değişikliği commit'ler
+.github/workflows/update.yml  20 dakikada bir update.py'yi çalıştırır ve değişikliği commit'ler
 ```
 
 ## Veri akışı
 
-1. **NVD:** Son değişen kayıtlar (watermark ile, sadece yenileri) çekilir.
+1. **NVD:** Artımlı çekim: yalnızca son çalışmadan beri yeni/değişen kayıtlar (`lastMod` penceresi) alınır. İlk çalışmada son 119 günün kayıtları çekilir. NVD hata verirse hiçbir dosya yazılmaz.
 2. **GitHub:** Her CVE ID için depo araması yapılır. Sonuç olarak yalnızca depo adı, bağlantı, açıklama ve yıldız sayısı saklanır. Hiçbir kod indirilmez veya sitede barındırılmaz.
 3. **OpenRouter:** Ücretsiz bir model, her CVE için yalnızca savunma talimatı üretir (yama, sürüm kontrolü, yapılandırma önlemi). Prompt, exploit veya saldırı adımı istemez. Sonuç bir kez üretilip önbelleğe alınır.
 
@@ -53,11 +53,23 @@ curl -s https://<kullanici>.github.io/LatestCve/data/latest.json | jq '.cves[0]'
 
 ## Henüz yapılmayanlar
 
-- **Forum ve kullanıcı hesapları:** Cloudflare Workers + D1 gerektirir. Statik sitede çalışmaz.
 - **Anahtarlı API:** Kullanıcı başına anahtar ve hız sınırı için aynı Worker'ın üzerine kurulacak.
-- **PoC politikası:** Exploit kodu sitede barındırılmaz; yalnızca GitHub referansları gösterilir.
 
 ## Notlar
 
 - NVD bazen kayıtları gecikmeli analiz eder; bu yüzden bir zafiyetin burada görünmesi, CVE.org'da yayımlanmasından saatler sonra olabilir.
 - GitHub referansları topluluk tarafından paylaşılmıştır ve doğrulanmamıştır.
+
+## v3: yönetim paneli, Exploits, Topluluk
+
+- `r34l4dmin/` : yönetim paneli (`/r34l4dmin/`). Site/tema, haber-makale, topluluk onayı, Exploits, kullanıcı yönetimi.
+- `site.js` : yönetim panelindeki ayarları (tema rengi, duyuru, başlık, varsayılan tema, altbilgi) tüm sayfalara uygular.
+- `community.js` : Haberler, Makaleler, **Exploits**, **Topluluk**, Geliştiriciler (API/forum/hesap) sekmeleri.
+- Kurulum ve veritabanı geçişi: `worker/README.md` (`migrate_v3.sql`, ardından `wrangler deploy`).
+- Sözleşme sürüm 2: `terms.html`. Yayınlamadan önce `[ALANLARI]` doldurun ve bir avukata okutun.
+
+## Otomatik yenileme (site)
+
+- `update.py` her çalışmada küçük bir `data/meta.json` yazar. Site dakikada bir ona bakar; değişiklik varsa `latest.json`'u indirir.
+- Yeni/güncellenen kayıtlar listenin **en üstüne** eklenir, "YENİ" rozetiyle vurgulanır. Kullanıcı sayfada aşağıdaysa liste kaymaz; "↑ N yeni kayıt · göster" düğmesi çıkar.
+- `meta.json` yoksa (ilk çalışmadan önce) site 5 dakikada bir doğrudan `latest.json`'a bakar.

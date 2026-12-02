@@ -1,4 +1,4 @@
--- LatestCve D1 şeması (v2). Sıfırdan kurulum içindir.
+-- LatestCve D1 şeması (v3). Sıfırdan kurulum içindir.
 -- Eski (v1) veritabanınız varsa bunun yerine migrate_v2.sql dosyasını çalıştırın.
 CREATE TABLE IF NOT EXISTS users (
   id                INTEGER PRIMARY KEY,
@@ -94,3 +94,26 @@ CREATE TABLE IF NOT EXISTS mod_log (             -- moderasyon denetim kaydı
 CREATE INDEX IF NOT EXISTS idx_threads_last ON threads(last_post_at);
 CREATE INDEX IF NOT EXISTS idx_posts_thread ON posts(thread_id);
 CREATE INDEX IF NOT EXISTS idx_articles_kind ON articles(kind, created_at);
+
+-- ===== v3: yönetim paneli, exploits, site ayarları, kullanıcı makaleleri =====
+-- (Sıfırdan kurulumda users/articles tabloları aşağıdaki ek sütunlarla ALTER edilir.)
+ALTER TABLE users ADD COLUMN can_article INTEGER NOT NULL DEFAULT 1;   -- makale gönderebilir
+ALTER TABLE users ADD COLUMN can_forum   INTEGER NOT NULL DEFAULT 1;   -- forumda yazabilir
+ALTER TABLE articles ADD COLUMN status TEXT NOT NULL DEFAULT 'published'; -- published | pending | rejected
+
+CREATE TABLE IF NOT EXISTS exploits (            -- yalnızca yönetici yükler
+  id         INTEGER PRIMARY KEY,
+  user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  cve_id     TEXT NOT NULL DEFAULT '',
+  title      TEXT NOT NULL,
+  summary    TEXT NOT NULL DEFAULT '',
+  language   TEXT NOT NULL DEFAULT '',
+  code       TEXT NOT NULL,
+  url        TEXT NOT NULL DEFAULT '',
+  published  INTEGER NOT NULL DEFAULT 1,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_exploits_cve ON exploits(cve_id);
+
+CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);

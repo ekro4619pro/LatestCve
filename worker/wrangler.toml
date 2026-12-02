@@ -13,7 +13,7 @@ ALLOWED_ORIGIN = "https://currentcve.dpdns.org"
 DATA_URL = "https://ekro4619pro.github.io/LatestCve/data/latest.json"
 # Sözleşme sürümü. terms.html'i değiştirince artırın ("2"); herkes yeniden onay verene kadar yazamaz.
 # config.js içindeki TERMS_VERSION ile aynı olmalı.
-TERMS_VERSION = "1"
+TERMS_VERSION = "2"
 
 # Gizli değer (dosyaya yazmayın):
 # wrangler secret put TURNSTILE_SECRET

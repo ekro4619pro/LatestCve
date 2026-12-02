@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Yönetim</title>
+<style>
+:root{--bg:#f2f4f7;--panel:#fff;--ink:#14213a;--muted:#5d6b82;--line:#dde2ea;--accent:#2450d6;--accent-ink:#fff;--bad:#b3261e;--ok:#2f7d4f;--warn:#a47a00}
+:root[data-theme="dark"]{--bg:#0c1424;--panel:#121c31;--ink:#e6ebf5;--muted:#8d9bb5;--line:#22304d;--accent:#7aa2ff;--accent-ink:#0c1424;--bad:#ff8a80;--ok:#7fd6a0;--warn:#e6c25a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1424;--panel:#121c31;--ink:#e6ebf5;--muted:#8d9bb5;--line:#22304d;--accent:#7aa2ff;--accent-ink:#0c1424;--bad:#ff8a80;--ok:#7fd6a0;--warn:#e6c25a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 system-ui,"IBM Plex Sans",sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+header{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;gap:1rem;min-height:3.2rem;flex-wrap:wrap}
+.top strong{margin-right:auto}
+nav{display:flex;gap:.1rem;overflow-x:auto}
+nav button{background:none;border:0;border-bottom:2px solid transparent;padding:.6rem .8rem;color:var(--muted);cursor:pointer;white-space:nowrap;font:inherit}
+nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+main{padding:1.25rem 0 3rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem;margin-bottom:.9rem}
+.card h2{margin:0 0 .5rem;font-size:1.05rem}
+.meta{color:var(--muted);font-size:.85rem}
+input,select,textarea{background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:6px;padding:.45rem .6rem;font:inherit;max-width:100%}
+textarea{width:100%}
+input[type=text],input[type=password],input[type=search],input:not([type]){min-width:0}
+input[type=color]{padding:0;width:2.4rem;height:2rem}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.5rem 0}
+.row>label{display:flex;flex-direction:column;gap:.2rem;font-size:.85rem;color:var(--muted)}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:6px;padding:.45rem .9rem;cursor:pointer;font:inherit;font-weight:500}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn.bad{background:var(--bad);color:#fff}
+.btn.sm{padding:.2rem .55rem;font-size:.85rem}
+.tag{font-size:.75rem;font-weight:600;padding:.05rem .4rem;border-radius:4px;border:1px solid currentColor;white-space:nowrap}
+.tag.ok{color:var(--ok)}.tag.bad{color:var(--bad)}.tag.warn{color:var(--warn)}.tag.n{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--line);vertical-align:middle}
+.scroll{overflow-x:auto}
+.flash{padding:.5rem .8rem;border-radius:6px;margin-bottom:.8rem;border:1px solid var(--line);background:var(--panel)}
+.flash.err{border-color:var(--bad);color:var(--bad)}.flash.ok{border-color:var(--ok);color:var(--ok)}
+.login{max-width:380px;margin:12vh auto}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.6rem;overflow:auto;max-height:18rem;font-size:.85rem}
+details summary{cursor:pointer;color:var(--accent)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="../config.js"></script>
+<script src="../site.js"></script>
+<script>
+(function () {
+  'use strict';
+  const CFG = window.LATESTCVE_CONFIG || {};
+  const API = (CFG.API_BASE || '').replace(/\/+$/, '');
+  const TERMS = String(CFG.TERMS_VERSION || '1');
+  const KEY = 'lc_admin_token';
+  let token = null; try { token = localStorage.getItem(KEY); } catch (e) {}
+  const S = { me: null, tab: null, flash: null, data: {}, edit: null, q: '' };
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '#';
+  const dt = ms => new Date(ms).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' });
+  const ERR = { invalid_credentials: 'Kullanıcı adı veya parola hatalı.', too_many_attempts: 'Çok fazla deneme, biraz bekleyin.', banned: 'Hesap engellenmiş.',
+    captcha_failed: 'Captcha doğrulanamadı.', captcha_not_configured: 'Sunucuda captcha ayarlı değil.', forbidden: 'Bu işlem için yetkiniz yok.', unauthorized: 'Oturum gerekli.',
+    invalid_input: 'Alanları kontrol edin.', invalid_password: 'Parola 8-200 karakter olmalı.', not_found: 'Bulunamadı.', network: 'Sunucuya ulaşılamadı.', terms_outdated: 'Sözleşmeyi yeniden onaylayın.', rate_limited: 'Çok hızlı, biraz bekleyin.' };
+  const err = d => ERR[d && d.error] || (d && d.error) || 'Hata';
+
+  async function api(path, method = 'GET', body) {
+    if (!API) return { ok: false, status: 0, data: { error: 'network' } };
+    const h = {}; if (body) h['content-type'] = 'application/json'; if (token) h.authorization = 'Bearer ' + token;
+    try {
+      const r = await fetch(API + path, { method, headers: h, body: body ? JSON.stringify(body) : undefined });
+      return { ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) };
+    } catch (e) { return { ok: false, status: 0, data: { error: 'network' } }; }
+  }
+  const isAdmin = () => S.me && S.me.role === 'admin';
+  const flash = (m, bad) => { S.flash = m ? { m, bad: !!bad } : null; };
+  const fl = () => S.flash ? `<div class="flash ${S.flash.bad ? 'err' : 'ok'}">${esc(S.flash.m)}</div>` : '';
+
+  /* ---- captcha ---- */
+  let tsP = null;
+  const loadTs = () => tsP || (tsP = new Promise(res => { if (window.turnstile) return res(); const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.async = true; s.onload = res; document.head.appendChild(s); }));
+  async function mountCf() {
+    const e = document.querySelector('[data-cf]'); if (!e || e.dataset.wid) return;
+    if (!CFG.TURNSTILE_SITEKEY) { e.textContent = 'TURNSTILE_SITEKEY tanımlı değil.'; return; }
+    await loadTs(); if (e.isConnected && !e.dataset.wid) e.dataset.wid = turnstile.render(e, { sitekey: CFG.TURNSTILE_SITEKEY, theme: 'auto' });
+  }
+  const cfTok = () => { const e = document.querySelector('[data-cf]'); return e && e.dataset.wid ? turnstile.getResponse(e.dataset.wid) : ''; };
+
+  /* ---- sekmeler ---- */
+  function tabs() {
+    const t = [['news', 'Haber & Makale'], ['community', 'Topluluk makaleleri'], ['reports', 'Raporlar']];
+    if (isAdmin()) t.unshift(['settings', 'Site & Tema']);
+    if (isAdmin()) t.splice(3, 0, ['exploits', 'Exploits'], ['users', 'Kullanıcılar'], ['log', 'Günlük']);
+    return t;
+  }
+  async function loadTab() {
+    const t = S.tab, D = S.data;
+    if (t === 'settings') { const r = await api('/api/settings'); if (r.ok) D.settings = r.data.settings; }
+    else if (t === 'news') { const r = await api('/api/articles?status=all&limit=100'); D.articles = r.ok ? r.data.items.filter(a => a.kind !== 'community') : []; }
+    else if (t === 'community') { const r = await api('/api/articles?kind=community&status=all&limit=100'); D.community = r.ok ? r.data.items : []; }
+    else if (t === 'exploits') { const r = await api('/api/admin/exploits'); D.exploits = r.ok ? r.data.items : []; }
+    else if (t === 'users') { const r = await api('/api/admin/users?limit=200' + (S.q ? '&q=' + encodeURIComponent(S.q) : '')); D.users = r.ok ? r.data.users : []; }
+    else if (t === 'reports') { const r = await api('/api/mod/reports'); D.reports = r.ok ? r.data.reports : []; }
+    else if (t === 'log') { const r = await api('/api/admin/log'); D.log = r.ok ? r.data.log : []; }
+  }
+
+  /* ---- görünümler ---- */
+  const PRESETS = [['Mavi', '#2450d6', '#7aa2ff'], ['Yeşil', '#1f7a4d', '#6fd6a0'], ['Mor', '#6a2fb0', '#c4a0ff'], ['Turuncu', '#c2570c', '#ffab6b'], ['Kırmızı', '#b3261e', '#ff8a80']];
+  function vSettings() {
+    const s = S.data.settings || {};
+    const col = (n, v) => `<span style="display:flex;gap:.3rem"><input type="color" data-sync="${n}" value="${/^#[0-9a-f]{6}$/i.test(v) ? v : '#2450d6'}"><input name="${n}" value="${esc(v)}" placeholder="#rrggbb (boş = varsayılan)" size="18"></span>`;
+    return `<form data-form="settings" class="card"><h2>Site ayarları ve tema</h2>
+      <div class="row"><label>Site başlığı<input name="site_title" value="${esc(s.site_title)}" maxlength="60" required></label>
+        <label>Varsayılan tema<select name="default_theme">${[['system', 'Sistem'], ['light', 'Açık'], ['dark', 'Koyu']].map(([v, l]) => `<option value="${v}" ${s.default_theme === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
+      <div class="row"><label style="flex:1 1 100%">Duyuru çubuğu (boş = gizli)<input name="site_announcement" value="${esc(s.site_announcement)}" maxlength="300" style="width:100%"></label></div>
+      <div class="row"><label>Vurgu rengi (açık tema)${col('accent', s.accent)}</label><label>Vurgu rengi (koyu tema)${col('accent_dark', s.accent_dark)}</label></div>
+      <div class="row"><span class="meta">Hazır temalar:</span>${PRESETS.map(p => `<button type="button" class="btn ghost sm" data-act="preset" data-a="${p[1]}" data-b="${p[2]}">${p[0]}</button>`).join('')}
+        <button type="button" class="btn ghost sm" data-act="preset" data-a="" data-b="">Varsayılan</button></div>
+      <div class="row"><label style="flex:1 1 100%">Altbilgi metni<input name="footer_text" value="${esc(s.footer_text)}" maxlength="200" style="width:100%"></label></div>
+      <div class="row"><label style="flex-direction:row;align-items:center;gap:.5rem;color:var(--ink)"><input type="checkbox" name="registration_open" ${s.registration_open !== '0' ? 'checked' : ''}> Yeni kayıtlara açık</label></div>
+      <button class="btn">Kaydet</button> <span class="meta">Değişiklikler siteye ~1 dakika içinde yansır.</span></form>`;
+  }
+  function vNews() {
+    const e = S.edit && (S.data.articles || []).find(a => a.id === S.edit) || {};
+    return `<form data-form="article" class="card"><h2>${S.edit ? 'Yazıyı düzenle' : 'Resmi haber / makale yayınla'}</h2>
+      <div class="row"><label>Tür<select name="kind" ${S.edit ? 'disabled' : ''}><option value="news" ${e.kind === 'news' ? 'selected' : ''}>Haber</option><option value="article" ${e.kind === 'article' ? 'selected' : ''}>Makale</option></select></label></div>
+      <p><input name="title_tr" required minlength="3" maxlength="150" placeholder="Başlık (TR)" value="${esc(e.title_tr)}" style="width:100%"></p>
+      <p><textarea name="body_tr" required maxlength="20000" rows="7" placeholder="İçerik (TR)">${esc(e.body_tr)}</textarea></p>
+      <p><input name="title_en" maxlength="150" placeholder="Başlık (EN, isteğe bağlı)" value="${esc(e.title_en)}" style="width:100%"></p>
+      <p><textarea name="body_en" maxlength="20000" rows="4" placeholder="İçerik (EN, isteğe bağlı)">${esc(e.body_en)}</textarea></p>
+      <p><input name="url" maxlength="500" placeholder="Kaynak bağlantısı (isteğe bağlı)" value="${esc(e.url)}" style="width:100%"></p>
+      <button class="btn">${S.edit ? 'Güncelle' : 'Yayınla'}</button> ${S.edit ? '<button type="button" class="btn ghost" data-act="cancel">Vazgeç</button>' : ''}</form>
+      <div class="card"><h2>Yayınlanmış yazılar</h2><div class="scroll"><table>${(S.data.articles || []).map(a => `<tr><td><span class="tag n">${a.kind === 'news' ? 'Haber' : 'Makale'}</span></td><td>${esc(a.title_tr)}</td><td class="meta">${esc(a.username)} · ${dt(a.created_at)}</td>
+        <td><button class="btn ghost sm" data-act="editart" data-id="${a.id}">Düzenle</button> <button class="btn ghost sm" data-act="delart" data-id="${a.id}">Sil</button></td></tr>`).join('') || '<tr><td class="meta">Yazı yok.</td></tr>'}</table></div></div>`;
+  }
+  function vCommunity() {
+    const st = { pending: ['warn', 'İncelemede'], published: ['ok', 'Yayında'], rejected: ['bad', 'Reddedildi'] };
+    const list = S.data.community || [];
+    return `<div class="card"><h2>Kullanıcı makaleleri</h2><p class="meta">Yayına almadan önce içeriği okuyun. Onayladığınız yazı sitenizde yayımlanır; zararlı/yasa dışı içeriği reddedin.</p></div>` +
+      (list.map(a => `<div class="card"><div class="row"><strong>${esc(a.title_tr)}</strong><span class="tag ${st[a.status][0]}">${st[a.status][1]}</span><span class="meta">${esc(a.username)} · ${dt(a.created_at)}</span></div>
+        <details><summary>İçeriği göster</summary><p class="txt">${esc(a.body_tr)}</p>${a.url ? `<p><a href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener nofollow">${esc(a.url)}</a></p>` : ''}</details>
+        <div class="row">${a.status !== 'published' ? `<button class="btn sm" data-act="setstatus" data-id="${a.id}" data-v="published">Onayla</button>` : ''}
+        ${a.status !== 'rejected' ? `<button class="btn ghost sm" data-act="setstatus" data-id="${a.id}" data-v="rejected">Reddet</button>` : ''}
+        <button class="btn bad sm" data-act="delart" data-id="${a.id}">Sil</button></div></div>`).join('') || '<p class="meta">Henüz kullanıcı makalesi yok.</p>');
+  }
+  function vExploits() {
+    const e = S.edit && (S.data.exploits || []).find(a => a.id === S.edit) || {};
+    return `<form data-form="exploit" class="card"><h2>${S.edit ? 'Kaydı düzenle' : 'Exploit / PoC ekle'}</h2>
+      <p class="meta">Yalnızca bilinen, kamuya açık zafiyetler için ve eğitim/yetkili test amaçlı PoC yükleyin. Bu içerik sizin kendi yayınınızdır; kullanıcı sözleşmesindeki sorumsuzluk hükmü sizi bu kayıtlar için koruyamaz. Hukuki riski bir avukatla değerlendirin.</p>
+      <div class="row"><input name="title" required minlength="3" maxlength="150" placeholder="Başlık" value="${esc(e.title)}" style="flex:2 1 260px"><input name="cve_id" placeholder="CVE-2024-12345" value="${esc(e.cve_id)}" size="18"><input name="language" placeholder="Dil (python, bash...)" maxlength="40" value="${esc(e.language)}" size="16"></div>
+      <p><textarea name="summary" maxlength="2000" rows="3" placeholder="Özet / etkilenen sürümler / nasıl kullanılır / savunma önerisi">${esc(e.summary)}</textarea></p>
+      <p><textarea name="code" required maxlength="100000" rows="12" placeholder="PoC kodu" style="font-family:ui-monospace,monospace">${esc(e.code)}</textarea></p>
+      <p><input name="url" maxlength="500" placeholder="Kaynak / advisory bağlantısı (isteğe bağlı)" value="${esc(e.url)}" style="width:100%"></p>
+      <div class="row"><label style="flex-direction:row;align-items:center;gap:.5rem;color:var(--ink)"><input type="checkbox" name="published" ${e.published === 0 ? '' : 'checked'}> Yayında</label></div>
+      <button class="btn">${S.edit ? 'Güncelle' : 'Ekle'}</button> ${S.edit ? '<button type="button" class="btn ghost" data-act="cancel">Vazgeç</button>' : ''}</form>
+      <div class="card"><h2>Kayıtlar</h2><div class="scroll"><table>${(S.data.exploits || []).map(a => `<tr><td>${a.published ? '<span class="tag ok">Yayında</span>' : '<span class="tag warn">Taslak</span>'}</td><td>${esc(a.title)}</td><td class="meta">${esc(a.cve_id)} ${esc(a.language)}</td><td class="meta">${dt(a.created_at)}</td>
+        <td><button class="btn ghost sm" data-act="editex" data-id="${a.id}">Düzenle</button> <button class="btn ghost sm" data-act="delex" data-id="${a.id}">Sil</button></td></tr>`).join('') || '<tr><td class="meta">Kayıt yok.</td></tr>'}</table></div></div>`;
+  }
+  function vUsers() {
+    const rows = (S.data.users || []).map(u => {
+      const adm = u.role === 'admin', me = u.id === S.me.id;
+      return `<tr><td><strong>${esc(u.username)}</strong><div class="meta">#${u.id} · ${dt(u.created_at)}</div></td>
+        <td>${adm ? '<span class="tag ok">admin</span>' : `<select data-act="role" data-u="${esc(u.username)}"><option value="user" ${u.role === 'user' ? 'selected' : ''}>user</option><option value="moderator" ${u.role === 'moderator' ? 'selected' : ''}>moderator</option></select>`}</td>
+        <td><label><input type="checkbox" data-act="perm" data-id="${u.id}" data-f="can_article" ${u.can_article ? 'checked' : ''}> makale</label><br><label><input type="checkbox" data-act="perm" data-id="${u.id}" data-f="can_forum" ${u.can_forum ? 'checked' : ''}> forum</label></td>
+        <td>${u.banned ? '<span class="tag bad">engelli</span>' : '<span class="tag ok">aktif</span>'}</td>
+        <td>${adm && !me ? '<span class="meta">—</span>' : `<button class="btn ghost sm" data-act="pw" data-id="${u.id}" data-u="${esc(u.username)}">Parola değiştir</button>`}
+          ${adm ? '' : `<button class="btn ${u.banned ? 'ghost' : 'bad'} sm" data-act="ban" data-u="${esc(u.username)}" data-v="${u.banned ? 0 : 1}">${u.banned ? 'Engeli kaldır' : 'Engelle'}</button>`}</td></tr>`;
+    }).join('');
+    return `<div class="card"><h2>Kullanıcı hesapları</h2><form data-form="usearch" class="row"><input type="search" name="q" placeholder="Kullanıcı ara" value="${esc(S.q)}"><button class="btn ghost">Ara</button></form>
+      <p class="meta">Admin rolü yalnızca veritabanından verilir (güvenlik). Parola değiştirince kullanıcının açık oturumları kapanır; yeni parolayı kullanıcıya güvenli bir kanaldan iletin.</p>
+      <div class="scroll"><table><tr><th>Kullanıcı</th><th>Rol</th><th>İzinler</th><th>Durum</th><th>İşlem</th></tr>${rows || '<tr><td class="meta">Kullanıcı yok.</td></tr>'}</table></div></div>`;
+  }
+  function vReports() {
+    return `<div class="card"><h2>Bekleyen forum bildirimleri</h2></div>` + ((S.data.reports || []).map(r => `<div class="card"><div class="meta">Gönderi #${r.post_id} · ${esc(r.author)} · ${dt(r.created_at)}${r.hidden ? ' · gizli' : ''}</div>
+      <p class="txt">${esc((r.body || '').slice(0, 800))}</p><p class="meta">${esc(r.reason || '')}</p>
+      <button class="btn sm" data-act="modhide" data-id="${r.post_id}">Gizle</button> <button class="btn ghost sm" data-act="dismiss" data-id="${r.id}">Reddet</button>
+      <button class="btn bad sm" data-act="ban" data-u="${esc(r.author)}" data-v="1">Yazarı engelle</button></div>`).join('') || '<p class="meta">Bekleyen bildirim yok.</p>');
+  }
+  function vLog() {
+    return `<div class="card"><h2>Son işlemler</h2><div class="scroll"><table>${(S.data.log || []).map(l => `<tr><td class="meta">${dt(l.created_at)}</td><td>${esc(l.actor || '#')}</td><td><code>${esc(l.action)}</code></td><td class="meta">${esc(l.target)}</td></tr>`).join('') || '<tr><td class="meta">Kayıt yok.</td></tr>'}</table></div></div>`;
+  }
+  const VIEWS = { settings: vSettings, news: vNews, community: vCommunity, exploits: vExploits, users: vUsers, reports: vReports, log: vLog };
+
+  function render() {
+    const app = $('#app');
+    if (!S.me) {
+      app.innerHTML = `<form data-form="login" class="login card"><h2>Yönetim girişi</h2>${fl()}
+        <p><input name="u" required autocomplete="username" placeholder="Kullanıcı adı" style="width:100%"></p>
+        <p><input name="p" type="password" required autocomplete="current-password" placeholder="Parola" style="width:100%"></p>
+        <div data-cf></div><p><button class="btn">Giriş</button></p></form>`;
+      mountCf(); return;
+    }
+    if (S.me.terms_ok === false) {
+      app.innerHTML = `<form data-form="accept" class="login card"><h2>Sözleşme güncellendi</h2>${fl()}<p class="meta">Devam etmek için güncel Kullanım Sözleşmesi'ni onaylayın.</p>
+        <label><input type="checkbox" name="t" required> <a href="../terms.html" target="_blank" rel="noopener">Sözleşmeyi</a> okudum, kabul ediyorum.</label><br><label><input type="checkbox" name="a" required> 18 yaşından büyüğüm.</label>
+        <p><button class="btn">Onayla</button> <button type="button" class="btn ghost" data-act="logout">Çıkış</button></p></form>`; return;
+    }
+    const T = tabs(); if (!S.tab || !T.find(t => t[0] === S.tab)) S.tab = T[0][0];
+    app.innerHTML = `<header><div class="wrap"><div class="top"><strong>Yönetim</strong><span class="meta">${esc(S.me.username)} (${esc(S.me.role)})</span>
+      <a href="../" class="meta">Siteye dön</a><button class="btn ghost sm" data-act="logout">Çıkış</button></div>
+      <nav>${T.map(([k, l]) => `<button data-act="tab" data-id="${k}" class="${k === S.tab ? 'on' : ''}">${l}</button>`).join('')}</nav></div></header>
+      <main class="wrap">${fl()}${VIEWS[S.tab]()}</main>`;
+  }
+
+  /* ---- olaylar ---- */
+  async function setSession(t) { token = t; try { localStorage.setItem(KEY, t); } catch (e) {} }
+  async function logout() { await api('/api/auth/logout', 'POST'); token = null; try { localStorage.removeItem(KEY); } catch (e) {} S.me = null; S.data = {}; render(); }
+  async function refresh() { if (S.me) { const T = tabs(); if (!S.tab || !T.find(t => t[0] === S.tab)) S.tab = T[0][0]; } await loadTab(); render(); }
+
+  document.addEventListener('submit', async e => {
+    const f = e.target.closest('form[data-form]'); if (!f) return; e.preventDefault();
+    const kind = f.dataset.form, v = n => (f.elements[n]?.value ?? '').trim(); flash(null); let r;
+    if (kind === 'login') {
+      const cf = cfTok(); if (!cf) { flash('Lütfen captcha\'yı tamamlayın.', true); return render(); }
+      r = await api('/api/auth/login', 'POST', { username: v('u'), password: f.elements.p.value, captcha: cf });
+      if (!r.ok) { flash(err(r.data), true); return render(); }
+      await setSession(r.data.token);
+      const me = await api('/api/auth/me');
+      if (!me.ok || !['admin', 'moderator'].includes(me.data.role)) { await logout(); flash('Bu alan yalnızca yönetici ve moderatörler içindir.', true); return render(); }
+      S.me = me.data; S.tab = null; return refresh();
+    }
+    if (kind === 'accept') {
+      r = await api('/api/auth/accept-terms', 'POST', { version: TERMS, age_ok: true });
+      if (!r.ok) { flash(err(r.data), true); return render(); }
+      S.me.terms_ok = true; return refresh();
+    }
+    if (kind === 'usearch') { S.q = v('q'); return refresh(); }
+    if (kind === 'settings') {
+      r = await api('/api/settings', 'PUT', { site_title: v('site_title'), default_theme: v('default_theme'), site_announcement: v('site_announcement'), accent: v('accent'), accent_dark: v('accent_dark'),
+        footer_text: v('footer_text'), registration_open: f.elements.registration_open.checked ? '1' : '0' });
+      if (r.ok) { try { localStorage.removeItem('lc_settings'); } catch (e) {} if (window.SiteSettings) SiteSettings.apply(r.data.settings); }
+      flash(r.ok ? 'Ayarlar kaydedildi.' : (r.data.field ? `Geçersiz değer: ${r.data.field}` : err(r.data)), !r.ok); return refresh();
+    }
+    if (kind === 'article') {
+      const b = { kind: S.edit ? undefined : v('kind'), title_tr: v('title_tr'), body_tr: f.elements.body_tr.value.trim(), title_en: v('title_en'), body_en: f.elements.body_en.value.trim(), url: v('url') };
+      if (S.edit) { b.kind = (S.data.articles.find(a => a.id === S.edit) || {}).kind; r = await api('/api/articles/' + S.edit, 'PUT', b); } else r = await api('/api/articles', 'POST', b);
+      if (r.ok) S.edit = null; flash(r.ok ? 'Kaydedildi.' : err(r.data), !r.ok); return refresh();
+    }
+    if (kind === 'exploit') {
+      const b = { title: v('title'), cve_id: v('cve_id'), language: v('language'), summary: f.elements.summary.value.trim(), code: f.elements.code.value, url: v('url'), published: f.elements.published.checked };
+      r = S.edit ? await api('/api/exploits/' + S.edit, 'PUT', b) : await api('/api/exploits', 'POST', b);
+      if (r.ok) S.edit = null; flash(r.ok ? 'Kaydedildi.' : err(r.data), !r.ok); return refresh();
+    }
+  });
+
+  document.addEventListener('input', e => { // renk seçici <-> metin alanı
+    const c = e.target.closest('input[type=color][data-sync]'); if (c) { c.form.elements[c.dataset.sync].value = c.value; }
+  });
+
+  async function act(el) {
+    const a = el.dataset.act, id = el.dataset.id; flash(null); let r;
+    if (a === 'tab') { S.tab = id; S.edit = null; return refresh(); }
+    if (a === 'logout') return logout();
+    if (a === 'cancel') { S.edit = null; return render(); }
+    if (a === 'preset') { const f = document.querySelector('form[data-form=settings]'); f.elements.accent.value = el.dataset.a; f.elements.accent_dark.value = el.dataset.b;
+      if (el.dataset.a) { f.querySelector('[data-sync=accent]').value = el.dataset.a; f.querySelector('[data-sync=accent_dark]').value = el.dataset.b; } return; }
+    if (a === 'editart') { S.edit = Number(id); return render(); }
+    if (a === 'editex') { S.edit = Number(id); return render(); }
+    if (a === 'delart') { if (!confirm('Silinsin mi?')) return; r = await api('/api/articles/' + id, 'DELETE'); }
+    else if (a === 'delex') { if (!confirm('Silinsin mi?')) return; r = await api('/api/exploits/' + id, 'DELETE'); }
+    else if (a === 'setstatus') r = await api(`/api/articles/${id}/status`, 'POST', { status: el.dataset.v });
+    else if (a === 'perm') r = await api(`/api/admin/users/${id}/permissions`, 'POST', { [el.dataset.f]: el.checked });
+    else if (a === 'role') r = await api('/api/admin/role', 'POST', { username: el.dataset.u, role: el.value });
+    else if (a === 'ban') { if (el.dataset.v === '1' && !confirm('Kullanıcı engellensin mi?')) return; r = await api('/api/mod/ban', 'POST', { username: el.dataset.u, banned: el.dataset.v === '1' }); }
+    else if (a === 'pw') { const p = prompt(`${el.dataset.u} için yeni parola (en az 8 karakter):`); if (p === null) return; r = await api(`/api/admin/users/${id}/password`, 'POST', { password: p }); if (r.ok) { flash('Parola değiştirildi, kullanıcının oturumları kapatıldı.'); return refresh(); } }
+    else if (a === 'modhide') r = await api(`/api/mod/posts/${id}/hide`, 'POST', { hidden: true });
+    else if (a === 'dismiss') r = await api(`/api/mod/reports/${id}/resolve`, 'POST');
+    else return;
+    if (!r.ok) flash(err(r.data), true); else if (!S.flash) flash('Tamam.');
+    return refresh();
+  }
+  document.addEventListener('click', e => { const el = e.target.closest('button[data-act]'); if (el) { e.preventDefault(); act(el); } });
+  document.addEventListener('change', e => { const el = e.target.closest('select[data-act],input[data-act]'); if (el) act(el); });
+
+  (async function init() {
+    if (token) { const r = await api('/api/auth/me'); if (r.ok && ['admin', 'moderator'].includes(r.data.role)) { S.me = r.data; await refresh(); return; } else { token = null; try { localStorage.removeItem(KEY); } catch (e) {} } }
+    render();
+  })();
+})();
+</script>
+</body>
+</html>
