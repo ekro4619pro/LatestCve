@@ -257,13 +257,33 @@ async function load(){
     setStatus();
     try{ S.metaUpdated = (await getJson('data/meta.json')).updated; }catch(e){ S.noMeta = true; }
   }catch(e){ $('#status').textContent = T().fetchFail; }
-  try{
-    const k = await getJson('data/kev.json');
-    S.kevItems = k.items || []; S.kevMap = new Map(S.kevItems.map(i=>[i.id,i]));
-  }catch(e){}
+  await loadKev();
   try{ S.months = (await getJson('data/archive/index.json')).months || []; }catch(e){ S.months = []; }
+  if(!S.latest.length && S.months.length){      // latest.json yoksa/boşsa en yeni arşiv ayından vitrin doldur
+    try{
+      const j = await getJson(`data/archive/${S.months[0].month}.json`);
+      S.latest = (j.cves || j.items || []).slice().sort((a,b)=> newest(b) < newest(a) ? -1 : newest(b) > newest(a) ? 1 : 0).slice(0,500);
+      S.updated = j.updated || null; setStatus();
+    }catch(e){}
+  }
   renderAll();
+  if(S.months.length && !$('#month').value){ $('#month').value = S.months[0].month; await loadMonth(); }   // arşiv: en yeni ay vitrinde
   openFromHash();
+}
+const newest = c => c.modified || c.published || '';
+const kevFromCisa = v => ({id:String(v.cveID||'').toUpperCase(), vendor:v.vendorProject, product:v.product, name:v.vulnerabilityName, desc:v.shortDescription,
+  added:v.dateAdded, due:v.dueDate, action:v.requiredAction, ransomware:v.knownRansomwareCampaignUse});
+async function loadKev(){
+  let items = [];
+  try{ items = (await getJson('data/kev.json')).items || []; }catch(e){}
+  if(!items.length){                             // data/kev.json henüz üretilmediyse CISA'nın GitHub yansısından al
+    try{
+      const r = await fetch('https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json');
+      if(r.ok) items = ((await r.json()).vulnerabilities || []).map(kevFromCisa);
+    }catch(e){}
+  }
+  items.sort((a,b)=> (b.added||'') < (a.added||'') ? -1 : (b.added||'') > (a.added||'') ? 1 : 0);   // yeniden eskiye
+  S.kevItems = items; S.kevMap = new Map(items.map(i=>[i.id,i]));
 }
 
 function setStatus(){
@@ -278,7 +298,7 @@ function applyUpdate(c){
   S.fresh = new Set(fresh.map(x=>x.id));
   S.latest = c.cves || []; S.updated = c.updated;
   setStatus(); renderStrip(); filterCves(true);
-  getJson('data/archive/index.json').then(j=>{ S.months = j.months||[]; renderMonths(); }).catch(()=>{});
+  getJson('data/archive/index.json').then(j=>{ S.months = j.months||[]; renderMonths(); if(S.months[0] && $('#month').value === S.months[0].month) loadMonth(); }).catch(()=>{});
 }
 function hidePill(){ S.pending = null; $('#newPill').hidden = true; }
 function deferUpdate(c, n){
@@ -350,7 +370,7 @@ function sevClass(c){ return 's-' + (c.severity || 'NONE'); }
 
 /* DEĞİŞTİ: score/cvss uyumu + UNKNOWN gizleme */
 function card(name, c, i){
-  const kev = S.kevMap.has(c.id);
+  const kev = S.kevMap.has(c.id) || c.kev === true;
   const score = c.score != null ? c.score : (c.cvss != null ? c.cvss : null);
   const epss = typeof c.epss === 'number' ? `<span class="meta">EPSS ${(c.epss*100).toFixed(1)}%</span>` : '';
   const isNew = S.fresh.has(c.id);
@@ -363,6 +383,7 @@ function card(name, c, i){
         ${c.severity && c.severity !== 'UNKNOWN' ? `<span class="tag sev">${esc(c.severity)}</span>`:''}
         ${score != null ? `<span class="score">${score}</span>`:''}
         ${kev ? `<span class="tag kev">KEV</span>`:''}
+        ${c.ransom ? `<span class="tag bad">Ransomware</span>`:''}
         ${epss}
         <span class="meta">${esc(fmtDate(c.modified || c.published))}</span>
       </span>
@@ -388,7 +409,7 @@ function filterCves(keep){
   const sc = c => (c.score != null ? c.score : (c.cvss != null ? c.cvss : 0));
   const ep = c => (typeof c.epss === 'number' ? c.epss : 0);
   let r = S.latest.filter(c =>
-    (!sev || c.severity===sev) && (!kevOnly || S.kevMap.has(c.id)) &&
+    (!sev || c.severity===sev) && (!kevOnly || S.kevMap.has(c.id) || c.kev === true) &&
     (!pocOnly || (c.poc && c.poc.length)) &&
     (!since || new Date((c.modified||c.published||'')+'Z').getTime() >= since) &&
     (!q || c.id.toLowerCase().includes(q) || (c.description||'').toLowerCase().includes(q)));
@@ -417,14 +438,20 @@ function filterArchive(){
   const q = $('#aq').value.trim().toLowerCase(), sev = $('#asev').value;
   const sc = c => (c.score != null ? c.score : (c.cvss != null ? c.cvss : 0));
   const r = archiveRows.filter(c => (!sev || c.severity===sev) && (!q || c.id.toLowerCase().includes(q) || (c.description||'').toLowerCase().includes(q)))
-    .sort((a,b)=> sc(b) - sc(a));
+    .sort((a,b)=> (b.published||b.modified||'') < (a.published||a.modified||'') ? -1 : (b.published||b.modified||'') > (a.published||a.modified||'') ? 1 : sc(b) - sc(a));
   setList('archive', r, $('#month').value ? T().empty : (S.months.length ? T().pickMonth : T().noArchive));
 }
 function filterKev(){
   const q = $('#kq').value.trim().toLowerCase();
+  const lm = new Map(S.latest.map(c=>[c.id,c]));
   const r = S.kevItems.filter(k => !q || `${k.id} ${k.vendor} ${k.product} ${k.name}`.toLowerCase().includes(q))
-    .map(k => ({id:k.id, published:k.added, modified:k.added, score:null, severity:null,
-      description:`${k.vendor||''} ${k.product||''}: ${k.name||''}. ${k.desc||''}`, references:[], kevOnly:true}));
+    .map(k => { const l = lm.get(k.id) || {};
+      return {id:k.id, published:k.added, modified:k.added, kev:true,
+        score: l.score != null ? l.score : (l.cvss != null ? l.cvss : null),
+        severity: l.severity && l.severity !== 'UNKNOWN' ? l.severity : null, epss: l.epss,
+        ransom: /^known$/i.test(k.ransomware||''),
+        description:`${k.vendor||''} ${k.product||''}: ${k.name||''}. ${k.desc||''}`, references:[], kevOnly:true}; })
+    .sort((a,b)=> (b.published||'') < (a.published||'') ? -1 : (b.published||'') > (a.published||'') ? 1 : 0);
   setList('kev', r);
 }
 
