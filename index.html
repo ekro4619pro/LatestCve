@@ -50,6 +50,8 @@ nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:500
 main{padding:1.25rem 0 3rem}
 section{display:none}section.on{display:block}
 .meta{color:var(--muted);font-size:.85rem}
+.seo-text{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}.seo-text h2{font-size:.95rem;margin:.8rem 0 .3rem;color:var(--ink)}.seo-text p{margin:0 0 .6rem}
+.intro h1{font-size:1.25rem;margin:0 0 .3rem;letter-spacing:-.01em}.intro p{margin:0 0 1rem}
 /* severity strip */
 .strip{display:flex;height:.7rem;border-radius:999px;overflow:hidden;background:var(--line);margin:.5rem 0 .4rem}
 .strip button{border:0;padding:0;cursor:pointer;min-width:0}
@@ -130,6 +132,11 @@ pre.code{max-height:28rem;overflow:auto;white-space:pre}
 
 <button class="btn" id="newPill" hidden></button>
 <main class="wrap">
+  <div class="intro">
+    <h1>Son CVE zafiyetleri ve CISA KEV takibi</h1>
+    <p class="meta">LatestCve, NIST NVD'deki son CVE kayıtlarını, CISA'nın aktif olarak sömürüldüğünü doğruladığı (KEV) açıkları, EPSS sömürülme olasılığını ve savunma talimatlarını dakikalar içinde güncelleyen ücretsiz bir zafiyet takip sitesidir.
+      <a href="cve/">Tüm CVE sayfaları</a> · <a href="terms.html">Kullanım sözleşmesi</a> · <a href="sitemap.xml">Site haritası</a></p>
+  </div>
   <!-- Son CVE'ler -->
   <section id="cves" class="on">
     <div class="meta" id="status"></div>
@@ -144,6 +151,12 @@ pre.code{max-height:28rem;overflow:auto;white-space:pre}
       <label class="chk"><input type="checkbox" id="onlyPoc"><span id="lblPoc"></span></label>
     </div>
     <div id="cvesList"></div>
+    <div class="seo-text">
+      <h2 lang="en">Latest CVE vulnerabilities, updated every few minutes</h2>
+      <p lang="en">LatestCve is a free tracker for the latest CVE vulnerabilities published or modified in the NIST National Vulnerability Database. If you are looking for the current CVE list, the newest CVE entries or the newest CVEs of the day, this page shows them sorted from newest to oldest, with CVSS severity, EPSS exploit likelihood and defensive guidance for each record. Vulnerabilities that CISA has confirmed as exploited in real attacks carry a KEV badge, so you can see which of the latest CVE vulnerabilities matter most right now. The archive and the filters help you find the best CVE records for your own work, whether that means the highest scored CVEs, the best documented CVE's with public references, or only the actively exploited ones.</p>
+      <h2 lang="tr">Son CVE zafiyetleri, dakikalar içinde güncellenir</h2>
+      <p lang="tr">LatestCve, NIST Ulusal Zafiyet Veritabanı'nda yayımlanan veya güncellenen son CVE zafiyetlerini listeleyen ücretsiz bir takip sitesidir. Güncel CVE listesini, en yeni CVE kayıtlarını (newest CVE) ya da günün en son CVE'lerini arıyorsanız, bu sayfa onları yeniden eskiye doğru sıralar ve her kayıt için CVSS önem derecesini, EPSS sömürülme olasılığını ve savunma talimatını gösterir. CISA'nın gerçek saldırılarda kullanıldığını doğruladığı zafiyetler KEV etiketi taşır; böylece son CVE zafiyetleri arasında şu anda en çok önem taşıyanları görebilirsiniz. Arşiv ve filtreler, kendi ihtiyacınıza göre en iyi CVE kayıtlarını (en yüksek puanlı, kamuya açık referansı olan ya da yalnızca aktif sömürülenler) bulmanıza yardımcı olur.</p>
+    </div>
   </section>
 
   <!-- Arşiv -->
@@ -188,7 +201,7 @@ pre.code{max-height:28rem;overflow:auto;white-space:pre}
   <a href="https://nvd.nist.gov/" target="_blank" rel="noopener">NIST NVD</a>,
   <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA KEV</a>,
   <a href="https://www.first.org/epss/" target="_blank" rel="noopener">FIRST EPSS</a> ·
-  <a href="terms.html">Kullanım Sözleşmesi / Terms</a>
+  <a href="cve/">CVE</a> · <a href="terms.html">Kullanım Sözleşmesi / Terms</a>
 </div></footer>
 
 
