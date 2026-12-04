@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://currentcve.dpdns.org/</loc><lastmod>2026-12-03</lastmod><changefreq>hourly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://currentcve.dpdns.org/</loc><lastmod>2026-12-04</lastmod><changefreq>hourly</changefreq><priority>1.0</priority></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2011-10042.html</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2012-20007.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2015-10149.html</loc><lastmod>2026-11-24</lastmod></url>
@@ -10,7 +10,7 @@
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2016-3081.html</loc><lastmod>2026-10-08</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2017-20285.html</loc><lastmod>2026-10-06</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2017-20292.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2018-25443.html</loc><lastmod>2026-11-19</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2018-25443.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2019-25782.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2020-37282.html</loc><lastmod>2026-10-26</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2021-3199.html</loc><lastmod>2026-10-08</lastmod></url>
@@ -240,15 +240,15 @@
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-101986.html</loc><lastmod>2026-10-30</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-101990.html</loc><lastmod>2026-10-30</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-102031.html</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-102095.html</loc><lastmod>2026-10-08</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-102102.html</loc><lastmod>2026-10-08</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-102103.html</loc><lastmod>2026-10-08</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-102104.html</loc><lastmod>2026-10-08</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-102105.html</loc><lastmod>2026-10-08</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-102106.html</loc><lastmod>2026-10-08</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-102115.html</loc><lastmod>2026-10-07</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-102147.html</loc><lastmod>2026-10-07</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-102149.html</loc><lastmod>2026-10-07</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-102095.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-102102.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-102103.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-102104.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-102105.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-102106.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-102115.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-102147.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-102149.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-102159.html</loc><lastmod>2026-10-07</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-102175.html</loc><lastmod>2026-10-16</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-102178.html</loc><lastmod>2026-10-16</lastmod></url>
@@ -827,7 +827,7 @@
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-111490.html</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-111494.html</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-111496.html</loc><lastmod>2026-11-05</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-111497.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-111497.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-111508.html</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-111509.html</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-111546.html</loc><lastmod>2026-11-25</lastmod></url>
@@ -1063,7 +1063,7 @@
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-115377.html</loc><lastmod>2026-10-29</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-115384.html</loc><lastmod>2026-10-29</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-115407.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-115422.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-115422.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-115530.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-115531.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-115532.html</loc><lastmod>2026-12-02</lastmod></url>
@@ -1963,9 +1963,9 @@
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-133212.html</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-133250.html</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-133275.html</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-133303.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-133303.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-133311.html</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-133323.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-133323.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-133324.html</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-133325.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-133335.html</loc><lastmod>2026-12-02</lastmod></url>
@@ -2142,7 +2142,7 @@
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-136594.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-136598.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-136599.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-136657.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-136657.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-136666.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-136706.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-136716.html</loc><lastmod>2026-12-01</lastmod></url>
@@ -2154,15 +2154,15 @@
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-136859.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-136900.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-136901.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-136936.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-136936.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-136937.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-136941.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-136993.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-137004.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-137018.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-137019.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-137021.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-137025.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-137021.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-137025.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-137042.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-137043.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-137090.html</loc><lastmod>2026-11-30</lastmod></url>
@@ -2386,9 +2386,9 @@
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-140382.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-140387.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-140391.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-140396.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-140400.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-140405.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-140396.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-140400.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-140405.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-140409.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-140414.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-140418.html</loc><lastmod>2026-12-01</lastmod></url>
@@ -2475,9 +2475,9 @@
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-142091.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-142092.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-142093.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-142095.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-142096.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-142097.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-142095.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-142096.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-142097.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-142098.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-142099.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-142100.html</loc><lastmod>2026-12-02</lastmod></url>
@@ -4455,9 +4455,9 @@
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-76605.html</loc><lastmod>2026-10-23</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-76606.html</loc><lastmod>2026-10-23</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-76607.html</loc><lastmod>2026-10-23</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-76629.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-76630.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-76631.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-76629.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-76630.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-76631.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-76669.html</loc><lastmod>2026-09-25</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-76670.html</loc><lastmod>2026-09-25</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-76672.html</loc><lastmod>2026-09-25</lastmod></url>
@@ -4610,7 +4610,7 @@
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-78357.html</loc><lastmod>2026-10-15</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-78361.html</loc><lastmod>2026-09-10</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-78365.html</loc><lastmod>2026-10-12</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-78367.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-78367.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-78370.html</loc><lastmod>2026-10-14</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-78372.html</loc><lastmod>2026-10-14</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-78387.html</loc><lastmod>2026-10-14</lastmod></url>
@@ -5159,7 +5159,7 @@
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-86299.html</loc><lastmod>2026-09-11</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-86325.html</loc><lastmod>2026-10-02</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-86336.html</loc><lastmod>2026-11-16</lastmod></url>
-  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-86345.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-86345.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-86350.html</loc><lastmod>2026-09-23</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-86360.html</loc><lastmod>2026-10-13</lastmod></url>
   <url><loc>https://currentcve.dpdns.org/cve/CVE-2026-86384.html</loc><lastmod>2026-11-23</lastmod></url>
